@@ -1,0 +1,66 @@
+{
+  "name": "ReviewQueue",
+  "id": "review-queue",
+  "pattern": "review-approval",
+  "purpose": "A queue of proposed changes from people and agents, each shown with before and after, the reason, the source and the risk, reviewed one at a time with a keyboard, and kept in an audit trail.",
+  "import": "import { ReviewQueue } from \"@di/patterns\"",
+  "useWhen": [
+    "Agents or colleagues propose changes that a person must approve before they take effect",
+    "A reviewer works through many items and needs speed without losing the evidence"
+  ],
+  "avoidWhen": [
+    "A single approval with no queue: use a confirmation dialog",
+    "Changes that are safe to apply and easy to undo: apply them and offer Undo",
+    "Free-form discussion: use comments"
+  ],
+  "directions": {
+    "quiet": "Default. Cards on the surface; risk is a small labelled badge.",
+    "editorial": "Show the reason as prose above a wider before and after; suits copy and content review.",
+    "fintech": "Put amounts and counts in tabular figures, and keep risk wording specific, such as 'Moves 4,200.00'.",
+    "expressive": "Keep the review surface calm; the queue is where mistakes are caught."
+  },
+  "composition": [
+    "Header: count waiting and the batch action for low risk",
+    "Hint explaining the list keys",
+    "Proposal list: title, risk, author and kind, reason, source link, before and after, Approve and Reject",
+    "Inline reject form that requires a reason",
+    "Audit trail of decisions with who, when and why",
+    "Empty state when the queue is clear"
+  ],
+  "components": [
+    "button",
+    "badge",
+    "field",
+    "textarea",
+    "dialog",
+    "empty-state"
+  ],
+  "interaction": [
+    "Tab reaches the list once; j and k (or arrow keys) move between proposals, a approves and r rejects",
+    "Shortcut keys act only while a proposal row itself has focus, so they never fire while typing or elsewhere on the page (WCAG 2.1.4)",
+    "Rejecting opens a reason field that must be filled, and focus moves into it",
+    "Approve all low risk covers only low risk items, after a confirmation that says so",
+    "After a decision focus stays at the same position in the list",
+    "Every decision is added to the audit trail by the caller"
+  ],
+  "responsive": "Single column. Before and after sit side by side from 640px and stack below it.",
+  "accessibility": [
+    "Each proposal is one focusable row named with its title, risk and author",
+    "Risk, author kind and before or after are text, never colour alone",
+    "Before and after use del and ins elements with visible labels",
+    "Single-key shortcuts are scoped to focus and also available as buttons",
+    "Audit entries use time elements with machine-readable dates"
+  ],
+  "references": [
+    "github-pull-diff",
+    "raycast-store-attio"
+  ],
+  "ai": {
+    "scope": "The queue lists only proposals the reviewer is allowed to decide; each shows its source so the reviewer can see what the author looked at.",
+    "provenance": "Every proposal names its author and whether that is a person or an agent, gives the reason in plain words and links its source.",
+    "review": "Before and after are always visible beside the decision buttons; rejecting needs a written reason and approval is recorded either way.",
+    "permissions": "Batch approval is limited to low-risk proposals. Medium and high risk can only be approved one by one.",
+    "confirmation": "Single approvals are one deliberate action on a visible diff; batch approval opens a confirmation stating how many will be approved and what is excluded. Decisions are kept in the audit trail."
+  },
+  "example": "<ReviewQueue items={pending} decisions={log} onApprove={approve} onReject={reject} onApproveLowRisk={approveMany} />"
+}

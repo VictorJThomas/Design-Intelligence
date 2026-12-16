@@ -1,0 +1,117 @@
+{
+  "name": "CommandPalette",
+  "id": "command-palette",
+  "status": "stable",
+  "summary": "A searchable list of actions in a dialog, opened with Ctrl+K or Cmd+K. Takes semantic actions that can also feed menus and shortcuts.",
+  "import": "import { CommandPalette, useCommandPalette, type SemanticAction } from \"@di/ui\"",
+  "useWhen": [
+    "Many actions or destinations a power user wants to reach by typing",
+    "The same actions also appear in menus and shortcuts"
+  ],
+  "avoidWhen": [
+    "Fewer than about eight actions: use a menu",
+    "Searching content rather than commands: use a search field"
+  ],
+  "props": [
+    {
+      "name": "actions",
+      "type": "SemanticAction[]",
+      "default": null,
+      "required": true,
+      "description": "{ id, label, keywords?, group?, shortcut?, icon?, run, unavailableReason? }."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": null,
+      "required": true,
+      "description": "Controlled state, normally from useCommandPalette()."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "default": null,
+      "required": true,
+      "description": "Controlled state, normally from useCommandPalette()."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Shows a loading message instead of the empty state."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Command palette",
+      "required": false,
+      "description": "Accessible name of the dialog."
+    },
+    {
+      "name": "filter",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "false when the caller filters results itself; pair with query and onQueryChange."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | null",
+      "default": null,
+      "required": false,
+      "description": "Portal target for theme scope."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "Closed; opens with the hotkey, input focused.",
+    "hover": "Row takes bg-hover.",
+    "active": "Selecting runs the action and closes the palette.",
+    "focusVisible": "Focus stays in the input; the highlighted row has bg-hover and an inset outline.",
+    "selected": "The highlighted row is aria-selected.",
+    "disabled": "unavailableReason: muted row, aria-disabled, reason shown and set as description; it does not run.",
+    "loading": "A Loading message replaces the empty state.",
+    "error": "Not applicable: show failures in a Toast."
+  },
+  "keyboard": [
+    {
+      "keys": "Ctrl+K, Cmd+K",
+      "action": "Open or close, from anywhere in the page"
+    },
+    {
+      "keys": "ArrowUp, ArrowDown",
+      "action": "Move the highlight"
+    },
+    {
+      "keys": "Enter",
+      "action": "Run the highlighted action"
+    },
+    {
+      "keys": "Escape",
+      "action": "Close and return focus"
+    }
+  ],
+  "aria": [
+    "Dialog named by label",
+    "Input role=combobox controlling a listbox of options",
+    "Group headings label their options",
+    "aria-disabled and aria-describedby on unavailable options"
+  ],
+  "responsive": "Width is viewport minus 2rem, up to 36rem; the list scrolls past 20rem.",
+  "tokens": [
+    "overlay.bg",
+    "overlay.scrim",
+    "bg.hover",
+    "text.muted",
+    "border.subtle",
+    "radius.overlay",
+    "elevation.overlay",
+    "motion.base"
+  ],
+  "patterns": [
+    "command-palette",
+    "search"
+  ],
+  "example": "const palette = useCommandPalette();\n<CommandPalette {...palette} actions={[{ id: \"new\", label: \"New document\", shortcut: \"Ctrl+N\", run: createDocument }]} />"
+}

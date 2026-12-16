@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "linear-home",
+  "name": "Linear home page",
+  "source": "Linear",
+  "url": "https://linear.app/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Issue tracking and product development",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "hero",
+    "app-shell",
+    "sidebar-navigation",
+    "header-toolbar",
+    "detail-panel"
+  ],
+  "tags": [
+    "dark",
+    "product-led-hero",
+    "two-level-nav",
+    "pill-controls",
+    "luminance-hierarchy"
+  ],
+  "summary": "Near-black marketing page whose hero is a left-aligned two-line headline over a large rendering of the product itself. Hierarchy comes from text luminance and surface steps; chromatic colour appears only on project icons and a favourite star.",
+  "captures": [
+    {
+      "path": "references/captures/linear-home/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:20:36.375Z",
+      "sha256": "cce512645c74123aa4eba7da4220d0e296d9b934567cf1be8f2e81b0c29693ef"
+    },
+    {
+      "path": "references/captures/linear-home/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:20:39.497Z",
+      "sha256": "810bfa74d5746dabd78f4ddcefcfc63f863d65797e8a7aab47410fae7fc9c07d"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1 (dark)",
+      "property": "font-family",
+      "value": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "44px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-weight",
+      "value": "590"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "line-height",
+      "value": "44px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "letter-spacing",
+      "value": "-0.44px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "color",
+      "value": "rgb(247, 248, 248)"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-weight",
+      "value": "590"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "line-height",
+      "value": "40px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "letter-spacing",
+      "value": "-0.16px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "font-size",
+      "value": "13px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "color",
+      "value": "rgb(138, 143, 152)"
+    },
+    {
+      "target": "button (dark)",
+      "property": "border-radius",
+      "value": "9999px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "padding",
+      "value": "0px 12px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "height",
+      "value": "32px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "transition-duration",
+      "value": "0.1s"
+    }
+  ],
+  "visual": {
+    "composition": "The dark page is inset about 8px inside a white announcement strip, so the site reads as a panel. The hero is left-aligned with roughly 160px of empty space above the headline, then a product frame that bleeds past the fold and invites scrolling.",
+    "hierarchy": "One 44px headline, two buttons, then the product. There is no subheading. The primary button is the brightest object on the page, so the eye goes headline, button, product without any hue involved.",
+    "layout": "Content sits on a container of about 1280px. Logo, headline and product frame share a left edge near x=79. The product frame nests three columns: an icon rail of about 48px, a sidebar of about 230px, and the content area.",
+    "spacing": "Macro space is generous (about 160px above the headline, 90px from buttons to product) while the embedded app is dense, with sidebar rows on a 28px pitch. The contrast between the two densities makes the product look precise.",
+    "typography": "Inter Variable throughout at weight 590 for headings. The 44px headline uses a line height equal to its size and only -0.01em of tracking. Inside the product, 13px to 15px text separates levels by weight and grey value, not by size.",
+    "color": "Near-black surfaces with off-white text at rgb(247,248,248) and grey secondary text at rgb(138,143,152). Teal, yellow and orange appear only in small object icons, so colour identifies things and never decorates chrome.",
+    "surfaces": "Depth is built from slightly lighter fills and 1px low-contrast borders. Faint offset outlines behind the product frame suggest stacked sheets. No drop shadow is visible against the dark canvas. Frames have large radii; controls are full pills.",
+    "icons": "Thin single-weight outline icons, about 14 to 16px, in the same grey as their label. The active item brightens icon and label together."
+  },
+  "interaction": {
+    "observed": [
+      "Selected sidebar row uses a filled rounded background plus brighter text",
+      "Selected tab pill has a lighter fill and border than its siblings",
+      "A composer panel overlays the lower right of the product frame with its own tab row and close control"
+    ],
+    "notObserved": [
+      "Hover, focus and keyboard behaviour were not captured",
+      "The product frame may be an animated rendering, not the live application"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the navigation collapses to log in, sign up and a menu button. The headline keeps its two lines at a smaller size. The product frame keeps its desktop layout, is cropped on the right and fades out instead of being squeezed."
+  },
+  "accessibility": [
+    "Secondary grey rgb(138,143,152) on near-black is comfortably above 4.5:1; the dimmest section labels inside the product image look lower and were not measured",
+    "Inactive tabs and active tabs differ mainly by luminance, so a real implementation needs aria-selected as well"
+  ],
+  "principles": [
+    "Let the product be the hero image: show the real interface at readable scale and crop it, do not shrink it",
+    "Make the primary action the highest-luminance object and no hue is needed",
+    "Separate levels by grey value and weight before adding font sizes",
+    "Reserve hue for identifying objects, not for decorating chrome"
+  ],
+  "implementation": [
+    "Use text.primary, text.secondary and text.muted on one 13 to 14px size inside dense app chrome",
+    "Build panels with bg.surface plus border.subtle; add no shadow on dark surfaces",
+    "Set sidebar rows to a 28 to 32px pitch with a filled selected state and aria-current",
+    "On mobile, crop product imagery from one side with a fade; never scale a desktop screenshot down to fit"
+  ],
+  "doNotCopy": [
+    "The near-black palette on a product used in daylight or for long reading",
+    "The absence of a subheading: it works for a known brand, but an unknown product needs one sentence of explanation",
+    "The logo, product imagery and exact frame treatment"
+  ],
+  "limitations": [
+    "Marketing page. The embedded interface is promotional and does not prove in-app behaviour",
+    "The research report cites third-party audits giving a 72px headline at weight 510 with -1.584px tracking. The live page measured 44px, 590 and -0.44px on the capture date, so those audit figures are out of date or describe another page",
+    "Only the top of the page was captured"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Linear Orbit, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Gold-standard example for other entries."
+  }
+}

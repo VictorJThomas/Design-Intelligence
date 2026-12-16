@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "wise-home",
+  "name": "Wise home page and transfer calculator",
+  "source": "Wise",
+  "url": "https://wise.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "International money transfer",
+  "directions": [
+    "fintech",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "form",
+    "landing-section",
+    "pricing",
+    "detail-panel"
+  ],
+  "tags": [
+    "fee-calculator",
+    "transparent-calculation",
+    "condensed-display-type",
+    "lime-accent",
+    "rate-chip",
+    "fee-breakdown-modal",
+    "live-rate",
+    "pill-controls"
+  ],
+  "summary": "Hero with a heavy all-caps condensed headline beside a working transfer calculator: send and receive amounts as two huge right-aligned inputs, a rate chip, arrival time, a total-fee link that opens an itemised breakdown, and a savings line.",
+  "captures": [
+    {
+      "path": "references/captures/wise-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:24.632Z",
+      "sha256": "d2bd9ad0062da0330c5982658ba04d4a50e80a4afbd43b89ec31463a965b9a86"
+    },
+    {
+      "path": "references/captures/wise-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:32.646Z",
+      "sha256": "b489413fbd03bde995f6c8a164030178dd6b0ede46eeb4bd90d79603bfd17658"
+    },
+    {
+      "path": "references/captures/wise-home/desktop-light-fee-breakdown.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "fee-breakdown",
+      "capturedAt": "2026-12-16T13:30:48.270Z",
+      "sha256": "afe72012d3d9e6649b3bbee3ff735ca90c95b28b0b08dd89d76791f1072d5536"
+    },
+    {
+      "path": "references/captures/wise-home/desktop-light-scrolled.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled",
+      "capturedAt": "2026-12-16T13:30:57.866Z",
+      "sha256": "7ba8dac42daa1a3d299818115aea69f2a3f43673716f7fd2bebb58f8a61a65ac"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-family / size / weight",
+      "value": "Wise Sans / 88.5px / 800, all caps"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "77.4px (0.875)"
+    },
+    {
+      "target": "amount inputs",
+      "property": "font-size / weight",
+      "value": "40px / 800 (visible), a 52px / 400 layer also present"
+    },
+    {
+      "target": "amount inputs",
+      "property": "text-align",
+      "value": "right"
+    },
+    {
+      "target": "amount inputs",
+      "property": "color",
+      "value": "rgb(22, 51, 0), a dark green"
+    },
+    {
+      "target": "currency selector",
+      "property": "border-radius",
+      "value": "9999px"
+    },
+    {
+      "target": "rate chip text",
+      "property": "font-size / weight",
+      "value": "14px / 600"
+    },
+    {
+      "target": "fee link (5.47 USD)",
+      "property": "font-size / weight / colour",
+      "value": "14px / 600 / rgb(22, 51, 0), underlined"
+    },
+    {
+      "target": "labels (You send exactly, Recipient gets)",
+      "property": "font-size / weight",
+      "value": "14px / 400"
+    },
+    {
+      "target": "Open an account button",
+      "property": "background / height / radius",
+      "value": "rgb(159, 232, 112) / 48px / 9999px"
+    },
+    {
+      "target": "body font",
+      "property": "font-family",
+      "value": "Inter"
+    }
+  ],
+  "visual": {
+    "composition": "A left column holds the headline, a three-line supporting paragraph and one pill button. The right column is a rounded calculator card: a green photographic header with its own display headline and a country selector (Germany with a Change pill), then a white body with the two amount rows, a divider, an Arrives row, a Total fees row and a final Send money button at the bottom. A three-column trust row (millions of users, Trustpilot, support) follows.",
+    "hierarchy": "The two amounts dominate the card: about 46px heavy digits, right-aligned, versus 14px labels. The rate chip sits above them as a small grey pill with a lock icon. Fees appear as a small underlined figure at the right of the Total fees row; the savings line below the card rows (up to 45.60 USD) is the quietest text. The page headline is larger still, at 88px.",
+    "layout": "Card is about 515px wide with 28px inner padding. Each amount row has the label on top left, a currency pill under it, and the input flush right. Two rows of two-line items (icon in a circle, grey caption, bold value) follow the divider. The fee link is right-aligned in the second row.",
+    "spacing": "About 50px between the send and receive rows, with the discount banner (light mint, 14px text) squeezed between them; 25px of padding around the lower info rows. The card's header uses 28px side padding and rounded top corners of about 30px.",
+    "typography": "Two families: a heavy, condensed, all-caps display face (Wise Sans, weight 800, line-height under 1) for the headline and for the amounts, and Inter at 14px to 18px for everything else. The digits in the calculator are in the display face and are proportionally spaced, not tabular, since the inputs are right-aligned and few.",
+    "color": "Dark green rgb(22,51,0) is the text colour for key values and the near-black rgb(14,15,12) for the headline. A single fresh green, rgb(159,232,112), fills buttons and the Change pill. The calculator header uses a green photo texture with lime display text, a pale mint banner flags a fee discount, and the receiver currency or flag icons are the only other hues. No red or amber appears.",
+    "surfaces": "Card with about 30px radius and a soft, wide shadow, over the white page. Pills for currency, rate chip and buttons are fully rounded. The breakdown modal is a white 30px radius sheet over a grey scrim, with a segmented control for Breakdown and Comparison.",
+    "icons": "Rounded outlined icons in circles for Arrives and Total fees, a lock in the rate chip, flag circles for currencies, a tag for the discount banner, and chevrons for selectors."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking the 5.47 USD fee link opens a modal titled Total fees with a Breakdown and Comparison segmented control; Breakdown lists the connected bank account fee 1.69 USD and Our fee 3.78 USD, a dashed rule, then Total 5.47 USD with a note that it is included in the amount you send; the page behind dims",
+      "The rate and the converted amount changed between captures taken minutes apart (0.9341 to 0.9343; 928.95 to 929.21), so the calculator uses a live rate",
+      "The lower part of the card shows a Send money button, below a savings line"
+    ],
+    "notObserved": [
+      "Typing into the amount fields, changing currency or country and the Comparison tab were not exercised; nothing was entered",
+      "Hover and focus states were not captured",
+      "Account sign-in and the real transfer flow were not accessed"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the order flips: headline, paragraph and Open an account first, then the calculator card, which spans the width with the green header and Germany selector, then the rate chip, the send amount (about 32px) and the mint banner. The fees and Arrives rows are below the fold. The nav becomes a Sign up pill and a hamburger."
+  },
+  "accessibility": [
+    "Amount inputs are real input elements with right-aligned text, which is good for assistive tech and password managers, but their labels are visual text near the input; association was not inspected",
+    "Dark green rgb(22,51,0) on white is above 12:1; the grey Total fees caption is lighter and was not measured",
+    "The lime display text on the green photograph in the card header has lower contrast than the rest of the card and was not measured"
+  ],
+  "principles": [
+    "Make the price calculation the hero: two large editable amounts with the rate directly above and the fee directly below",
+    "Show what you receive next to what you send, in the same size and alignment, so the user sees the result without a second screen",
+    "Put the fee as one linked number that opens an itemised breakdown with an explicit total and 'included in the amount you send' wording",
+    "Show the exchange rate as a first-class chip with a lock icon to signal that it is held",
+    "Add arrival time to the calculator as its own row, since speed is part of the price"
+  ],
+  "implementation": [
+    "Two stacked rows: caption (14px), currency pill (pill radius), amount (40px+ heavy, text-align right) with the label left and input right",
+    "Fee row: caption, line value, and a right-aligned 14px 600 underlined link opening a modal with line items, a dashed divider and a total row",
+    "Modal: 30px radius, segmented control for Breakdown and Comparison, line items at 14px with amounts flush right",
+    "Use one accent green for actions and a darker green for values"
+  ],
+  "doNotCopy": [
+    "Wise's display typeface, lime-on-green photographic header and logo",
+    "The claims (50 currencies, 140 countries, Trustpilot rating)",
+    "All-caps heavy type for long copy: it works for a three-word headline and a number but not for body"
+  ],
+  "limitations": [
+    "Marketing page for a Dominican Republic visitor (the locale changes defaults and copy); values (rates, fees, 45.60 USD savings) are live and illustrative",
+    "Calculator is a real widget but only its initial state was captured, so error states, rate expiry and large-amount behaviour are unverified",
+    "Two input layers were measured (52px at 400 and 40px at 800); only the heavier one corresponds to the visible digits, so the visible size is judged from pixels as about 46px digits",
+    "No contradiction with the report was found; the report has no Wise screen-level evidence",
+    "The research report's transparent calculation advice is borne out here by itemised fees"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Wise Payments Limited",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

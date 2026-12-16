@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "plausible-live-demo",
+  "name": "Plausible live demo dashboard",
+  "source": "Plausible Analytics",
+  "url": "https://plausible.io/plausible.io",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Privacy-first web analytics",
+  "directions": [
+    "quiet",
+    "fintech"
+  ],
+  "patterns": [
+    "dashboard-overview",
+    "kpi-cards",
+    "analytics",
+    "filters",
+    "data-table",
+    "header-toolbar"
+  ],
+  "tags": [
+    "kpi-strip",
+    "area-chart",
+    "inline-bar-rows",
+    "keyboard-shortcut-menu",
+    "tabbed-tables",
+    "dark"
+  ],
+  "summary": "Single-page analytics dashboard: a six-metric KPI strip drives one area chart, and below it tabbed top-ten lists use a tinted bar behind each row as the value encoding. Filter and date range sit in a compact toolbar and open keyboard-labelled menus.",
+  "captures": [
+    {
+      "path": "references/captures/plausible-live-demo/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:20:44.237Z",
+      "sha256": "0eb49671e978bb7e87f47a041cbb0e46a8a58e1466ec1ada867df109ef842272"
+    },
+    {
+      "path": "references/captures/plausible-live-demo/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:49.864Z",
+      "sha256": "d168f0b98d62e60b868d68b86c80b3f25c54007487ca368ef41fda40edc455ba"
+    },
+    {
+      "path": "references/captures/plausible-live-demo/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:55.810Z",
+      "sha256": "900ccbc76cdb5090e97aa68543c6bb6ca62ac2d5e2f56b9b10de20ca76fb7b3d"
+    },
+    {
+      "path": "references/captures/plausible-live-demo/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:59.461Z",
+      "sha256": "cbf9316821060e984ddf3dd3d72ec56ce3639e9e5f6bc894d0da3a4f12313bc9"
+    },
+    {
+      "path": "references/captures/plausible-live-demo/desktop-light-date-menu.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "date-menu",
+      "capturedAt": "2026-12-16T13:23:05.333Z",
+      "sha256": "aad9b573813887e75f8dad1493224313120431d2090d8fa922138ba80e5adca9"
+    },
+    {
+      "path": "references/captures/plausible-live-demo/desktop-light-filter-menu.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "filter-menu",
+      "capturedAt": "2026-12-16T13:23:10.951Z",
+      "sha256": "395a3bfeec3262f60138ee4649511a7879d1269385c030c69d01406070f3e9ca"
+    }
+  ],
+  "measured": [
+    {
+      "target": "KPI tile (Unique visitors)",
+      "property": "size",
+      "value": "181 x 65px outer, 8px padding, 6px radius when selected"
+    },
+    {
+      "target": "KPI label",
+      "property": "font",
+      "value": "12px, weight 600, uppercase, 16px line height"
+    },
+    {
+      "target": "KPI value",
+      "property": "font",
+      "value": "19.2px, weight 600, 28.8px line height"
+    },
+    {
+      "target": "List row (Direct / None)",
+      "property": "size",
+      "value": "366 x 32px, padding 6px 8px, 14px/20px text"
+    },
+    {
+      "target": "Toolbar button (Filter, Last 28 days)",
+      "property": "size",
+      "value": "32px high, 0 10px padding, 6px radius, 14px text"
+    },
+    {
+      "target": "Secondary label (column headers, counts)",
+      "property": "color",
+      "value": "oklch(0.552 0.016 285.938)"
+    },
+    {
+      "target": "Body text",
+      "property": "color",
+      "value": "oklch(0.274 0.006 286.033)"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "oklch(0.274 0.006 286.033)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "oklch(0.985 0 0)"
+    },
+    {
+      "target": "body",
+      "property": "height",
+      "value": "900px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-family",
+      "value": "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body (dark)",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "oklch(0.274 0.006 286.033)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "oklch(0.141 0.005 285.823)"
+    }
+  ],
+  "visual": {
+    "composition": "A 1088px-wide column centred on the page holds a slim site header, a one-line context bar (site, live visitor count, Filter, date range), a white KPI-plus-chart card and a two-column grid of list cards. The chart takes about 480px of the first 900px, so the first screen answers 'how is traffic' before any table appears.",
+    "hierarchy": "The selected KPI tile is the only filled object in the strip (light grey fill), which tells the reader that the chart below plots that metric. Values are 19px semibold against 12px uppercase labels, so numbers outrank captions without any colour.",
+    "layout": "Six KPI tiles are separated by 1px vertical rules inside one card and share a row at desktop; at 390px they reflow into a two-column grid of three rows. Below the chart, two list cards sit side by side, each with its own tab row and a right-aligned expand icon.",
+    "spacing": "Rows are 32px tall with 6px/8px padding, so ten rows fit in about 320px. Cards are separated by about 20px of page background; the toolbar buttons are 32px tall, which keeps the whole control bar one line.",
+    "typography": "System sans stack at 14px for lists and controls. Hierarchy comes from weight 600 and uppercase 12px labels on tab rows and KPI captions, not from size jumps..",
+    "color": "Neutral zinc greys with one violet-indigo accent used for the chart line, its fill gradient and the primary button. Source rows use pale tints (blue for sources, peach for pages) behind the label; deltas use small green and red arrows at 12px.",
+    "surfaces": "White cards on an off-white page with a hairline border and a very soft shadow. In dark mode cards become near-black grey on a darker page and row bars become slightly lighter grey fills, so the bar encoding survives without hue.",
+    "icons": "Thin 16px outline icons for Filter, calendar and expand; favicon-sized source logos at the start of each row act as row identity."
+  },
+  "interaction": {
+    "observed": [
+      "The date-range button opens a popover of grouped presets with a letter badge on each row; the active preset shows a check and a grey fill",
+      "Presets are split into groups by hairline dividers: current day, recent windows, calendar periods, open-ended ranges, then Compare",
+      "The Filter button opens a menu of dimension names, with a chevron on those that drill into a second level and a divider after the saved Segment item",
+      "The opened trigger gets a 2px violet-blue focus ring",
+      "Live visitor count updates between loads (165, 168, 171 across captures)"
+    ],
+    "notObserved": [
+      "Hover tooltips on the chart",
+      "Applying a filter or custom range",
+      "Compare mode",
+      "Fullscreen list view"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the header keeps logo plus Login and Sign up, the context bar compresses the site name away and shortens the live count to a bare number, and the KPI strip becomes a 2 x 3 grid with a vertical rule only between columns. The chart keeps its full width and the same axis labels; list cards stack."
+  },
+  "accessibility": [
+    "Tab labels and KPI captions are 12px uppercase grey; contrast was not measured and the lighter caption grey may be close to the limit",
+    "Delta direction is carried by an arrow glyph as well as red or green, so it does not rely on colour alone",
+    "Menu items expose single-key shortcuts, which helps keyboard users but needs care not to collide with screen reader keys"
+  ],
+  "principles": [
+    "Make the selected KPI the chart's legend: one filled tile selects the plotted metric, so no separate legend is needed",
+    "Encode list magnitude as a tint bar behind the row label so the table stays a table and the bar adds a second reading",
+    "Put every analytical control (filter, range) in one 32px toolbar row above the first card",
+    "Show keyboard shortcuts inside menu rows so power use is learnable from the menu itself"
+  ],
+  "implementation": [
+    "KPI tile: 12px uppercase label, 19px/600 value, 12px delta; selected state is a 6px-radius fill at about 70% opacity",
+    "List row: 32px tall, label left, value right-aligned; bar width as a percentage of the largest row value, painted behind the text",
+    "Preset menu: groups of 2 to 4 rows with 1px dividers, 36 to 38px pitch, check on the active row, shortcut badge right",
+    "At narrow widths reflow KPI tiles to a 2-column grid and keep the chart full width"
+  ],
+  "doNotCopy": [
+    "The violet chart palette: it is brand identity, and an unbranded dashboard should take colour from its own tokens",
+    "Single-letter shortcut badges on twelve menu rows: they work for a tool with one page of actions and would collide in a larger app",
+    "The public demo's data and site identity"
+  ],
+  "limitations": [
+    "A public demo of a product with sampled data; real accounts may show empty and error states not seen here",
+    "Chart hover, tooltips, loading and error states were not captured",
+    "Row and tile sizes were read at 1440px; the 390px layout was only seen in screenshots"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "Plausible Analytics OU",
+    "license": "Product code is open source (AGPL-3.0); the visual design and captures are all rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary and interaction notes compared with the captures. Measurements not repeated."
+  }
+}

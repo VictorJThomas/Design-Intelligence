@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "airbnb-home",
+  "name": "Airbnb home page",
+  "source": "Airbnb",
+  "url": "https://www.airbnb.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Travel accommodation marketplace",
+  "directions": [
+    "expressive"
+  ],
+  "patterns": [
+    "search",
+    "header-toolbar",
+    "filters",
+    "landing-section",
+    "footer",
+    "booking"
+  ],
+  "tags": [
+    "pill-search-bar",
+    "category-tabs",
+    "3d-icons",
+    "coral-accent",
+    "bottom-tab-bar",
+    "autocomplete-panel",
+    "sparse-landing"
+  ],
+  "summary": "Logged-out home: a top row of 3D-icon category tabs and a pill-shaped three-segment search bar (Where, When, Who) with a coral round button. In the captured state the listing grid did not render, leaving a destination link directory and footer under the search.",
+  "captures": [
+    {
+      "path": "references/captures/airbnb-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:33:36.737Z",
+      "sha256": "e2fa9e0b96088f9bc42473e0505f6cd76b5f46d1e85231008092dcee04a7ee37"
+    },
+    {
+      "path": "references/captures/airbnb-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:33:44.157Z",
+      "sha256": "5cf6e8053ea3dc95c2b0f0f9345b3830b6bde71556b3ce13ffc383f3a3b89df3"
+    },
+    {
+      "path": "references/captures/airbnb-home/desktop-light-search-where.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "search-where",
+      "capturedAt": "2026-12-16T17:18:42.533Z",
+      "sha256": "056aa80edfefd9bfde1a9e7d2e9824f25a81570ee42cee9efb09ca154f452707"
+    }
+  ],
+  "measured": [
+    {
+      "target": "font",
+      "property": "font-family",
+      "value": "Airbnb Cereal VF, Circular"
+    },
+    {
+      "target": "section heading (Inspiration for future getaways)",
+      "property": "font-size / weight / color",
+      "value": "22px / 500 / rgb(34, 34, 34)"
+    },
+    {
+      "target": "search button",
+      "property": "size / radius",
+      "value": "48px square / 50px radius (a circle)"
+    },
+    {
+      "target": "search input",
+      "property": "font-size / weight",
+      "value": "14px / 500"
+    },
+    {
+      "target": "header search form",
+      "property": "height",
+      "value": "96px"
+    },
+    {
+      "target": "body text colour",
+      "property": "color",
+      "value": "rgb(34, 34, 34)"
+    }
+  ],
+  "visual": {
+    "composition": "A 96px header with the logo at left, five category tabs centred (All, Homes, Hotels, Experiences, Services, each with a three-dimensional icon), and Become a host, a globe or profile circle and a menu circle at right. Under the tabs is a white capsule search bar about 850px wide with three fields separated by hairlines, then a grey page area. In this capture a blank band sits where the listing grid would be, followed by a tabbed directory of destinations and the footer links in three columns.",
+    "hierarchy": "The coral circular search button (a 48px circle) is the only saturated element, so search is the single action. Active tab Homes is marked by a black 2px underline and darker text, others are grey. Field labels (Where, When, Who) are 12px bold over 14px grey placeholders.",
+    "layout": "The header spans the full width with a 48px margin; the search capsule is centred with three equal-weight segments, the first being wider. The destination directory is a six-column grid of two-line links (city bold, property type grey) under a tab row (Popular, Arts and culture, Beach, Mountains and others). The footer has three columns of links.",
+    "spacing": "Row pitch in the directory is 60px (two lines of 18px plus 24px). The search capsule is 66px high inside a 96px header. Section headings are 22px with about 40px below to the tab row.",
+    "typography": "Airbnb Cereal VF in a single family: 22px at weight 500 for the section heading, 14px at 500 for search fields, 14px to 16px at 400 for links, in near-black rgb(34,34,34) with a mid-grey for secondary lines. Weight, not size, makes the directory's city names stand out from their property types.",
+    "color": "A white, grey and near-black page with one accent: coral-pink (the search button, the active mobile tab icon and the logo). The illustrated 3D icons (globe, house, hot-air balloon, bell) bring the only other colour and are the page's expressive element.",
+    "surfaces": "The search capsule is fully rounded with a soft diffuse shadow and a hairline; the active segment, when focused, becomes a white raised pill while the rest of the capsule turns light grey. The suggestions panel is a white 32px-radius card with a soft shadow. Icon and profile buttons are 40px circles in light grey.",
+    "icons": "Photorealistic 3D category icons about 44px high on desktop, flat tinted squares for destination suggestions (a pink building, a grey skyline), a line magnifier in the search button, and outline icons in the mobile bottom bar."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking the Where field focuses it, widens that segment to a white raised pill, greys the other segments, turns the coral circle into a Search pill with label, and opens a panel of Suggested destinations: Nearby, then six Dominican Republic places each with a tinted icon, bold place name and a one-line grey reason",
+      "The page behind keeps scrolling content visible rather than dimming it",
+      "The destination directory changed its entries between two captures (Charlotte, Dallas in one; St. Petersburg, Philadelphia in another), so it is personalised or randomised"
+    ],
+    "notObserved": [
+      "Listing cards, filters, wishlist hearts and image carousels were not rendered in any capture (no card elements found in the DOM)",
+      "Date and guest pickers were not opened; nothing was typed or submitted",
+      "Category tab switching was not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the header collapses to a single Start your search pill (about 340px wide) over a horizontal row of category chips with the Homes chip raised, then the Inspiration section with a two-column directory and Show more, and a fixed bottom tab bar with Explore (coral, active), Wishlists and Log in."
+  },
+  "accessibility": [
+    "Grey secondary lines in the directory are lighter than the near-black headings; their contrast was not measured",
+    "The coral search button carries only an icon in its resting state; it needs an accessible name (the measured button has no visible text)",
+    "Focus handling of the suggestions panel was not inspected"
+  ],
+  "principles": [
+    "Collapse the whole search into one capsule with three plainly labelled segments, and expand only the segment in use",
+    "Keep a single saturated accent for the primary action and make it round to separate it from the text fields",
+    "Put suggestions in a panel under the field with a tinted icon, a bold name and a one-line reason for each",
+    "On mobile, replace the segmented bar by one tappable pill plus a bottom tab bar"
+  ],
+  "implementation": [
+    "Search capsule 66px high, fully rounded, 1px border and a diffuse shadow; field label 12px bold above a 14px placeholder",
+    "Active segment: white raised pill; inactive segments tinted light grey",
+    "Suggestion rows with a 56px tinted square icon, 14px to 16px bold name and a grey caption",
+    "Accent 48px circle for the search action that grows into a labelled pill while editing"
+  ],
+  "doNotCopy": [
+    "The 3D illustrated category icons and the logo: they are Airbnb brand assets",
+    "The destination directory: it is SEO link content and would be noise for most products",
+    "The coral accent as a generic action colour"
+  ],
+  "limitations": [
+    "Logged-out home from a Dominican Republic IP; destinations and suggestions are localised",
+    "The listing grid and cards, which are the page's main content, did not render, so nothing is known from this entry about card layout, price display or imagery; see airbnb-listing for price detail",
+    "The report cites a #ff385c accent and Airbnb Cereal VF; the font matches the live computed value, and the coral accent looks consistent but was not read from the DOM",
+    "Only the top of the page and one interaction state were captured"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Airbnb, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

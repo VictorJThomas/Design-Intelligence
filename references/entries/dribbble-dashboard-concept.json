@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "dribbble-dashboard-concept",
+  "name": "Dribbble concept: Modern Dashboard UI 2026",
+  "source": "Dribbble (shot by a third-party designer)",
+  "url": "https://dribbble.com/shots/27172148-Modern-Dashboard-UI-2026",
+  "evidenceType": "concept",
+  "productCategory": "Concept presentation of multi-domain business dashboards (CRM, ERP, SaaS, LMS, CMS)",
+  "directions": [
+    "expressive"
+  ],
+  "patterns": [
+    "dashboard-overview",
+    "kpi-cards",
+    "analytics",
+    "hero"
+  ],
+  "tags": [
+    "concept",
+    "dribbble",
+    "dark-presentation",
+    "perspective-device-mockups",
+    "yellow-light-dashboard",
+    "display-wordmark",
+    "cautionary"
+  ],
+  "summary": "Concept shot: a dark presentation page with a fan of perspective-tilted dashboard screens in a browser frame, a 130px purple 'Dashboard' wordmark with reflection, and a CRM case on a tablet held in hands. Useful for presentation tricks; the dashboards themselves are not production-ready.",
+  "visual": {
+    "composition": "Dribbble chrome (search bar, a pink promo strip, title and designer row) frames a 1024px-wide black artwork panel. The panel opens with a faux browser bar (address text of a fake domain), above a fan of five dashboard screens arranged in perspective, with large ghosted purple category words (CMS, ERP, SAAS, CRM, LMS) behind them. A huge purple 'Dashboard' wordmark with a mirrored reflection follows, then a slide on Customer Relationship Management with a tablet held in hands.",
+    "hierarchy": "The centred yellow-cream dashboard is the brightest and largest object in the fan, so it wins; side screens fall off by tilt, size and darkness. The wordmark then dominates the second screen. Inside the dashboards, the hierarchy is hard to read because numerals, tiny labels and badges are similar in size (the 78, 56, 153 counts are the only clear anchors).",
+    "layout": "Presentation layout, not product layout. Five screens overlap in a fan with the centre one about 475px wide in a 1024px panel, so interior text renders around 6 to 9px. The CRM slide uses a 750px-wide centred column with a one-sentence definition set at about 10px above a tilted tablet photo.",
+    "spacing": "Page chrome has about 90px between the nav and promo strip and about 90px above the title. Between artwork panels there are about 120px gaps, and the lower panels show as empty grey placeholders in the capture. Inside the screens the card gaps are around 4 to 8px, much denser than is legible at that scale.",
+    "typography": "Page title is Dribbble's own Mona Sans 24px/29px at weight 600; secondary text 14px/19.6px at 500, colour rgb(13,12,34). The artwork uses a wide extended sans for the wordmark at about 130px and light-weight text with a coloured initial for CRM (Customer, Relationship, Management); body labels inside dashboards are about 5 to 7px and unreadable.",
+    "color": "Artwork uses black and deep indigo backgrounds with violet accents for the wordmark; the hero dashboard is a pastel yellow-cream with black pills and orange details; other screens are black with lime green data. Colours per screen are unrelated, so no shared token system is visible.",
+    "surfaces": "Screens have large radii (about 12px), soft shadows and perspective transforms (about 25 degrees) that exist only for the picture. The browser frame is a flat dark bar with a purple address pill. The reflected wordmark fades into black below.",
+    "icons": "Tiny outline icons in the sidebar of the left screen and on the CRM tablet; too small to judge style. Dribbble chrome uses simple outline icons for like, save and share."
+  },
+  "interaction": {
+    "observed": [
+      "Dribbble page shows a pink promotional strip with a Get Started button and a floating Start a Project Brief card over the artwork when scrolled",
+      "A Scroll Down pill sits under the fan in the artwork, which signals it is a presentation page, not an app",
+      "Mobile capture shows the same artwork scaled to 358px so the dashboard text is illegible"
+    ],
+    "notObserved": [
+      "No states of any dashboard component (hover, focus, error, empty, loading) exist in the evidence",
+      "No flows, filters, tables or keyboard behaviour are visible",
+      "Lower artwork panels were lazy-loaded grey placeholders in the full-page capture, so those screens were not seen"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "Only Dribbble's own page was captured at 390px: the nav collapses, the artwork scales to 358px and its content becomes unreadable. The dashboards shown have no responsive variants."
+  },
+  "accessibility": [
+    "Text inside the screens is 5 to 9px at presentation scale; if used at 1x it would fail every readability check",
+    "Lime-green numerals on black and yellow-on-white pills may pass contrast, but the grey 'secondary' labels on dark screens look under 3:1",
+    "Colour carries meaning (green up, orange alert, purple tab) with no shape or text backup in the views seen",
+    "Perspective-rotated tiles cannot be used as interactive targets or tested with assistive technology"
+  ],
+  "principles": [
+    "Borrow only the presentation devices: a perspective fan to show breadth, a reflective wordmark for a title slide, and a hands-on-tablet photo for context",
+    "Treat the centre-highlighted screen as the model for focus: one bright surface among dark ones",
+    "Use ghosted category words behind a product shot to add depth without covering it"
+  ],
+  "implementation": [
+    "For a case-study hero: 3D-transformed screen stack with the centre screen at full opacity and sides at 60% brightness",
+    "Wordmark with a mirrored reflection: scaleY(-1) copy masked by a linear gradient to transparent",
+    "Never reuse any dashboard internals; rebuild from real data and states"
+  ],
+  "doNotCopy": [
+    "The dashboard layouts themselves: they have no defined states, no data density rules and text far under 12px",
+    "Five unrelated colour schemes (cream, black with lime, black with violet) across one product family; production needs one token set",
+    "Perspective transforms on interactive UI",
+    "Purple wordmark reflection on every case: it will date quickly and adds nothing to usability"
+  ],
+  "limitations": [
+    "Concept work on Dribbble: it is never evidence of usability, accuracy or real data and was not tested with users",
+    "What would fail in production: tiny and low-contrast type, KPI numerals with no unit or period labels, colour-only status, no empty, error or loading states, no responsive behaviour, fake domain and Indian rupee sample data with no localisation system, and heavy dark-lime-yellow mixing that would not survive a theme token system",
+    "The screens were seen only as small raster images inside the shot; no detail frames were opened, so internal layout claims are about the cover composition only",
+    "In the full-page capture Dribbble's navigation dropdowns render over the artwork (a capture artefact) and lower panels are blank placeholders"
+  ],
+  "confidence": "low",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/dribbble-dashboard-concept/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:13:23.967Z",
+      "sha256": "297d8c31ccfca542376d9699e4e3485dcb65c93d82b8b3ded630027e2ce7b778"
+    },
+    {
+      "path": "references/captures/dribbble-dashboard-concept/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:13:27.540Z",
+      "sha256": "acb3a8f481d2e9022f3b6cdb4f51b560619b538f144bb2797bb0ee1a6d4672cf"
+    },
+    {
+      "path": "references/captures/dribbble-dashboard-concept/desktop-light-scroll-900.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-900",
+      "capturedAt": "2026-12-16T17:13:54.146Z",
+      "sha256": "d2773ee380b7c0278a455e17fb973223e8183285addad5d87344708ff56f0ee7"
+    },
+    {
+      "path": "references/captures/dribbble-dashboard-concept/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T17:14:01.406Z",
+      "sha256": "766b3e46d90cc48e340800bdc15a049158360d633fb732fcbed18d1bfd67acd1"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "\"Mona Sans\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "24px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "29px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(13, 12, 34)"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "p",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "19.6px"
+    },
+    {
+      "target": "shot title (page chrome)",
+      "property": "note",
+      "value": "Measured values are Dribbble's page chrome, not the designer's artwork; shot artwork values are unknown."
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Dribbble (shot by a third-party designer)",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

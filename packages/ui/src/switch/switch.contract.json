@@ -1,0 +1,86 @@
+{
+  "name": "Switch",
+  "id": "switch",
+  "status": "stable",
+  "summary": "An on/off setting that takes effect immediately, with optional label, description and pending state.",
+  "import": "import { Switch } from \"@di/ui\"",
+  "useWhen": [
+    "Preferences and feature flags that apply on toggle"
+  ],
+  "avoidWhen": [
+    "A choice submitted with a form: use Checkbox",
+    "Mutually exclusive options: use RadioGroup"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Visible label; the whole row toggles. Without it pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Secondary text."
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "The change is saving: aria-busy, further toggles blocked."
+    },
+    {
+      "name": "unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Blocks toggling, stays focusable, announces why."
+    },
+    {
+      "name": "checked / defaultChecked / onCheckedChange",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Radix state."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "Sunken track with input.border outline and a thumb.",
+    "hover": "Not applicable: The border is already the strongest border step; the row cursor shows it is clickable.",
+    "active": "Not applicable: Toggle is immediate.",
+    "focusVisible": "Shared focus-ring: 2px outline with a 2px gap.",
+    "selected": "On: accent track, thumb moves right (position, not colour alone).",
+    "disabled": "unavailableReason: control at 55% opacity, label muted but readable, aria-disabled, focusable, reason exposed as description and tooltip.",
+    "loading": "pending: spinner in the thumb, aria-busy, toggling blocked.",
+    "error": "Not applicable: Show a failed save in a Toast and revert the switch."
+  },
+  "keyboard": [
+    {
+      "keys": "Space, Enter",
+      "action": "Toggle"
+    }
+  ],
+  "aria": [
+    "Radix button role=switch with aria-checked",
+    "Name from label (aria-labelledby), description via aria-describedby",
+    "aria-busy while pending"
+  ],
+  "responsive": "Row spreads label and switch; the track is 44x24.",
+  "tokens": [
+    "accent.interactive",
+    "accent.on-interactive",
+    "input.border",
+    "bg.sunken",
+    "focus.ring"
+  ],
+  "patterns": [
+    "settings",
+    "form"
+  ],
+  "example": "<Switch label=\"Dark mode\" pending={saving} checked={on} onCheckedChange={save} />"
+}

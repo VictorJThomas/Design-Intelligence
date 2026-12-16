@@ -1,0 +1,22 @@
+{
+  "name": "AppShell",
+  "id": "app-shell",
+  "pattern": "app-shell",
+  "purpose": "The frame of a signed-in product: collapsible sidebar, top bar and content area, with a navigation drawer on small screens.",
+  "import": "import { AppShell } from \"@di/patterns\"",
+  "useWhen": ["The product has three or more top-level areas people switch between", "Work happens in one main area that needs most of the screen"],
+  "avoidWhen": ["Marketing or reading pages: use a simple header", "A single-task flow such as checkout, where navigation is a distraction"],
+  "directions": {
+    "quiet": "Default home. Chrome stays on the canvas colour so content panels stand out.",
+    "fintech": "Keep the sidebar expanded by default; labels matter more than space.",
+    "expressive": "Use for the product only, never for the marketing site.",
+    "editorial": "Suits authoring tools. For readers, use a header instead."
+  },
+  "composition": ["Skip link", "Sidebar: brand, grouped links with optional counts, footer slot", "Top bar: sidebar toggle, heading, actions", "Main region", "Drawer holding the same navigation below 768px"],
+  "components": ["icon-button", "drawer", "tooltip"],
+  "interaction": ["Collapsed state is stored and survives reloads; below 1024px the first visit starts collapsed", "A collapsed link keeps its accessible name and shows a tooltip", "A parent link stays current on its child pages", "Choosing a link in the drawer closes it"],
+  "responsive": "Under 768px the sidebar becomes a drawer. From 768px to 1024px it starts as a 56px rail. Above that it is 240px wide.",
+  "accessibility": ["Skip link is the first focusable element", "One nav landmark labelled Main, one main landmark", "aria-current=page on the active link", "Counts are part of the link text"],
+  "references": ["linear-home"],
+  "example": "<AppShell brand=\"Northwind\" brandMark=\"N\" nav={nav} currentPath={pathname} linkComponent={RouterLink} heading=\"Tasks\">{children}</AppShell>"
+}

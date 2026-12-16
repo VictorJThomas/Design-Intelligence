@@ -1,0 +1,96 @@
+{
+  "name": "Toast",
+  "id": "toast",
+  "status": "stable",
+  "summary": "Brief, non-blocking feedback after an action. Errors persist until dismissed; reversible actions offer Undo.",
+  "import": "import { Toaster, toast } from \"@di/ui\"",
+  "useWhen": [
+    "Confirming that something finished",
+    "Offering Undo after a reversible action",
+    "Reporting a failure that is not tied to one field"
+  ],
+  "avoidWhen": [
+    "The user must decide something: use Dialog",
+    "Validation of a field: show it beside the field",
+    "Persistent status: use an inline banner"
+  ],
+  "props": [
+    {
+      "name": "toast.undo",
+      "type": "(message, onUndo, options?) => void",
+      "default": null,
+      "required": false,
+      "description": "Shows the message with an Undo action for about 10 seconds."
+    },
+    {
+      "name": "toast.error",
+      "type": "(message, options?) => void",
+      "default": null,
+      "required": false,
+      "description": "Persists until dismissed and has a close button."
+    },
+    {
+      "name": "toast.success | info | warning | message",
+      "type": "(message, options?) => void",
+      "default": null,
+      "required": false,
+      "description": "Time out on their own."
+    },
+    {
+      "name": "position",
+      "type": "string",
+      "default": "bottom-right",
+      "required": false,
+      "description": "On Toaster."
+    },
+    {
+      "name": "hotkey",
+      "type": "string[]",
+      "default": "[\"altKey\", \"KeyT\"]",
+      "required": false,
+      "description": "On Toaster. Focuses the notification region."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "Elevated surface with a hairline border, message and optional description.",
+    "hover": "Timers pause while the pointer is over the stack.",
+    "active": "Not applicable: a toast is not pressed; its buttons follow their own states.",
+    "focusVisible": "Undo and close buttons use the shared focus-ring.",
+    "selected": "Not applicable: a toast has no selection.",
+    "disabled": "Not applicable: a toast is shown or dismissed.",
+    "loading": "toast.loading shows a spinner until replaced.",
+    "error": "toast.error: persists, has a close button, and uses a danger border."
+  },
+  "keyboard": [
+    {
+      "keys": "Alt+T",
+      "action": "Focus the notification region"
+    },
+    {
+      "keys": "Tab",
+      "action": "Reach Undo and close buttons"
+    },
+    {
+      "keys": "Escape",
+      "action": "Dismiss the focused toast"
+    }
+  ],
+  "aria": [
+    "Region labelled Notifications with aria-live=polite",
+    "New toasts are announced without taking focus",
+    "Undo is a real button"
+  ],
+  "responsive": "Bottom-right on wide screens, full width at the bottom on narrow ones.",
+  "tokens": [
+    "overlay.bg",
+    "border.subtle",
+    "status.danger",
+    "radius.overlay",
+    "elevation.overlay"
+  ],
+  "patterns": [
+    "notifications"
+  ],
+  "example": "toast.undo(\"Moved to trash\", restore);\ntoast.error(\"Upload failed\", { description: \"The file is over 25 MB.\" });"
+}

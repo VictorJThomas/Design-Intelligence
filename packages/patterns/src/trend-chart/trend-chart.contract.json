@@ -1,0 +1,53 @@
+{
+  "name": "TrendChart",
+  "id": "trend-chart",
+  "pattern": "analytics",
+  "purpose": "A responsive line or bar chart of one to three series over time, readable by pointer, keyboard and as a table.",
+  "import": "import { TrendChart } from \"@di/patterns\"",
+  "useWhen": [
+    "Showing how one or a few measures change over a period",
+    "The reader needs to read exact values, not only the shape"
+  ],
+  "avoidWhen": [
+    "Comparing many categories: use a table or bars with sorting",
+    "Showing parts of a whole: use a stacked bar or a table"
+  ],
+  "directions": {
+    "quiet": "Hairline grid, one hue per series, no fills under lines.",
+    "fintech": "Zero baseline and tabular tick labels; comparison series stays dashed.",
+    "editorial": "Fewer gridlines and a direct description under the title.",
+    "expressive": "Series colours come from data-1 to data-3; never add a gradient under the line."
+  },
+  "composition": [
+    "Title and optional description",
+    "View as table toggle",
+    "Readout line that names the active point",
+    "Plot with y ticks, thinned x labels and series",
+    "Legend with line style or bar fill samples"
+  ],
+  "components": [
+    "button",
+    "table",
+    "skeleton",
+    "empty-state"
+  ],
+  "interaction": [
+    "Pointer move or arrow keys select a point; Home and End jump to the ends; Escape clears",
+    "The readout updates a polite live region",
+    "View as table swaps the chart for the same data in a table",
+    "A null value leaves a gap in a line, never a zero"
+  ],
+  "responsive": "The SVG measures its container and redraws at that width, so text is never scaled. X labels thin out when they would collide.",
+  "accessibility": [
+    "The chart is a focusable group with a chart role description and a name",
+    "The readout is linked with aria-describedby and announced politely",
+    "Comparison series differ by dash or lightness, not by hue alone",
+    "The table view gives the same numbers to anyone who cannot use the plot",
+    "Y ticks start at zero so bar length is honest"
+  ],
+  "references": [
+    "plausible-live-demo",
+    "grafana-play"
+  ],
+  "example": "<TrendChart title=\"Orders per day\" labels={days} series={[{ id: \"now\", label: \"This period\", values }, { id: \"before\", label: \"Previous period\", values: prev, comparison: true }]} />"
+}

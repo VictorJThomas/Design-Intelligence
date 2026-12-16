@@ -1,0 +1,59 @@
+{
+  "name": "SettingsPage",
+  "id": "settings-page",
+  "pattern": "settings",
+  "purpose": "A settings area with section navigation, grouped rows, explicit save for text fields, instant apply for switches and a separated danger zone.",
+  "import": "import { SettingsPage, SettingsSection, SettingsRow, SettingsSwitchRow, SettingsSaveBar, DangerZone } from \"@di/patterns\"",
+  "useWhen": [
+    "People configure a workspace, account or product with more than a handful of options",
+    "Some settings are text or choices that should be reviewed before applying, others are simple toggles"
+  ],
+  "avoidWhen": [
+    "Fewer than four settings: put them where they apply",
+    "A one-time setup flow: use a multi-step form",
+    "Changing one object's fields in context: use a detail panel"
+  ],
+  "directions": {
+    "quiet": "Default. Rows sit on a hairline-bordered surface; the save bar is the only elevated element.",
+    "editorial": "Wider rows and longer descriptions suit writing tools; keep the section titles in the display face.",
+    "fintech": "Use the compact rows. Put security and billing sections first and mark who can change them.",
+    "expressive": "Keep the page itself calm: the product settings are not the place for personality."
+  },
+  "composition": [
+    "Page title",
+    "Section navigation: anchor links, vertical beside the content, a horizontal strip on small screens",
+    "Sections: title, one sentence of description, bordered group of rows",
+    "Rows: label and explanation start side, control end side",
+    "Switch rows that apply immediately and show a pending state",
+    "Sticky save bar only while text edits are unsaved",
+    "Danger zone last, with its own heading, border and typed confirmation"
+  ],
+  "components": [
+    "field",
+    "input",
+    "select",
+    "switch",
+    "button",
+    "dialog"
+  ],
+  "interaction": [
+    "Text and choice fields wait for Save changes; the bar appears with the first edit and offers Discard",
+    "Switches apply on change, show a spinner while saving, and explain when unavailable",
+    "A failed save keeps the edits and turns the bar message into the error with Try again",
+    "Deleting needs the object's exact name typed; the confirm button explains why it is unavailable until then",
+    "The current section link gets aria-current=location when chosen"
+  ],
+  "responsive": "Below 768px the navigation becomes a horizontal strip above the content and rows stack, label above control.",
+  "accessibility": [
+    "Each section is a labelled region reachable from the navigation",
+    "The save bar is a live region, so appearance and errors are announced",
+    "Unavailable switches stay focusable and expose their reason",
+    "The danger zone confirm button stays focusable and describes what is missing",
+    "Sticky bar does not cover focused fields: it sits in the page flow at the end and sticks only at the bottom edge"
+  ],
+  "references": [
+    "stripe-checkout-demo",
+    "mercury-demo"
+  ],
+  "example": "<SettingsPage title=\"Workspace settings\" sections={[{ id: \"general\", label: \"General\" }]}><SettingsSection id=\"general\" title=\"General\"><SettingsRow label=\"Workspace name\"><Input value={name} onChange={onName} /></SettingsRow></SettingsSection><SettingsSaveBar dirty={dirty} onSave={save} onDiscard={reset} /></SettingsPage>"
+}

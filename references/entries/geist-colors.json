@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "geist-colors",
+  "name": "Geist: Colors",
+  "source": "Vercel",
+  "url": "https://vercel.com/geist/colors",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Design system documentation",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "color-system",
+    "theming",
+    "documentation"
+  ],
+  "tags": [
+    "role-by-step",
+    "ten-scales",
+    "gray-alpha",
+    "dual-scheme",
+    "swatch-table",
+    "do-dont"
+  ],
+  "summary": "Documentation for ten colour scales with ten steps each, where the step number encodes a role: 1-3 component fills, 4-6 borders, 7-8 solid fills, 9-10 text. Light and dark show the same roles with the lightness order reversed.",
+  "captures": [
+    {
+      "path": "references/captures/geist-colors/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:19.748Z",
+      "sha256": "83a9448f51a459cf6bc49404742c57b956e759cf8894cb7aaa7cd464d6e2dc7e"
+    },
+    {
+      "path": "references/captures/geist-colors/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:23.073Z",
+      "sha256": "98e3e11ab99d5660046601d2cca150fc0f2822bd71fee701c8670e34d02fcacc"
+    },
+    {
+      "path": "references/captures/geist-colors/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:26.523Z",
+      "sha256": "a3ae2a53feaa74611961dbeab2852420a4888c5db47faf63a0b1f01cea664a08"
+    },
+    {
+      "path": "references/captures/geist-colors/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:30.525Z",
+      "sha256": "d0cd90193d44fb3449fe3085ba97ef24fd3e41221462fcf7d4614e263a87db69"
+    },
+    {
+      "path": "references/captures/geist-colors/desktop-light-scroll-1900.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1900",
+      "capturedAt": "2026-12-16T13:25:48.806Z",
+      "sha256": "6ba52dc653f420442fb761ea7ed65683645eddb24f10b944b8b179baa96b31e9"
+    },
+    {
+      "path": "references/captures/geist-colors/desktop-dark-scroll-3400.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-3400",
+      "capturedAt": "2026-12-16T13:25:54.836Z",
+      "sha256": "efd42fd06996cf4c15893394c1e290fbe1817b207c10b4eaec4fa7a6dbee6fde"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(255, 255, 255)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(0, 0, 0)"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(23, 23, 23)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "rgb(237, 237, 237)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "40px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "48px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-2.4px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "24px"
+    },
+    {
+      "target": "h2",
+      "property": "letter-spacing",
+      "value": "-0.96px"
+    },
+    {
+      "target": "button",
+      "property": "border",
+      "value": "1px solid rgb(235, 235, 235)"
+    },
+    {
+      "target": "button (dark)",
+      "property": "border",
+      "value": "1px solid rgb(46, 46, 46)"
+    },
+    {
+      "target": "button",
+      "property": "border-radius",
+      "value": "4px"
+    }
+  ],
+  "visual": {
+    "composition": "The docs sit in a framed column about 1218px wide with 104px gutters and 1px vertical lines at both edges. A 64px header holds the system name, a Search Geist field with a Ctrl K key hint, and a three-icon toggle group. The 258px sidebar groups Foundations, Brands and Components. The scale table fills the content column.",
+    "hierarchy": "Title 40px, one grey sentence, then a Scales section where the table is the hero: ten rows of ten swatches. Further down, each role range (Backgrounds, Colors 1-3, 4-6, 7-8, 9-10) gets its own H2 with a list of step names and a live specimen box showing the role in use.",
+    "layout": "Scale rows are a label column about 110px wide then ten swatches of about 68 by 40px on a 76px pitch (8px gap); Backgrounds has two swatches only. Guidance is in Do and Avoid pairs of equal boxes side by side, then role sections alternate a description list and a bordered specimen panel.",
+    "spacing": "Swatch rows repeat every 64px. Sections are separated by full-width hairlines with about 50px padding on either side, so the page reads as a stack of framed chapters. Sidebar rows are 42px apart.",
+    "typography": "Geist Sans. H1 40px at weight 600 with -2.4px tracking (-0.06em) and a 48px line height; H2 24px at 600 with -0.96px (-0.04em); body 16px/24px; step labels 16px at 600 with -0.32px. Inline code is Geist Mono at about 13.7px in a pale grey chip with a 1px border and a 6px radius.",
+    "color": "Light page rgb(255,255,255) with a slightly grey content panel; dark page rgb(0,0,0) and text rgb(237,237,237). The swatch scales themselves provide all the colour: grey, gray alpha, blue, red, amber, green, teal, purple, pink. UI chrome stays greyscale.",
+    "surfaces": "Swatches have 6px radius and a faint 1px edge so near-white steps stay visible on white. Buttons in the specimen panels use a 1px border (rgb(235,235,235) in light, rgb(46,46,46) in dark) and 4px radius at 32px high. Panels are hairline-bordered boxes with no shadow.",
+    "icons": "Small outline icons in the header toggle group and sidebar brand marks at about 16px. Right-click-to-copy is the main interaction affordance rather than any icon."
+  },
+  "interaction": {
+    "observed": [
+      "Sidebar highlights the current page (Colors) with a filled rounded row",
+      "The page itself states that right-clicking a swatch copies the raw value; this was not exercised",
+      "Do/Avoid pairs show the rule with a rendered counter-example rather than only text"
+    ],
+    "notObserved": [
+      "Copy-on-right-click, the Ctrl K search overlay and the sun/moon toggle behaviour",
+      "Swatch hover or focus states"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the sidebar and header toggles collapse to a search icon; swatch rows keep all ten steps in one row by shrinking each swatch to about 34px with a 0 to 2px gap, and each row label moves above its row. No horizontal scroll."
+  },
+  "accessibility": [
+    "Roles are stated in words for steps 9-10 (text and icons) so contrast intent is explicit; the actual ratios were not measured here",
+    "Swatches are colour only and show no hex values in the default view; values are available only through a right-click, which excludes keyboard and touch users unless another route exists",
+    "The page text says overlapping alpha borders create visible seams and a solid gray divider should live inside the border, which is a practical rule to copy"
+  ],
+  "principles": [
+    "Name colours by job, not by shade: 1-3 backgrounds (default, hover, active), 4-6 borders, 7-8 high-contrast fills, 9-10 text",
+    "Keep the same step index meaning the same role across themes and reverse the lightness, so components do not change their code between light and dark",
+    "Default to solid grays; use gray-alpha only where the surface behind should show through (shadows, overlays)",
+    "Draw each border once; keep a divider inside its container's border so alpha edges do not double up",
+    "Keep shadows translucent so they blend with whichever background is under them"
+  ],
+  "implementation": [
+    "Token names: bg-1, bg-2, color-1 to color-10 per hue, with gray-alpha twins",
+    "Default / hover / active map to steps 1 / 2 / 3 for fills and 4 / 5 / 6 for borders",
+    "Define P3 values with an sRGB fallback for supported displays",
+    "Documentation pattern: scale table, then one section per role with a live specimen"
+  ],
+  "doNotCopy": [
+    "Ten hues: a product with one accent does not need nine extra scales",
+    "Right-click as the only way to copy a value, because touch and keyboard users cannot do it",
+    "Pure black dark page for long reading sessions; it is Vercel's choice for a developer audience"
+  ],
+  "limitations": [
+    "Documentation page: it shows the intended system, not where each token appears in the live dashboard",
+    "Only the top and two scrolled screens were read; roles were confirmed from page text and screenshots, not by sampling swatch values",
+    "The report says the canvas is #FAFAFA; the docs body measured rgb(255,255,255) in light, so that value belongs to vercel.com, not the docs. Dark body is rgb(0,0,0)",
+    "The report's ten P3-capable scales match the page statement"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Vercel Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

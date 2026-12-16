@@ -1,0 +1,16 @@
+{
+  "name": "design-intelligence",
+  "owner": {
+    "name": "Design Intelligence"
+  },
+  "plugins": [
+    {
+      "name": "di",
+      "source": "./plugins/design-intelligence",
+      "description": "Consult the Design Intelligence library from any project."
+    }
+  ],
+  "metadata": {
+    "description": "A shared design library for people and coding agents."
+  }
+}

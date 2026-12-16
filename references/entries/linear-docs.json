@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "linear-docs",
+  "name": "Linear docs home",
+  "source": "Linear",
+  "url": "https://linear.app/docs",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Issue tracking; product documentation",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "documentation",
+    "sidebar-navigation",
+    "search",
+    "landing-section"
+  ],
+  "tags": [
+    "dark",
+    "docs-shell",
+    "grouped-sidebar",
+    "card-grid",
+    "pinned-sidebar-footer",
+    "search-overlay"
+  ],
+  "summary": "Documentation home in the same near-black palette as the app: a 280px grouped sidebar with a pinned product switcher, a 40px title, and rows of equal icon cards. Search opens as a top-anchored field over a dimmed scrim.",
+  "captures": [
+    {
+      "path": "references/captures/linear-docs/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:33.308Z",
+      "sha256": "b3e29e2d403e97335894add4965acf6bfeb9f24085c1d31cbac2d601139eeca5"
+    },
+    {
+      "path": "references/captures/linear-docs/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:36.315Z",
+      "sha256": "c7326d0693bfc110804357b403e005c60d652965ecea37fc1029300032a864c5"
+    },
+    {
+      "path": "references/captures/linear-docs/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:39.263Z",
+      "sha256": "b3e29e2d403e97335894add4965acf6bfeb9f24085c1d31cbac2d601139eeca5"
+    },
+    {
+      "path": "references/captures/linear-docs/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:42.478Z",
+      "sha256": "c7326d0693bfc110804357b403e005c60d652965ecea37fc1029300032a864c5"
+    },
+    {
+      "path": "references/captures/linear-docs/desktop-dark-search-open.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "search-open",
+      "capturedAt": "2026-12-16T13:23:54.931Z",
+      "sha256": "59d1166029b441e4bfe01323fe6fae55b2f45d7eff06df07c716e616002bc6a0"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(8, 9, 10)"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "40px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-weight",
+      "value": "590"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "line-height",
+      "value": "44px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "letter-spacing",
+      "value": "-0.88px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-size",
+      "value": "20px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "line-height",
+      "value": "26.6px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-size",
+      "value": "15px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "color",
+      "value": "rgb(138, 143, 152)"
+    },
+    {
+      "target": "button (dark)",
+      "property": "border-radius",
+      "value": "9999px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "border",
+      "value": "1px solid rgb(28, 28, 31)"
+    },
+    {
+      "target": "button (dark)",
+      "property": "height",
+      "value": "32px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "transition-duration",
+      "value": "0.16s"
+    }
+  ],
+  "visual": {
+    "composition": "Two regions. A persistent left rail about 280px wide holds the logo with a Docs label, a round search button, and grouped links; a 64px top bar over the content carries the current page name on the left and a theme toggle plus Sign up pill on the right. Content starts about 92px right of the rail edge and the cards fill a 1016px grid.",
+    "hierarchy": "Page title 40px, one grey line of description, then two section headings at 20px (Popular, Explore Linear). Cards repeat one structure, so priority comes from order alone: four cards under Popular come before everything else. No card is larger or coloured differently.",
+    "layout": "Four equal cards per row, each about 242px wide and 280px tall with 16px gaps. The upper 60% of each card holds a single 16px icon at its top-left and is otherwise empty, then a hairline, then title and two-line description. At 1440px the sidebar plus grid use the full width, with no right-hand outline column on this landing page.",
+    "spacing": "Sidebar rows sit on a 33px pitch; a group label to its first row is about 37px and the gap between groups about 47px, so groups read as clusters without any dividers between them. A single hairline separates the scrolling groups from a pinned footer of four links (Docs, Developers, Learn, Contact support) about 37px apart.",
+    "typography": "Inter Variable. Title 40px at weight 590 with -0.88px tracking; section headings 20px at 590; description 15px in rgb(138,143,152). Sidebar labels are about 12px grey and row text about 14px, so the rail sits two sizes under the content.",
+    "color": "Background rgb(8,9,10), text rgb(247,248,248), description grey rgb(138,143,152). Cards are a fill about one step lighter than the page with a barely visible border. There is no accent hue anywhere in the capture; icons are white and monochrome.",
+    "surfaces": "Cards have radii of about 8px and a 1px low-contrast outline; the header and sidebar are divided by 1px lines instead of fills. The search overlay input is about 720px wide with a similar radius and a slightly lighter fill than the scrim behind it. No drop shadows are visible.",
+    "icons": "Small solid icons around 14px in the sidebar and 16px on cards, in the same white as the label. Sidebar icons are mostly filled glyphs, which differs from the outline style in the app shown on linear.app."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking the round search button opens a Search documentation field anchored near the top of the viewport, with the whole page including the sidebar dimmed behind it",
+      "The scrolling part of the sidebar fades out toward the pinned footer instead of cutting off"
+    ],
+    "notObserved": [
+      "Typing in search, results list and keyboard navigation of results",
+      "Hover and focus states of cards and sidebar rows",
+      "What the theme toggle does; capture used the default scheme and both runs looked identical",
+      "Expanded or nested sidebar items on article pages"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the sidebar is replaced by a menu icon, the header keeps logo, Docs label and Sign up pill, and cards become a single full-width column. Each card keeps its tall empty upper area, so about 280px of height is spent per entry and only one card is visible at a time."
+  },
+  "accessibility": [
+    "Description grey rgb(138,143,152) on rgb(8,9,10) is about 6:1, enough for 15px text",
+    "The bottom sidebar rows (Reviews group) fade almost to the background and look disabled; they are not, so the fade must not hide links from users",
+    "Search is an icon-only button; its accessible name was not checked"
+  ],
+  "principles": [
+    "A docs shell can reuse the app's palette and sidebar density exactly, which makes docs feel like a continuation of the product",
+    "Group sidebar items by space (about 47px between groups, 33px between rows) with small grey labels instead of dividers",
+    "Pin cross-product links (Docs, Developers, Learn, Support) to the sidebar foot so they never scroll away with the page tree",
+    "Open search as a top-anchored overlay: it leaves the title area visible and avoids the centred modal feel"
+  ],
+  "implementation": [
+    "Sidebar: 280px fixed width, scrollable region with an end fade, 1px divider, pinned footer",
+    "Landing cards: 4-up grid at desktop, 1-up at 390px, but give the cards a fixed shorter media area on mobile",
+    "Search overlay: scrim at about 80% black, input near 720px wide, anchored about 117px from the top",
+    "Keep type scale to 40, 20, 15, 14, 12 on a docs index"
+  ],
+  "doNotCopy": [
+    "Large empty card tops: they may be unloaded illustrations, and on mobile they waste vertical space",
+    "Fading the last sidebar group to near invisibility without an overflow cue",
+    "The all-dark docs theme for reference material people read for long periods"
+  ],
+  "limitations": [
+    "Only the docs index was captured, not an article page, so the reading layout, in-page outline and code blocks are unseen",
+    "The empty upper area of every card may be a lazy-loaded image that had not rendered after 2.5s; this is not confirmed",
+    "Docs pages here ignored the OS colour scheme in headless Chromium; the light and dark captures are identical",
+    "Linear marketing audits in the research report (72px / 510 headline) do not describe this page: live H1 is 40px at weight 590"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Linear Orbit, Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

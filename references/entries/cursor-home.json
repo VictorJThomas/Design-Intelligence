@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "cursor-home",
+  "name": "Cursor home page (rebrand splash)",
+  "source": "Cursor",
+  "url": "https://www.cursor.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "AI coding agent",
+  "directions": [
+    "editorial"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "ai-assistant",
+    "review-approval"
+  ],
+  "tags": [
+    "dual-scheme",
+    "warm-neutrals",
+    "rebrand-splash",
+    "painted-backdrop",
+    "agent-list-ui",
+    "cookie-banner"
+  ],
+  "summary": "On the capture date the first screen was a single-statement splash announcing a rename, followed after a scroll by a left-aligned hero over a painted backdrop with an agent-list app window and a CLI window. Both schemes use warm off-white and warm near-black.",
+  "captures": [
+    {
+      "path": "references/captures/cursor-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:41.012Z",
+      "sha256": "d1837590443903e19eeee5d501b3988287712d1d7d19bf3d90986fc2a2a44ca0"
+    },
+    {
+      "path": "references/captures/cursor-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:44.571Z",
+      "sha256": "57501b140f3063c21e51f1fc8150450cc4b822804635b58adb57209557b3cbfa"
+    },
+    {
+      "path": "references/captures/cursor-home/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:48.410Z",
+      "sha256": "a162afa067fb3e5d32a277c39bbe7e77418022abd2eeb8236debf9878247d375"
+    },
+    {
+      "path": "references/captures/cursor-home/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:52.230Z",
+      "sha256": "a1f095a0bd83109a44cd54ae7c5a49c616be01bdf1dd33e46ec70eb58ce33db7"
+    },
+    {
+      "path": "references/captures/cursor-home/desktop-light-scroll-900.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-900",
+      "capturedAt": "2026-12-16T13:30:07.543Z",
+      "sha256": "70942d8d048d7e4f09249dfe820ca2cb0153d259b9acc3b1c5d49c97404de5b7"
+    },
+    {
+      "path": "references/captures/cursor-home/desktop-dark-scroll-900.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-900",
+      "capturedAt": "2026-12-16T13:30:23.437Z",
+      "sha256": "c0bae070c814385b4ecfd0e8599f08c632f359e94debd0bf81bb48b6a4973276"
+    },
+    {
+      "path": "references/captures/cursor-home/desktop-light-scroll-2200.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-2200",
+      "capturedAt": "2026-12-16T13:30:29.681Z",
+      "sha256": "3a96617f0bbc380277466e546983ca148d71294de4ae7fdf3e42c83478a20db1"
+    },
+    {
+      "path": "references/captures/cursor-home/desktop-light-product-hover.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "product-hover",
+      "capturedAt": "2026-12-16T13:30:41.469Z",
+      "sha256": "9a29f05e2242ff2571db54b6d5baa9e9495e158e098e9c1daa40a5eb091ababe"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(247, 247, 244)"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(38, 37, 30)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(20, 18, 11)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "rgb(237, 236, 236)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "36px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "54px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "26px"
+    },
+    {
+      "target": "h2",
+      "property": "letter-spacing",
+      "value": "-0.325px"
+    },
+    {
+      "target": "button",
+      "property": "transition-duration",
+      "value": "0.14s"
+    },
+    {
+      "target": "a[href*=download]",
+      "property": "background-color",
+      "value": "rgb(38, 37, 30)"
+    },
+    {
+      "target": "a[href*=download]",
+      "property": "border-radius",
+      "value": "3.35544e+07px"
+    },
+    {
+      "target": "a[href*=download]",
+      "property": "height",
+      "value": "27.4688px"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "background-color",
+      "value": "rgb(237, 236, 236)"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "color",
+      "value": "rgb(20, 18, 11)"
+    }
+  ],
+  "visual": {
+    "composition": "A header spans a 1300px container (x=70 to 1370) with the logo left, five links centred and Sign in, Contact sales and Download right. The first viewport is empty except for a centred wordmark, two short lines and two pills. After scroll, the hero is left-aligned: a two-line statement at about 26px with two pills (Download for Windows, Request a demo), then a 1300px frame holding a painted landscape and two overlapping app windows. A cookie card is fixed at the lower right.",
+    "hierarchy": "In the splash the wordmark is the only large thing. In the real hero the headline is modest, the pills are second and the product frame is the largest element by area, so the product carries the page. Inside the window, group labels (IN PROGRESS, READY FOR REVIEW) are 11px caps, items are 12 to 13px, so the list reads as a quiet table.",
+    "layout": "The app window has three panes: an agent list about 220px wide, a chat or prompt pane about 340px, and a browser preview of a local page, with an inspector label on a highlighted paragraph. A second window (Cursor CLI) overlaps its lower right at an offset. The next section is a two-column frame with copy on the left (about 400px) and a cropped UI on the right that runs past the frame edge.",
+    "spacing": "About 80px from the header to the hero headline after scroll and 56px from buttons to the frame. The frame is 1300px wide and about 800px tall. List rows in the agent list are about 50px apart; group headings about 25px above their first row.",
+    "typography": "A proprietary grotesque (CursorGothic) at weight 400 everywhere: 36px for the splash H1 with 54px line height, 26px at -0.325px tracking for section headings, 16px paragraphs and 14px nav and buttons. Hierarchy comes from size and grey value; no bold weight is used in page chrome. UI mocks include a serif webpage and monospace terminal text.",
+    "color": "Light: page rgb(247,247,244), text rgb(38,37,30), primary pill rgb(38,37,30) with rgb(247,247,244) text. Dark: page rgb(20,18,11), text rgb(237,236,236), primary pill rgb(237,236,236) with rgb(20,18,11) text. Neutrals are tinted warm in both. An orange is used for the learn-more link and a Plan chip; secondary pills are a warm grey fill.",
+    "surfaces": "Pills are fully rounded (radius 33.5 million px, i.e. a pill) with a 1px border in the fill colour. The app frames are macOS-like windows with traffic-light dots and 1px hairlines on a painterly background, which gives the product a soft, material backdrop. The cookie card is a bordered warm card with about 8px radius and a soft shadow.",
+    "icons": "A cube-in-hexagon mark with a CURSOR wordmark in the header, spinner and check icons in the agent list, small chevron and arrow glyphs inside buttons, and a download arrow on the primary pill."
+  },
+  "interaction": {
+    "observed": [
+      "Hovering Product opens a compact dropdown of eight items (Agents, Cloud, Grok Bot, Mobile, Automations, CLI, Marketplace, Review); the trigger label dims and the menu has a warm grey fill with a hairline and no obvious shadow",
+      "The agent list shows tasks in two states, in progress (with a spinner and a verb such as Reading docs) and ready for review, with elapsed time and a +135 -21 diff count on one item"
+    ],
+    "notObserved": [
+      "Whether the splash is dismissible or time-limited; below it the page still uses the old name, so the rebrand may be mid-rollout",
+      "Cookie preference choices (none were clicked)",
+      "Any animation inside the app windows"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the header shows the logo, Sign in and a hamburger; the splash is the same centred stack; the cookie card becomes a bottom sheet covering about the lower 20% of the viewport, with Reject All and Accept All Cookies side by side and Cookies Settings full width beneath."
+  },
+  "accessibility": [
+    "Cookie card gives Reject All and Accept All the same filled style and size, a fair consent pattern",
+    "Page text rgb(38,37,30) on rgb(247,247,244) is well above 4.5:1; the grey secondary line in the splash is lighter and was not measured",
+    "The product mock text is 11 to 13px inside a picture-like frame; real UI zoom and screen readers cannot reach it"
+  ],
+  "principles": [
+    "Show the AI product as an inspectable work queue: in progress versus ready for review, with time and diff counts visible",
+    "Use warm-tinted neutrals in both light and dark so the whole page feels like one material",
+    "Invert the primary pill per scheme, keep the secondary a tinted fill",
+    "Put the product in a large frame over a textured backdrop and overlap two windows (app and CLI) to show surfaces without extra copy"
+  ],
+  "implementation": [
+    "Tokens: light bg #f7f7f4, text #26251e; dark bg #14120b, text #edecec; primary pill inverts",
+    "Hero headline can be modest in size if the product frame is 1300px wide and begins within one scroll",
+    "Agent list rows: status icon, title, one status line, time at right; diff counts in green and red",
+    "Cookie card at lower right with equal-weight Reject and Accept"
+  ],
+  "doNotCopy": [
+    "A full-viewport announcement splash before the real hero: users see an empty screen and must scroll to find the product",
+    "Weight 400 for all chrome if you need emphasis in dense UI",
+    "The painted backdrop without a licence for the artwork"
+  ],
+  "limitations": [
+    "On 2026-12-16 the home page began with a rename announcement; later sections still use the old name. This capture may not represent the normal home page",
+    "The research report calls Cursor dark-first. Live measurements show a dual-scheme page with warm neutrals (light rgb(247,247,244), dark rgb(20,18,11)) and the light scheme as the default in headless Chromium, so the dark-first label does not hold for the marketing site",
+    "The report highlights inspectable diffs. The only evidence here is a diff count and a ready-for-review label in a marketing mock, not a review UI",
+    "Cookie card was present in every capture and covers part of the lower right; the h1 measured is the first visible one, which may be the splash heading"
+  ],
+  "confidence": "low",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Cursor (company name not verified on the page)",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

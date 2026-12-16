@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "geist-typography",
+  "name": "Geist: Typography",
+  "source": "Vercel",
+  "url": "https://vercel.com/geist/typography",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Design system documentation",
+  "directions": [
+    "quiet",
+    "editorial"
+  ],
+  "patterns": [
+    "typography-system",
+    "documentation",
+    "code-display"
+  ],
+  "tags": [
+    "type-scale",
+    "tracking-by-size",
+    "heading-label-copy",
+    "mono-pairing",
+    "tailwind-classes",
+    "dual-scheme"
+  ],
+  "summary": "A type scale split by job into Heading, Button, Label and Copy classes, each size with a fixed line height and tracking that tightens as the size grows. Every row shows a specimen, a class name and a one-line usage rule.",
+  "captures": [
+    {
+      "path": "references/captures/geist-typography/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:06.672Z",
+      "sha256": "b3a0c0ae452edc135234633bced86fe31cd7f8d42e2fb4bb60ffe128203e44ee"
+    },
+    {
+      "path": "references/captures/geist-typography/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:10.240Z",
+      "sha256": "093f7b444e26f52d4ef0a91400649e02a168c17028af25450bd6b553f5a757b0"
+    },
+    {
+      "path": "references/captures/geist-typography/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:13.409Z",
+      "sha256": "c621f280a8e0cab329d4d0c6bc936b816dba442a25e92730d8b91411e63dd277"
+    },
+    {
+      "path": "references/captures/geist-typography/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:16.689Z",
+      "sha256": "513f1234aaada2980a88efdd2dfd3b6d237fefb4fea8276759b88d754ae10dbf"
+    },
+    {
+      "path": "references/captures/geist-typography/desktop-light-scroll-1800.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1800",
+      "capturedAt": "2026-12-16T13:26:35.145Z",
+      "sha256": "a87e72d605d7223b244fa45ae23abd929fa74491fc252af142b6cfe798113c24"
+    },
+    {
+      "path": "references/captures/geist-typography/desktop-light-scroll-4200.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-4200",
+      "capturedAt": "2026-12-16T13:26:41.845Z",
+      "sha256": "25855da27fe0464821ee26f3c1fbb11b650dedbc2d83651ed202ee4efddb5ecf"
+    }
+  ],
+  "measured": [
+    {
+      "target": "code",
+      "property": "font-family",
+      "value": "\"Geist Mono\", Menlo, Monaco, \"Lucida Console\", \"Liberation Mono\", \"DejaVu Sans Mono\", \"Bitstream Vera Sans Mono\", \"Courier New\", monospace"
+    },
+    {
+      "target": "code",
+      "property": "font-size",
+      "value": "13.7143px"
+    },
+    {
+      "target": "code",
+      "property": "color",
+      "value": "rgb(77, 77, 77)"
+    },
+    {
+      "target": "code",
+      "property": "background-color",
+      "value": "rgb(242, 242, 242)"
+    },
+    {
+      "target": "code",
+      "property": "border",
+      "value": "1px solid rgb(230, 230, 230)"
+    },
+    {
+      "target": "code",
+      "property": "border-radius",
+      "value": "6px"
+    },
+    {
+      "target": ".text-heading-72",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "72px / 72px / -4.32px / 600"
+    },
+    {
+      "target": ".text-heading-48",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "48px / 56px / -2.88px / 600"
+    },
+    {
+      "target": ".text-heading-32",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "32px / 40px / -1.28px / 600"
+    },
+    {
+      "target": ".text-heading-20",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "20px / 26px / -0.4px / 600"
+    },
+    {
+      "target": ".text-heading-14",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "14px / 20px / -0.28px / 600"
+    },
+    {
+      "target": ".text-button-14",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "14px / 20px / normal / 500"
+    },
+    {
+      "target": ".text-label-14",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "14px / 20px / normal / 400"
+    },
+    {
+      "target": ".text-label-12",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "12px / 16px / normal / 400"
+    },
+    {
+      "target": ".text-copy-14",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "14px / 20px / normal / 400"
+    },
+    {
+      "target": ".text-copy-13",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "13px / 18px / normal / 400"
+    },
+    {
+      "target": ".text-copy-24",
+      "property": "size / line-height / letter-spacing / weight (live DOM)",
+      "value": "24px / 36px / normal / 400"
+    }
+  ],
+  "visual": {
+    "composition": "Same framed docs shell as the colour page. The page opens with a Usage block explaining that styles are Tailwind classes, shows a three-line code sample for the strong modifier, then four sections (Headings, Buttons, Label, Copy), each a three-column table: Example, Class name, Usage.",
+    "hierarchy": "Heading 72 appears as a very large specimen with 72px of display type bleeding into the table row, immediately showing how tight it is. Each following row is smaller, so the page itself descends the scale. The Usage column text is 14px grey, quieter than the specimen.",
+    "layout": "Specimens in the left half of each row (about 420px), class name in monospace around x=800, and usage text in a right column about 240px wide. Row height follows the specimen, from about 120px for Heading 72 down to about 56px for Copy rows.",
+    "spacing": "Headings use a line height equal to the font size at 56 to 72px and 1.17 to 1.25 below, so large headings stack with no extra air. Label rows are 56 to 60px tall; the long-usage rows grow to 100px and are not truncated.",
+    "typography": "Geist Sans for all but code, Geist Mono for -mono variants. Tracking is -0.06em for headings 40 to 72px, -0.04em at 32 and 24px, and -0.02em at 14 to 20px; buttons, labels and copy use normal tracking. Labels have tight line heights (12/16, 14/20, 16/20, 20/32) for single lines and icon alignment; copy uses looser ones (13/18, 14/20, 16/24, 18/28, 24/36) for paragraphs.",
+    "color": "Greyscale. Light page with near-black headings and mid-grey usage text; the dark capture is pure black with off-white. Code syntax colours (blue attribute strings, green tags) are the only hues, inside the code sample.",
+    "surfaces": "Inline code chips are rgb(242,242,242) with a 1px rgb(230,230,230) border and 6px radius; the code sample is a bordered box with line numbers. Tables are open: only horizontal hairlines.",
+    "icons": "Small Tailwind and help icons in the column headers (Aa Example, Class name, Usage), about 14px outline. No icons in rows."
+  },
+  "interaction": {
+    "observed": [
+      "Sidebar current item (Typography) is a filled rounded row; the page ends with a Give feedback bar with four face icons and a Next link to Introduction"
+    ],
+    "notObserved": [
+      "Search, copy buttons and hover behaviour",
+      "Whether specimens switch to the strong variant on interaction"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the sidebar collapses; the Heading 72 specimen overflows the viewport and is clipped at the right edge, and the Example, Class name and Usage table likewise runs off screen. The large specimens do not shrink on mobile in this documentation."
+  },
+  "accessibility": [
+    "Usage text for label and copy rows names the contexts (dense views, modals, marketing hero), which helps teams choose the right class",
+    "Heading specimens are text, not images, so they resize with the user's settings",
+    "Line height equals size for headings of 56px and larger; for multi-line wrap this is tight and may collide descenders and ascenders"
+  ],
+  "principles": [
+    "Split the scale by job: heading, button, label (single line), copy (multi-line), not by a generic size ladder",
+    "Tracking tightens with size: about -0.02em for 14 to 20px, -0.04em around 24 to 32px, -0.06em for 40px and up",
+    "Give single-line labels a short line height and paragraph copy a taller one at the same size",
+    "Pair a mono variant with a sans size one step smaller or equal so the two sit on one baseline",
+    "Express bold as a nested strong element so one class covers regular and strong"
+  ],
+  "implementation": [
+    "Ship classes text-heading-{14..72}, text-button-{12,14,16}, text-label-{12..20}(-mono), text-copy-{13..24}(-mono)",
+    "Dense app default: label 14 or copy 14; secondary line: label 13 with tabular numbers; tertiary: label 12",
+    "Use copy 13 where space is at a premium and copy 16 inside modals",
+    "Bind tokens to Figma styles so code and design use identical numbers"
+  ],
+  "doNotCopy": [
+    "The 72px display step for a product that is not a marketing site",
+    "Documenting mobile with specimens that overflow the screen",
+    "Relying on a proprietary face: the tracking values are tuned to Geist's metrics"
+  ],
+  "limitations": [
+    "Specimen values were read from the live DOM in a browser pane and from the capture tool's body, H1 and code measurements; the page's own title is not one of the specimens",
+    "Only the first two and the last screens were captured; Button rows were seen only in part",
+    "The report cites Label 12 to 20 and Copy 13 to 24; live classes confirm both ranges"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Vercel Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

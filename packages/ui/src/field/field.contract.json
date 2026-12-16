@@ -1,0 +1,95 @@
+{
+  "name": "Field",
+  "id": "field",
+  "status": "stable",
+  "summary": "Layout and wiring for one control: label, description, error and required marker.",
+  "import": "import { Field } from \"@di/ui\"",
+  "useWhen": [
+    "Any single form control needs a visible label",
+    "Showing validation errors with text and an icon"
+  ],
+  "avoidWhen": [
+    "A control that carries its own label, such as Checkbox or Switch with label",
+    "Grouping several controls under one legend: use a fieldset"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Always visible."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Help text, linked with aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Marks the control invalid and announces the message."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Asterisk (hidden from AT) plus aria-required on the control."
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Appends \"(optional)\" in words."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "The control. Read wiring with useFieldControl."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "Label above control, description under label, error under control.",
+    "hover": "Not applicable: Field is layout; the control owns hover.",
+    "active": "Not applicable: Field is layout; the control owns it.",
+    "focusVisible": "Not applicable: The control owns focus; the label click moves focus to it.",
+    "selected": "Not applicable: Field holds no selection.",
+    "disabled": "Not applicable: The control carries unavailableReason.",
+    "loading": "Not applicable: Field has no async state.",
+    "error": "Danger-coloured text with an icon, never colour alone; control gets aria-invalid and the message in aria-describedby."
+  },
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Moves between controls; Field adds no stops"
+    }
+  ],
+  "aria": [
+    "label htmlFor targets the control id",
+    "aria-describedby lists description then error",
+    "aria-invalid and aria-required reach the control through useFieldControl",
+    "Error sits in a persistent aria-live=polite region: later errors are announced, one present on first render is only described",
+    "Radio groups use the label id with aria-labelledby, via useFieldLabelId"
+  ],
+  "responsive": "Single column; width comes from the parent.",
+  "tokens": [
+    "text.primary",
+    "text.secondary",
+    "status.danger-text"
+  ],
+  "patterns": [
+    "form",
+    "multi-step-form",
+    "settings"
+  ],
+  "example": "<Field label=\"Email\" error={error}><Input type=\"email\" /></Field>"
+}

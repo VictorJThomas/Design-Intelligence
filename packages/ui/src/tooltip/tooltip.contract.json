@@ -1,0 +1,82 @@
+{
+  "name": "Tooltip",
+  "id": "tooltip",
+  "status": "stable",
+  "summary": "Short supplementary text for a control, shown on hover and keyboard focus. Never the only place a fact lives.",
+  "import": "import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from \"@di/ui\"",
+  "useWhen": [
+    "Naming a keyboard shortcut or clarifying an icon-only control that already has an accessible name",
+    "Extra context that is nice to have but not required to act"
+  ],
+  "avoidWhen": [
+    "The text is needed to use or understand the control: put it in the label or on the page",
+    "Content is interactive or long: use Popover",
+    "Touch-only flows: tooltips do not open on touch"
+  ],
+  "props": [
+    {
+      "name": "delayDuration",
+      "type": "number",
+      "default": "400",
+      "required": false,
+      "description": "On TooltipProvider. Milliseconds before the first tooltip opens."
+    },
+    {
+      "name": "skipDelayDuration",
+      "type": "number",
+      "default": "300",
+      "required": false,
+      "description": "On TooltipProvider. Window in which a neighbouring tooltip opens at once."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "top",
+      "required": false,
+      "description": "On TooltipContent. Preferred side; flips on collision."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | null",
+      "default": null,
+      "required": false,
+      "description": "On TooltipContent. Portal target, so the tooltip keeps the nearest theme scope."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "Hidden until hover or focus.",
+    "hover": "Opens after the delay; stays open while the pointer is over the content.",
+    "active": "Not applicable: the tooltip itself is not pressed.",
+    "focusVisible": "Opens on keyboard focus of the trigger. The trigger keeps the shared focus-ring.",
+    "selected": "Not applicable: a tooltip has no selection.",
+    "disabled": "Not applicable: the trigger decides. A tooltip on an unavailable control belongs on a control that stays focusable.",
+    "loading": "Not applicable: content is static text.",
+    "error": "Not applicable: a tooltip does not report errors."
+  },
+  "keyboard": [
+    {
+      "keys": "Tab / Shift+Tab",
+      "action": "Focus the trigger and open the tooltip"
+    },
+    {
+      "keys": "Escape",
+      "action": "Dismiss without moving focus"
+    }
+  ],
+  "aria": [
+    "role=tooltip content",
+    "Trigger gets aria-describedby while open"
+  ],
+  "responsive": "Hidden on touch; nothing may depend on it. Max width 18rem, wraps.",
+  "tokens": [
+    "tooltip.bg",
+    "tooltip.text",
+    "radius.item",
+    "motion.base"
+  ],
+  "patterns": [
+    "header-toolbar"
+  ],
+  "example": "<TooltipProvider><Tooltip><TooltipTrigger asChild><IconButton label=\"Archive\" /></TooltipTrigger><TooltipContent>Archive (E)</TooltipContent></Tooltip></TooltipProvider>"
+}

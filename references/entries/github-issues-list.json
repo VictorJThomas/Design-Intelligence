@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "github-issues-list",
+  "name": "GitHub issues list (open issues)",
+  "source": "GitHub",
+  "url": "https://github.com/facebook/react/issues",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Issue tracking inside a code host",
+  "directions": [
+    "quiet",
+    "fintech"
+  ],
+  "patterns": [
+    "data-table",
+    "filters",
+    "search",
+    "header-toolbar",
+    "sidebar-navigation",
+    "app-shell"
+  ],
+  "tags": [
+    "query-bar",
+    "filter-dropdown-row",
+    "state-tabs",
+    "label-pills",
+    "dense-list",
+    "dark"
+  ],
+  "summary": "A list that works as a table without columns: each row has a state icon, a 16px title with coloured label pills, a metadata line and a right-side counter. Above it a query string and a row of seven filter buttons and a sort control control the same state.",
+  "captures": [
+    {
+      "path": "references/captures/github-issues-list/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:32.622Z",
+      "sha256": "677824c0e3be75df175abd41974a796c585763cfa2bd24602ce7d32c343f9d7a"
+    },
+    {
+      "path": "references/captures/github-issues-list/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:39.007Z",
+      "sha256": "c64ca75f034ac3e3d0199716dce2d63eb520c7b13dc00b340e030ac2780fba4d"
+    },
+    {
+      "path": "references/captures/github-issues-list/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:46.358Z",
+      "sha256": "04978a60490c969d60699a5d7c3e6b12658407fb03082a7daba4ce3b5d77be2f"
+    },
+    {
+      "path": "references/captures/github-issues-list/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:59.178Z",
+      "sha256": "0d2aafd1a95c03c0bbfd395386a09d7b72c0dbfba794103e104acecac4497bcb"
+    },
+    {
+      "path": "references/captures/github-issues-list/desktop-light-label-filter.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "label-filter",
+      "capturedAt": "2026-12-16T13:26:08.006Z",
+      "sha256": "b8a751a081257ffd6e0f62a03b99abfd091bddee48b7b9509ba625c72b6b4f03"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Filter button (Labels)",
+      "property": "size",
+      "value": "85 x 32px, padding 0 12px, 6px radius, 14px/21px text"
+    },
+    {
+      "target": "Issue title",
+      "property": "font",
+      "value": "16px, weight 500, 24px line height"
+    },
+    {
+      "target": "Label pill",
+      "property": "size",
+      "value": "129 x 20px, padding 0 8px, 12px weight 600, fully rounded"
+    },
+    {
+      "target": "Open count token (query bar)",
+      "property": "font",
+      "value": "14px/21px; valid filter text is rgb(9,105,218) on rgb(221,244,255)"
+    },
+    {
+      "target": "Body font",
+      "property": "value",
+      "value": "Mona Sans VF"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "\"Mona Sans VF\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "21px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(31, 35, 40)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(255, 255, 255)"
+    },
+    {
+      "target": "body",
+      "property": "height",
+      "value": "2379px"
+    },
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "\"Mona Sans VF\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "20px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "30px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(31, 35, 40)"
+    },
+    {
+      "target": "h1",
+      "property": "height",
+      "value": "30px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-family",
+      "value": "\"Mona Sans VF\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-size",
+      "value": "14px"
+    }
+  ],
+  "visual": {
+    "composition": "A black global header sits over a grey repo header with a tab row. Under it a 240px left rail of saved views and a main column with the title, a full-width query box, and one bordered list container whose first row holds the state tabs and filters.",
+    "hierarchy": "The title of each issue is the heaviest thing in its row (16px, weight 500); label pills are the only saturated objects, so scanning picks up category before the metadata line. The green New issue button is the single filled call to action.",
+    "layout": "The list container has a header band with Open, Active and Closed counts at the left and a row of Author, Labels, Projects, Milestones, Assignees, Types and sort at the right. Rows below are separated by 1px lines. A blue left edge marks rows in the current view.",
+    "spacing": "A single-line row is about 64px tall, a two-line title row about 86 to 89px, so about eight rows show per 900px screen. The metadata line is 12px below the title block. Filter buttons are 32px tall.",
+    "typography": "Mona Sans variable at 14px/21px for chrome and 16px/24px weight 500 for titles; metadata is a smaller grey line with the author underlined as a link. Issue numbers are written in the repo path form for copying.",
+    "color": "Neutral surfaces with blue for links and focus, green for open state and the primary action, purple and red label fills supplied by the repository. Dark mode keeps the same structure with the label fills reduced to translucent tints and bright text.",
+    "surfaces": "Flat panels with 1px borders and 6px radius on controls; no shadows on the list, a drop shadow only on the opened menu. The header band is a slightly darker grey than the rows.",
+    "icons": "16px outline Octicons: a circle-dot for open state, a pull-request glyph with a count for linked PRs, and a caret on every filter button."
+  },
+  "interaction": {
+    "observed": [
+      "The Labels button opens a menu with a search field, a Suggestions group with short descriptions, and a checkbox list of labels each with a colour dot",
+      "Menu rows are separated by hairlines and the first suggestion is highlighted with a blue left bar",
+      "The menu is anchored under the button and overlays the toolbar and list without moving them"
+    ],
+    "notObserved": [
+      "Selecting a label and the resulting query text",
+      "Sort menu",
+      "Compact versus comfortable layout toggle effect",
+      "Keyboard navigation inside the menu"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the left rail and most tabs disappear into a More menu, the filter row keeps Author, Labels and Projects and overflows the rest behind an ellipsis, the layout toggle drops under the filters, and titles wrap to three lines with the label pills flowing inline after the last word."
+  },
+  "accessibility": [
+    "Label pills carry text, so colour is not the only identifier",
+    "The URL redirected from the facebook organisation path to a renamed react path; the capture reflects the redirected page",
+    "Menu rows use real checkboxes, which gives a large and familiar target"
+  ],
+  "principles": [
+    "Mirror every filter control in a visible query string so state is readable and copyable",
+    "Use a row of same-height outline buttons with carets for filters; one shape signals one kind of control",
+    "Let titles wrap and keep labels inline after the title instead of in a fixed column",
+    "Show descriptions only for the suggested group of a filter menu, not for every option"
+  ],
+  "implementation": [
+    "Filter button: 32px high, 0 12px padding, 6px radius, 14px text, caret icon right",
+    "List row: state icon 16px at left, title 16px/500, labels as 20px pills inline, metadata 12px grey below",
+    "Count tokens beside Open and Closed as small rounded pills",
+    "On narrow screens keep three filters visible and move the rest behind an overflow button"
+  ],
+  "doNotCopy": [
+    "The query-language box in an interface where users never type filters; it adds an expert path that needs documentation",
+    "Repository-defined label colours: they are user content and give no palette guidance"
+  ],
+  "limitations": [
+    "Signed-out view; signed-in views add assignee avatars, bulk selection and other controls not seen here",
+    "Row heights are read from screenshots and a few DOM boxes, and vary with title length",
+    "The repository content visible on the day will have changed since capture"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "GitHub, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

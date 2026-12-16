@@ -1,0 +1,9 @@
+{
+  "name": "@di/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "di": "./src/di.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "node --test src/di.test.ts" },
+  "devDependencies": { "@di/schema": "workspace:^", "@types/node": "^26.6.12", "typescript": "^7.0.2" }
+}

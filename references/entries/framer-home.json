@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "framer-home",
+  "name": "Framer home page",
+  "source": "Framer",
+  "url": "https://www.framer.com/",
+  "evidenceType": "production-marketing",
+  "productCategory": "Website builder and AI design agent",
+  "directions": [
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "bento-grid",
+    "ai-assistant",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "dark",
+    "left-aligned-hero",
+    "glow-ui",
+    "product-frame",
+    "tight-tracking",
+    "tabbed-sections",
+    "cookie-banner"
+  ],
+  "summary": "Pure black page with a left-aligned 54px headline, a white pill CTA and a neon-blue glowing agent prompt in the first frame. At scroll, a full editor mock (pages, canvas, agent panel) replaces it, then feature sections on a bento grid.",
+  "visual": {
+    "composition": "Header is a 1200px container with logo, four dropdowns, Log in and a white Sign up pill. The headline starts at x=120, is two lines and about 725px wide, with a grey 17px sub, a white Get started pill, a Connect with row of three icons, and a New Branding Update label pushed to the far right. Below, a 1200px rounded frame holds a dark-blue glowing prompt window typing 'Create a sleek bl...'.",
+    "hierarchy": "White 54px headline and the white pill are the two brightest items, so the eye goes headline then button. The glowing blue prompt box is the only saturated hue on screen and draws second attention. At 1500px scroll the section headline 'The website builder for shipping standout sites' is smaller (about 40px), subordinating it to the editor mock.",
+    "layout": "Everything aligns to a 1200px container (x=120 to 1320). The editor mock splits into three panes: a 250px pages sidebar, a 560px centred canvas showing a Haus studio site, and a 250px agent panel with a Style tab. Feature blocks below use a 3-column row of short captions and then asymmetric tiles (uptime figure, chart, collection list).",
+    "spacing": "About 135px above the headline (after a 64px header), 30px between headline and sub, 40px to the CTA row and 60px to the frame. Inside the editor mock rows sit on a 30px pitch. Section gaps are large, about 150 to 200px, and the full-page capture shows several blank bands that are unrevealed content.",
+    "typography": "Headline in a geometric grotesque (GT Walsheim Medium) 54px, weight 500, line-height 54px (1.0), tracking -2.16px (-0.04em). h2 44px/48.4px at -1.76px (-0.04em). UI text and small headings in Inter Variable at 14 to 15px with near-zero tracking. The display face is only used for large type, which gives a clear display/UI split.",
+    "color": "True black #000 page and white text; secondary text is white at reduced opacity (grey). Accent is a saturated electric blue (glow around the prompt box, Publish button, selected canvas label). Mock sites inside the frame supply the other colours (green field, red flower).",
+    "surfaces": "Frames are dark with 1px low-contrast borders and about 24px radius; the editor mock panes are darker greys (about #111 and #1A1A1A). The prompt box has a neon blue border and outer bloom glow, the main expressive surface effect. Buttons are white pills (about 8px radius for Sign up, about 6px for Get started).",
+    "icons": "Thin outline icons in the editor (home, file, folder, search, layers) at 16px in grey; round monochrome logo marks for the Connect with row. Avatars with a count badge appear in the editor toolbar."
+  },
+  "interaction": {
+    "observed": [
+      "The hero prompt shows a typing caret after partial text, so the prompt types itself",
+      "Editor mock shows Home selected with a lighter filled row and Pages tab selected",
+      "A cookie consent card appears bottom-left on desktop (visible in the full capture) and bottom on mobile with an Ok button",
+      "The hero shows a video duration chip (0:36) at mobile width"
+    ],
+    "notObserved": [
+      "Hover and focus states of the nav dropdowns and buttons were not captured",
+      "The section tabs, video playback and template marketplace interactions were not exercised",
+      "The cookie banner was not dismissed and may overlay content in some captures"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav reduces to logo, Log in, Sign up and a menu icon, the headline wraps to 4 lines at about 38px with a hyphenated world-class, the CTA and Connect with row stay on one line, and the glow prompt becomes a 270px-wide video-like tile with a time chip."
+  },
+  "accessibility": [
+    "Grey sub copy on black is likely about 7:1 at 17px, but the mock UI text at 9 to 11px is decorative",
+    "Headline hyphenation at 390px splits world-class across two lines and hurts reading",
+    "The cookie card overlaps the page on mobile and covers the second section; its Ok button is small (about 32px high)",
+    "Auto-typing hero demo needs a pause option and reduced-motion fallback"
+  ],
+  "principles": [
+    "Combine a 1.0 line-height display face at -0.04em with a neutral UI face at 14 to 15px to separate brand from tool",
+    "Use one saturated glowing element on pure black so the demo is the focus",
+    "Show the real editor as an anatomy with three panes before listing features",
+    "Keep a left-aligned hero with a small grey sub and one white pill, and put secondary news at the far right"
+  ],
+  "implementation": [
+    "Display: 54/54/-0.04em weight 500; section h2 44/48/-0.04em; UI Inter 14/20 with -0.01em",
+    "Prompt glow: 1px #2B4BFF border plus box-shadow 0 0 40px rgba(43,75,255,0.6), 24px radius",
+    "Editor mock: 1200px frame, panes 250/560/250px, row pitch 30px, selected row filled with rgba(255,255,255,0.08)",
+    "Consent card should be a bottom-left 360px card with at least 40px action targets"
+  ],
+  "doNotCopy": [
+    "Pure black with large neon blue glow if the product will be used for long periods or printed: halation and fatigue",
+    "An editor mock whose text is below 11px; it is promotional and would fail as real UI",
+    "Display weight 500 at -0.04em for small headings under 32px"
+  ],
+  "limitations": [
+    "Marketing page; the editor mock is a promotional rendering and not proof of the real canvas UI",
+    "The cookie banner was visible in the mobile and full-page captures and could not be dismissed in a normal visit, so some frames are partly covered",
+    "Report describes Framer as dark with #0066ff and Inter; the DOM shows GT Walsheim for display headings and Inter for UI, and the accent in the frames is a lighter electric blue; exact accent hex was not measured",
+    "Many sections in the full capture are blank dark panels because they animate in on scroll"
+  ],
+  "confidence": "high",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/framer-home/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:32:24.146Z",
+      "sha256": "15c7c7a8fc9ccd583a0c77f110d49f3ed0fccdb8dfbad6862164b63e725e4fa8"
+    },
+    {
+      "path": "references/captures/framer-home/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:32:27.213Z",
+      "sha256": "4864d0fce5aa6bd60c4272258b353036252ee3d7edccab3626cf1fc335c8d434"
+    },
+    {
+      "path": "references/captures/framer-home/desktop-dark-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "dark",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:32:51.317Z",
+      "sha256": "a0cff7248026226d9268adac10034624e0e4ec6d5ffbe3d1b26dfabacb8a31a5"
+    },
+    {
+      "path": "references/captures/framer-home/desktop-dark-scroll-1500.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-1500",
+      "capturedAt": "2026-12-16T13:32:58.757Z",
+      "sha256": "81b74ff74af8237dc67a28ed3d5ec67b040aa6a5f6041aed8732c1faa136eb74"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(0, 0, 0)"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-family",
+      "value": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "54px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "line-height",
+      "value": "54px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "letter-spacing",
+      "value": "-2.16px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-size",
+      "value": "44px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "line-height",
+      "value": "48.4px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "letter-spacing",
+      "value": "-1.76px"
+    },
+    {
+      "target": "h3 (dark)",
+      "property": "font-family",
+      "value": "\"Inter Variable\", \"Inter Variable Placeholder\", sans-serif"
+    },
+    {
+      "target": "h3 (dark)",
+      "property": "font-size",
+      "value": "15px"
+    },
+    {
+      "target": "h3 (dark)",
+      "property": "line-height",
+      "value": "20.25px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-family",
+      "value": "\"Inter Variable\", \"Inter Variable Placeholder\", sans-serif"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-size",
+      "value": "14px"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Framer",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

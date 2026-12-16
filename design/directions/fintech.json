@@ -1,0 +1,31 @@
+{
+  "id": "fintech",
+  "name": "Fintech Precision",
+  "philosophy": "Every figure must be findable, comparable and explainable. Numbers come first, in aligned tabular columns, with the sum shown so a user can check it by eye. Colour is a statement of fact: it reports status and never decorates. Trust comes from showing how a value was reached and what will happen next. What this gives up: surprise. Predictability is the product, so expression lives in precision and wording.",
+  "useCases": ["Banking, payments, billing and accounting", "Operations, inventory, logistics and admin tools", "Any product where a misread number costs money"],
+  "notFor": ["Brand storytelling", "Leisure products where precision feels cold"],
+  "references": ["mercury-demo", "stripe-checkout-demo", "stripe-home", "stripe-docs-payments", "wise-home", "ramp-home", "plausible-live-demo", "grafana-play", "github-issues-list"],
+  "typography": {
+    "sans": "IBM Plex Sans Variable", "display": "IBM Plex Sans Variable", "mono": "IBM Plex Mono",
+    "rules": ["Amounts use tabular-nums, align right and keep a fixed number of decimals within a column.", "State the currency once in the column header, not on every row. Show it beside any figure that stands alone.", "The main figure uses the display role at weight 500. Minor units may be text-muted.", "Use a true minus sign for negatives. Never rely on red alone."]
+  },
+  "color": {
+    "neutral": "Cool grey", "accent": "Petrol, for actions and focus. It is clearly apart from every status hue",
+    "rules": ["Green means settled or received, amber needs attention, red means failed or overdue. Nothing else uses them.", "An ordinary debit is plain text. Red is kept for problems, so that a problem is visible.", "Pair each status colour with a word."]
+  },
+  "surface": {
+    "radius": "5px controls, 8px cards", "elevation": "Hairlines. Shadow only under overlays.",
+    "rules": ["Tables sit on bg.surface with horizontal rules.", "Totals are separated by a stronger rule, like a ledger."]
+  },
+  "density": "Medium. 36px controls and 40px rows, so a row is easy to follow across.",
+  "motion": { "fast": "80ms", "base": "120ms", "rules": ["Never animate a figure counting up: for a moment it shows a false value.", "Show pending states honestly, and say how long they usually take."] },
+  "adaptation": {
+    "button": "Name the action and the amount: Send $2,915.40. Use loading for any money movement.",
+    "table": "Numeric columns right-aligned with sortable headers. Long tables paginate and keep the total visible.",
+    "input": "Use numeric for amounts. Validate on blur and keep the user's formatting.",
+    "badge": "Always use the dot and the word together.",
+    "dialog": "Confirm irreversible transfers with recipient, amount, fee and arrival date."
+  },
+  "recommendedPatterns": ["data-table", "filters", "dashboard-overview", "kpi-cards", "review-approval", "multi-step-form", "checkout"],
+  "antiPatterns": ["Coloured figures with no defined meaning", "Rounded or abbreviated amounts with no way to see the exact value", "Infinite scroll on financial records", "Fees revealed at the last step", "Gauges, donuts and 3D charts where a table would answer"]
+}

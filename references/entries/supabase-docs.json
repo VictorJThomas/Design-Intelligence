@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "supabase-docs",
+  "name": "Supabase documentation home and guide page",
+  "source": "Supabase",
+  "url": "https://supabase.com/docs",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Developer documentation",
+  "directions": [
+    "quiet",
+    "editorial"
+  ],
+  "patterns": [
+    "documentation",
+    "sidebar-navigation",
+    "search",
+    "command-palette",
+    "header-toolbar",
+    "code-display",
+    "landing-section"
+  ],
+  "tags": [
+    "three-column-docs",
+    "grouped-sidebar",
+    "on-this-page",
+    "ai-assist",
+    "framework-grid",
+    "dark"
+  ],
+  "summary": "Docs home with a short hero, a tabbed prompt-and-CLI install card and a three-column grid of framework quickstarts, plus a guide page with a grouped left nav, a reading column about 700px wide and a right rail of page tools and an in-page index.",
+  "captures": [
+    {
+      "path": "references/captures/supabase-docs/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:15:20.907Z",
+      "sha256": "3e4f686fe40c83c3db28c37c54bdd65f66f36814eb48bf48a587fedad2727fd0"
+    },
+    {
+      "path": "references/captures/supabase-docs/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:15:25.901Z",
+      "sha256": "8f3bcb38cf57c93ce45797fb9bf9b35e7e81701f634b499fa2a5a53615491ca7"
+    },
+    {
+      "path": "references/captures/supabase-docs/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:15:30.715Z",
+      "sha256": "b9062fa0fe2190c33bece481b5c63928ef915ad319274ad69a06445bdeb05e03"
+    },
+    {
+      "path": "references/captures/supabase-docs/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:15:35.733Z",
+      "sha256": "489e2e939a862a3bacb46fe1eca791140a2a3ecced72360a7b737011bb03c551"
+    },
+    {
+      "path": "references/captures/supabase-docs/desktop-dark-article-page.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "article-page",
+      "capturedAt": "2026-12-16T17:15:43.197Z",
+      "sha256": "ff68dce6de27a31598973cccb45fa442e1847660aa075233e9428ff3e9a28580"
+    },
+    {
+      "path": "references/captures/supabase-docs/desktop-light-search-open.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "search-open",
+      "capturedAt": "2026-12-16T17:15:49.866Z",
+      "sha256": "ffa07c8bc77342fc54a2f1d2307fd37819c192c02ba0b7bbca3b301193dd4d9b"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Guide-page title (h1)",
+      "property": "font",
+      "value": "34px, weight 600, 37.8px line height"
+    },
+    {
+      "target": "Section heading (h2)",
+      "property": "font",
+      "value": "22px, weight 600, 29.3px line height"
+    },
+    {
+      "target": "Body and nav link",
+      "property": "font",
+      "value": "16px, 24px line height, weight 500"
+    },
+    {
+      "target": "Header buttons",
+      "property": "font",
+      "value": "13px, weight 500"
+    },
+    {
+      "target": "Text colour",
+      "property": "color",
+      "value": "oklch(0.1 0 337.5), near-black"
+    },
+    {
+      "target": "Framework tile",
+      "property": "size",
+      "value": "about 64px icon square in a row of about 88px pitch, three columns about 275px apart"
+    },
+    {
+      "target": "Sidebar link pitch (guide page)",
+      "property": "size",
+      "value": "about 29px between single-line items"
+    }
+  ],
+  "visual": {
+    "composition": "A 56px top bar with product-section menus, a wide search field, an Ask AI button and Sign up. The home page is a hero band with icon, 34px title and a two-line intro, set against a tabbed install card at the right, then a hairline and a 'Connect a framework' section where a short heading column at the left sits beside a three-column tile grid.",
+    "hierarchy": "Titles are one step larger than their neighbours and the only other large objects are the framework tiles, so the first screen offers two paths: read the intro or pick a framework. The green Sign up button is the only filled button; Ask AI is outlined.",
+    "layout": "The guide page uses three columns: a 284px left nav with small-caps group labels, a reading column to about x=1055 at 1440px, and a right rail with a video thumbnail, a feedback prompt, AI tool links and an in-page contents list. Card links to next pages sit in a two-column grid under the intro.",
+    "spacing": "Sidebar rows are about 29px apart with 32 to 40px before each group label, so groups read as sections without cards. The reading column uses about 28px paragraph pitch and 20px between lead and list.",
+    "typography": "A geometric sans at 16px for prose with weight 500 and the title at 34px weight 600; group labels and right-rail captions use a small uppercase monospace, which separates navigation chrome from prose without colour. Links in prose are underlined.",
+    "color": "Near-black and white with one green accent used for the logo, the active nav item, the section icon and the Sign up button. In dark mode the page becomes near-black with white text and the same green; framework tiles keep each logo's native colour on a bordered square.",
+    "surfaces": "Hairline borders only: a line under the top bar and between sections, bordered 64px logo tiles and bordered cards on the guide page. The install card has a 1px border and a fade-out at the bottom edge with a Show more control on mobile.",
+    "icons": "A green database glyph marks the active product section and small icons start every AI tool link; framework logos are full-colour brand marks inside bordered squares."
+  },
+  "interaction": {
+    "observed": [
+      "Pressing Control+K opens a centred search dialog with a single input over a blurred, dimmed page",
+      "On the guide page the active top-bar section (Products) is bolder and the active left item is green",
+      "Some left-nav items have a chevron at the right, marking a collapsible group",
+      "The install card has tabs (Agent Prompt, CLI) with an underlined active tab and a copy button"
+    ],
+    "notObserved": [
+      "Search results",
+      "Ask AI panel",
+      "Expanding a nav group",
+      "Copy confirmation",
+      "Page-level hover states"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the top bar keeps the logo, a search icon, Ask AI and a menu icon; the hero stacks icon, title and intro, the install card runs full width with a fade and a Show more pill, and framework tiles drop to two columns. The guide page was not captured at mobile width."
+  },
+  "accessibility": [
+    "Small uppercase monospace labels in the right rail and nav are about 11 to 12px and their contrast was not measured",
+    "Active nav is marked by green colour plus an icon on the section heading, but sub-item activity relies on colour",
+    "The search shortcut is shown in the field as keycaps, which helps discoverability"
+  ],
+  "principles": [
+    "Use a short label column beside a tile grid so a choice list needs no cards or descriptions",
+    "Group long sidebars with small uppercase labels and extra space instead of boxes",
+    "Put page tools (feedback, AI, contents) in a right rail so the reading column stays one measure wide",
+    "Reserve one accent colour for active state and the single primary button"
+  ],
+  "implementation": [
+    "Header: 56px, nav menus at left, search with keycap hint, Ask AI outlined, Sign up filled",
+    "Framework tile: 64px bordered square holding a 28 to 32px logo, label to the right, three columns",
+    "Sidebar: group label small uppercase mono, items about 29px apart, chevron for collapsible groups",
+    "Search dialog: single input, dimmed and blurred backdrop, opened by Control+K or the header field"
+  ],
+  "doNotCopy": [
+    "The agent-prompt install card as the first object of a docs home: it fits a product whose users mostly work with coding agents",
+    "The green accent and Supabase logo, which are brand identity",
+    "The 'AI tools' list in the right rail unless the product has matching integrations"
+  ],
+  "limitations": [
+    "Captured while signed out; no project-specific content",
+    "Search results, AI chat and page tools were not opened",
+    "Tile and sidebar sizes marked 'about' come from screenshots, not DOM reads",
+    "The guide page capture exists only in dark mode"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "Supabase, Inc.",
+    "license": "Documentation content is open source; the site's visual design and captures are all rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

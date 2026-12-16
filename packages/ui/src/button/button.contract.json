@@ -1,0 +1,34 @@
+{
+  "name": "Button",
+  "id": "button",
+  "status": "stable",
+  "summary": "Triggers an action. Use one primary per view; everything else is secondary or ghost.",
+  "import": "import { Button } from \"@di/ui\"",
+  "useWhen": ["The user commits, starts or cancels an action", "A link must look like an action: use asChild with an anchor"],
+  "avoidWhen": ["The control only shows an icon: use IconButton", "The control toggles a persistent setting: use Switch", "Navigating between views of one object: use Tabs"],
+  "props": [
+    { "name": "variant", "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"", "default": "secondary", "required": false, "description": "Emphasis. danger is only for destructive actions." },
+    { "name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "default": "md", "required": false, "description": "Heights come from the direction: control-sm, control-md, control-lg." },
+    { "name": "loading", "type": "boolean", "default": "false", "required": false, "description": "Shows a spinner, blocks activation, keeps width and accessible name." },
+    { "name": "unavailableReason", "type": "string", "default": null, "required": false, "description": "Blocks activation while staying focusable, and announces why. There is no plain disabled prop." },
+    { "name": "icon", "type": "ReactNode", "default": null, "required": false, "description": "Leading icon, 16px. Mark it aria-hidden." },
+    { "name": "asChild", "type": "boolean", "default": "false", "required": false, "description": "Applies styles and behaviour to the single child element." }
+  ],
+  "variants": { "variant": ["primary", "secondary", "ghost", "danger"], "size": ["sm", "md", "lg"] },
+  "states": {
+    "default": "Solid fill (primary, danger), hairline border (secondary) or bare (ghost).",
+    "hover": "One surface or action step. Colour only, no movement.",
+    "active": "One further step while pressed.",
+    "focusVisible": "Shared focus-ring: 2px outline with a 2px gap.",
+    "selected": "Not applicable: use Switch, Tabs or a menu item for persistent selection.",
+    "disabled": "unavailableReason: 55% opacity, aria-disabled, focusable, reason exposed as description and tooltip.",
+    "loading": "Spinner replaces the label visually; aria-busy is set and the name is kept.",
+    "error": "Not applicable: report the failure next to the action or in a Toast."
+  },
+  "keyboard": [{ "keys": "Enter, Space", "action": "Activate" }],
+  "aria": ["Native button element, type=button by default", "aria-disabled instead of disabled, so the reason can be reached by keyboard", "aria-busy while loading"],
+  "responsive": "Does not wrap or shrink. Stack full-width buttons in the layout on narrow screens.",
+  "tokens": ["button.primary-bg", "button.primary-text", "bg.surface", "border.default", "status.danger", "focus.ring"],
+  "patterns": ["form", "header-toolbar", "empty-state", "review-approval", "hero"],
+  "example": "<Button variant=\"primary\" loading={isSaving} onClick={save}>Save changes</Button>"
+}

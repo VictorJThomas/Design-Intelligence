@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "radix-dialog-docs",
+  "name": "Radix Primitives: Dialog docs",
+  "source": "Radix UI (WorkOS)",
+  "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Headless component library documentation",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "documentation",
+    "code-display",
+    "form",
+    "detail-panel"
+  ],
+  "tags": [
+    "dual-scheme",
+    "live-demo",
+    "three-column-docs",
+    "api-tables",
+    "quick-nav",
+    "focus-management"
+  ],
+  "summary": "Component docs page with a live demo stage over a gradient, tabbed code with a collapsed code block, a feature checklist and API tables per part. The demo opens a modal with first-field focus, a 70% scrim and a 6px-radius card.",
+  "captures": [
+    {
+      "path": "references/captures/radix-dialog-docs/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:50.354Z",
+      "sha256": "ea788422a75a843aa2dad341c7a571f0ff1cbdecb3357ebebfdc7b06b026e32f"
+    },
+    {
+      "path": "references/captures/radix-dialog-docs/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:53.949Z",
+      "sha256": "ac4d465ca37870ba339f86b29ab3a0350a4e492266ef2ceb5562d60e6daa1ad4"
+    },
+    {
+      "path": "references/captures/radix-dialog-docs/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:56.989Z",
+      "sha256": "5837413eb45c4224d19e2f85d2df0fae19c05e5e32e6fad7db7fb073553d203b"
+    },
+    {
+      "path": "references/captures/radix-dialog-docs/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:59.896Z",
+      "sha256": "097672082b54d40c10cbe9fca5f5bce6c86a79c322babfb57f5900f67fa89978"
+    },
+    {
+      "path": "references/captures/radix-dialog-docs/desktop-light-dialog-open.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "dialog-open",
+      "capturedAt": "2026-12-16T13:31:12.107Z",
+      "sha256": "1735f85e7860f1fef20d99aea7c111bf93df22902c87467af64b4f8ec17f8d98"
+    },
+    {
+      "path": "references/captures/radix-dialog-docs/desktop-dark-dialog-open.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "dialog-open",
+      "capturedAt": "2026-12-16T13:31:17.364Z",
+      "sha256": "0c16df9ffab7d7a5fdee9c7ceb3b2b0b4f88dc2ec104f34562e145bb89bbca7d"
+    },
+    {
+      "path": "references/captures/radix-dialog-docs/desktop-light-scroll-2300.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-2300",
+      "capturedAt": "2026-12-16T13:31:22.908Z",
+      "sha256": "d473ac0ed94af54c2b98bf460bb83adb2cb6acf2ce84bd0d27d360b437c6b23e"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "35px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "40px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-0.7px"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "18px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "26px"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgba(0, 7, 20, 0.624)"
+    },
+    {
+      "target": "p (dark)",
+      "property": "color",
+      "value": "rgba(241, 247, 254, 0.71)"
+    },
+    {
+      "target": "nav a",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "code",
+      "property": "font-family",
+      "value": "soehneMono, \"soehneMono Fallback\", Menlo, monospace, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "code",
+      "property": "background-color",
+      "value": "rgba(0, 143, 245, 0.098)"
+    },
+    {
+      "target": "code (dark)",
+      "property": "background-color",
+      "value": "rgba(0, 119, 255, 0.227)"
+    },
+    {
+      "target": "button",
+      "property": "border-radius",
+      "value": "6px"
+    },
+    {
+      "target": "[role=dialog] (demo, light)",
+      "property": "width x height (live DOM)",
+      "value": "500px x 268.5px"
+    },
+    {
+      "target": "[role=dialog] (demo, light)",
+      "property": "border-radius / padding / background (live DOM)",
+      "value": "6px / 25px / rgb(252, 252, 252)"
+    },
+    {
+      "target": "overlay (demo)",
+      "property": "background-color (live DOM)",
+      "value": "rgba(0, 0, 0, 0.7)"
+    },
+    {
+      "target": "[role=dialog] (demo)",
+      "property": "animation-duration (live DOM)",
+      "value": "0.15s"
+    },
+    {
+      "target": "document.activeElement after open",
+      "property": "element (live DOM)",
+      "value": "INPUT#name"
+    }
+  ],
+  "visual": {
+    "composition": "Three columns under a 48px top bar: a 260px sidebar with a search field and grouped component list, a content column about 810px wide (x=388 to 1198), and a Quick nav of anchors at the right. The top bar carries the Radix and WorkOS logos, four product tabs (Themes, Primitives, Icons, Colors) with Primitives as a filled pill, and links, a GitHub icon and the theme toggle.",
+    "hierarchy": "Title 35px, an 18px grey definition sentence, then the demo stage before any prose, so the component is seen before it is explained. Features follow as a checklist with green check chips, then Installation, Anatomy and API reference sections, each with a repeated H2 then table pattern.",
+    "layout": "Demo stage is 810 by 235px with a blue-to-violet gradient and one white button. Directly under it a tab bar (index.jsx, styles.css) with copy and a CSS/Tailwind select, then a code block cropped at five lines with an Expand code button. A small Version and Size block (1.2.0, 12.83 kB) and links (View source, Report an issue) sit to the right of Features.",
+    "spacing": "Sidebar rows are 37px apart with 19px more space between groups; Quick nav rows are 32px apart with an 24px indent for children. API tables have 44px rows with 1px dividers and about 24px between a table and the next sub-heading.",
+    "typography": "A geometric grotesque (untitledSans) at weight 500 for titles: H1 35px with 40px line height and -0.7px tracking, H2 18px at 500; body 18px / 26px with -0.09px; nav 14px / 20px. Code is soehneMono at about 14.4px with a blue text and a pale blue tint chip (about 10% alpha in light, 23% in dark) and 3.4px radius.",
+    "color": "Light and dark are both neutral with blue as the single interactive hue: selected sidebar row (light blue fill in light, deep blue in dark), code chips and links. Green appears only in feature check chips and the Save button in the demo. Secondary text is rgba(0,7,20,0.62) in light and rgba(241,247,254,0.71) in dark.",
+    "surfaces": "The demo card is rgb(252,252,252) with 6px radius and padding of 25px. API tables are 1px-bordered boxes with rounded corners and a bold header row. The code panel has a 1px rim with a bottom fade; the page has no shadows at rest.",
+    "icons": "Small circular check icons in features, info icons next to prop names in tables, a copy icon on code, a magnifier in search, and a cross in the dialog's top-right corner as a round 25px button."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking Edit profile opens a modal in the middle of the stage: a 500px card with a title, description, two labelled fields, a Save changes button and a round close icon at the top-right",
+      "The whole viewport, including the top bar, sidebar and Quick nav, is covered by a scrim that darkens the page behind the dialog",
+      "Focus lands in the Name field with its text pre-selected, and a violet focus ring is drawn around the active input",
+      "In dark, the dialog is near-black with a 1px light rim, Save changes becomes green text on a dark green fill, and field labels are lavender"
+    ],
+    "notObserved": [
+      "Close on Escape, focus return to the trigger, and tab trapping were not exercised",
+      "The collapsed code block expanding, and the CSS/Tailwind select",
+      "The open animation (it runs 0.15s in the DOM, but only a still was captured)"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the sidebar and Quick nav are removed behind a menu icon; the header keeps logos, the theme toggle and the menu; the demo stage stacks full width at about 235px tall; the code block runs past the right edge; the feature list wraps its text beside its check chip."
+  },
+  "accessibility": [
+    "The open dialog is labelled and described by its title and description elements (aria-labelledby and aria-describedby are set)",
+    "Focus moves into the dialog's first field automatically; the page's own feature list states that focus is trapped within a modal",
+    "A 25px round close button is below the common 44px touch target guidance, although it has a larger hit area in some implementations; not measured",
+    "Secondary text rgba(0,7,20,0.62) on white is about 6:1; table type chips (grey on grey) look lower and are not measured"
+  ],
+  "principles": [
+    "Put the live demo before any prose; show code immediately under it with a collapsed preview",
+    "Document each anatomical part with its own heading and a table of props, then a separate table of data attributes",
+    "On opening a modal, move focus to the first field and pre-select its content so typing replaces it",
+    "Use one scrim for the whole viewport, including navigation, so nothing behind remains interactive",
+    "Keep dialog cards plain: 500px wide, 6px radius, 25px padding, and a corner close button"
+  ],
+  "implementation": [
+    "Scrim rgba(0,0,0,0.7), content 500px max width, 6px radius, 25px padding, enter animation about 150ms",
+    "Wire aria-labelledby and aria-describedby to Title and Description parts",
+    "Doc layout: 260px sidebar, 810px content, right Quick nav with child anchors",
+    "Code panel collapsed at five lines with an Expand control and a fade"
+  ],
+  "doNotCopy": [
+    "A 25px icon-only close without a visible name on touch devices",
+    "A 70% black scrim on pages that already use black dark mode: it hides the difference between page and overlay",
+    "Code that overflows the right edge on phones without a visible scroll cue"
+  ],
+  "limitations": [
+    "A documentation site for an unstyled library; the demo is styled by the docs and does not show how a real product would theme it",
+    "Interaction was captured as stills; Escape, focus return and trapping are claimed by the page but were not tested here",
+    "Dialog metrics were read from the live DOM in a light-scheme pane; the dark dialog values were not measured",
+    "The report mentions Radix only as a headless-primitives choice; nothing it says was contradicted"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "WorkOS, Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

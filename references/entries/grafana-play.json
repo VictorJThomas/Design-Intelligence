@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "grafana-play",
+  "name": "Grafana Play: Banking Executive Overview dashboard",
+  "source": "Grafana Labs",
+  "url": "https://play.grafana.org/d/appenv-banking-exec-overview/banking-executive-overview",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Observability dashboards",
+  "directions": [
+    "quiet",
+    "fintech"
+  ],
+  "patterns": [
+    "app-shell",
+    "sidebar-navigation",
+    "header-toolbar",
+    "dashboard-overview",
+    "kpi-cards",
+    "analytics"
+  ],
+  "tags": [
+    "dark-first",
+    "stat-panels",
+    "time-range-picker",
+    "dense-toolbar",
+    "panel-grid",
+    "collapsible-nav"
+  ],
+  "summary": "Dark operations dashboard in a persistent app shell: left nav, breadcrumb and search bar, then a toolbar with time range and refresh, an introductory text panel, a row of eight coloured stat panels and three chart panels. The time picker is a two-column popover.",
+  "captures": [
+    {
+      "path": "references/captures/grafana-play/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:32.839Z",
+      "sha256": "c016eab49f8664fb57f3b8a67e951ff955784a753f7daa43081939072b530f5c"
+    },
+    {
+      "path": "references/captures/grafana-play/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:46.637Z",
+      "sha256": "eca5fbabc6c43d27ce0e71d4e245ad078f896b31a21210a28794765cbdb571c2"
+    },
+    {
+      "path": "references/captures/grafana-play/desktop-light-time-picker.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "time-picker",
+      "capturedAt": "2026-12-16T13:25:01.708Z",
+      "sha256": "3f88675c09aa2bcd94cc90a361453cff674512db4f8294dd31178d0480e52b84"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Toolbar button (time range)",
+      "property": "size",
+      "value": "151 x 28px, 14px weight 500, padding 0 8px, fill rgb(32,36,41)"
+    },
+    {
+      "target": "Toolbar button group",
+      "property": "radius",
+      "value": "8px"
+    },
+    {
+      "target": "Sidebar nav row (Explore)",
+      "property": "size",
+      "value": "280 x 32px, 14px/22px, text rgb(146,153,162)"
+    },
+    {
+      "target": "Panel title",
+      "property": "font",
+      "value": "14px, weight 500, 22px line height, rgb(201,206,212)"
+    },
+    {
+      "target": "Panel header",
+      "property": "size",
+      "value": "38px tall with 8px padding"
+    },
+    {
+      "target": "Font family",
+      "property": "value",
+      "value": "Inter, Helvetica, Arial"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "Inter, Helvetica, Arial, sans-serif"
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "22px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(201, 206, 212)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(4, 6, 8)"
+    },
+    {
+      "target": "body",
+      "property": "height",
+      "value": "900px"
+    }
+  ],
+  "visual": {
+    "composition": "The shell is three layers: a 280px nav rail on the left with no surface fill, a top bar of breadcrumb, search and account actions, and a rounded content panel inset from the edges. Inside it a right-hand 40px tool strip floats at the edge. The dashboard itself is a 24-column panel grid.",
+    "hierarchy": "The eight stat panels are the loudest objects: saturated fills (green, red, blue, purple) with 40px or larger numerals and a sparkline, so they read before the charts. Chart panels below are quiet dark cards whose only colour is the series.",
+    "layout": "A text panel spans the full width, then eight equal stat panels (about 118px wide each) share one row, then three chart panels of roughly equal width. On a 390px screen the nav becomes a hamburger, the toolbar wraps onto two rows and every panel stacks full width, with stat numerals scaling up to about 60px.",
+    "spacing": "Controls are 28px tall and the nav pitch is 32px, with 14px/22px text throughout. Panels are separated by about 8px, which makes the grid read as one surface of tiles.",
+    "typography": "Inter at 14px/22px for chrome and panel titles at weight 500; the dashboard title in the text panel is about 26px. Stat values are set very large and cropped by the panel, so number size is the main hierarchy device.",
+    "color": "Near-black page, slightly lighter panel fill, grey nav text and an orange accent only on the active nav row and the selected time preset. Stat fills carry meaning-free hue here (red for a success rate is a threshold colour); chart series use green, yellow, blue and red.",
+    "surfaces": "Panels have a 1px low-contrast border and about 6px radius, no visible shadow. Popovers sit on a slightly lighter layer with the same border. Stat panels flood the whole tile with colour rather than using a coloured chip.",
+    "icons": "Thin 16px outline icons beside each nav label, with chevrons marking expandable groups. The toolbar uses icon-only buttons with chevrons for step back, step forward and zoom out."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking the time-range button opens a popover with two columns: an absolute range form (From, To, apply) and a searchable list of presets",
+      "The active preset row has a filled background and an orange bar on its left edge",
+      "The picker footer states the active timezone and offers a link to change time settings",
+      "The trigger's chevron flips upward while the popover is open"
+    ],
+    "notObserved": [
+      "Panel hover tooltips",
+      "Panel menu and view mode",
+      "Auto-refresh updates",
+      "Nav group expansion",
+      "Dashboard variables"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the left rail collapses into a hamburger, breadcrumb truncates, search becomes an icon and the toolbar wraps. Stat panels stack one per row at full width; this loses the single-row comparison the desktop grid gives."
+  },
+  "accessibility": [
+    "Grey nav text rgb(146,153,162) on near-black is above 4.5:1; the dimmer chart axis labels were not measured",
+    "White numerals on the light green and light blue stat fills look lower contrast than on the red and purple fills; not measured",
+    "Status colour in the stat tiles has no text label of its own beyond the number"
+  ],
+  "principles": [
+    "Give headline numbers their own coloured tile so they are found before any chart",
+    "Put time range, refresh interval and share in one 28px toolbar row that stays in place across dashboards",
+    "Pair an absolute range form with preset shortcuts in one popover, with the active preset marked",
+    "Keep chrome at one size (14px/22px) and let the data panels carry colour"
+  ],
+  "implementation": [
+    "Toolbar: 28px buttons grouped with 8px outer radius, icon plus label plus chevron for pickers",
+    "Nav: 32px rows, 14px text, expand chevron right, active row filled with an accent-tinted background",
+    "Stat tile: 38px header with 14px/500 title, value centred, sparkline anchored to the bottom edge",
+    "Time picker: 2-column popover, preset list searchable, active row marked by fill plus left bar"
+  ],
+  "doNotCopy": [
+    "Full-bleed saturated stat fills for non-threshold metrics: they overstate importance when several are on screen",
+    "The 24-column drag-grid assumption: it suits editable dashboards, not fixed layouts",
+    "Grafana logo, nav taxonomy and product names"
+  ],
+  "limitations": [
+    "A demo dashboard with generated data; the page rendered dark whichever colour scheme the browser requested, so the 'light' capture label only records the request and no light theme was seen",
+    "Only one dashboard and one popover were captured; edit mode and panel options were not reached",
+    "The 'tool strip' on the right edge was seen but its icons were not opened"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "Grafana Labs",
+    "license": "Product code is AGPL-3.0; the visual design and captures are all rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

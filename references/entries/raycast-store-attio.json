@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "raycast-store-attio",
+  "name": "Raycast Store: Attio extension",
+  "source": "Raycast",
+  "url": "https://www.raycast.com/xmok/attio",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Extension store listing for a CRM",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "detail-panel",
+    "gallery",
+    "documentation",
+    "ai-assistant"
+  ],
+  "tags": [
+    "dark",
+    "store-listing",
+    "tab-pill",
+    "scope-aware-actions",
+    "confirm-before-write",
+    "drafts",
+    "readme-tables"
+  ],
+  "summary": "A store page for a third-party CRM extension: header with icon, install button and install count, pill tabs, a screenshot strip and a README with a metadata sidebar. The README documents read-only scopes and confirmation before any AI write.",
+  "captures": [
+    {
+      "path": "references/captures/raycast-store-attio/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:02.724Z",
+      "sha256": "5ef5adf3c40f24f93e3faaa7aab8610683c43f5da135369e0d4e3a3e145f7300"
+    },
+    {
+      "path": "references/captures/raycast-store-attio/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:06.788Z",
+      "sha256": "3eb9cf2d8b12d275f01aba7c08360d11e768f92bcdd653e8d111c5319e528953"
+    },
+    {
+      "path": "references/captures/raycast-store-attio/desktop-dark-scroll-1100.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-1100",
+      "capturedAt": "2026-12-16T13:29:23.380Z",
+      "sha256": "3aac431fd415f2449fcd32dbe05ee81cd26887579b225ab9a167e9b822c295ec"
+    },
+    {
+      "path": "references/captures/raycast-store-attio/desktop-dark-commands-tab.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "commands-tab",
+      "capturedAt": "2026-12-16T13:29:29.973Z",
+      "sha256": "f567c109a59f161d8acb617c45dce50510f9c0ae00c9730ba648673079c4b3c5"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(7, 8, 10)"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "20px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "line-height",
+      "value": "48px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "border-radius",
+      "value": "8px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "height",
+      "value": "40px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "box-shadow",
+      "value": "rgba(255, 255, 255, 0.05) 0px 1px 0px 0px inset, rgba(255, 255, 255, 0.25) 0px 0px 0px 1px, rgba(0, 0, 0, 0.2) 0px -1px 0px 0px inset"
+    },
+    {
+      "target": "code (dark)",
+      "property": "font-size",
+      "value": "12px"
+    },
+    {
+      "target": "code (dark)",
+      "property": "background-color",
+      "value": "rgba(255, 255, 255, 0.2)"
+    },
+    {
+      "target": "code (dark)",
+      "property": "border-radius",
+      "value": "4px"
+    },
+    {
+      "target": "a (dark)",
+      "property": "color",
+      "value": "rgb(156, 156, 157)"
+    }
+  ],
+  "visual": {
+    "composition": "Same floating header as the home page. Below it a purple haze at the top of the page frames a listing header: a 96px rounded app icon, the name at 20px, a one-line description truncated with an ellipsis, a row of meta (author, 286 installs, AI Extension), and at right an Install Extension button with a split dropdown. A pill tab group (Overview, Commands, Version History) sits under it, then a two-column body.",
+    "hierarchy": "Name and install button first, meta second, then tabs. In the body, a strip of three screenshots comes before the README, and a sidebar of metadata (Contributors, Compatibility, Categories, Source code) sits right of it in 14px grey labels. README headings are 32px in weight 600, which is larger than the listing title.",
+    "layout": "Left column about 880px (screenshots then README), right sidebar about 225px at x=1066. Screenshots are three 280px tiles clipped at the right with an arrow, on a red and dark-blue backdrop that echoes the home hero. Commands tab lists 13 commands as rows with a tiny icon, bold name and a one-line grey description, separated by hairlines.",
+    "spacing": "Tab group is about 48px tall with a 1px rim. Rows in the Commands list are about 83px apart. README sections have about 60px above each 32px heading, and tables use about 48px rows.",
+    "typography": "Inter. H2 32px at 600 with a 48px line; listing title 20px at 600; README paragraphs 16px/24px; buttons 14px at 500 with +0.2px tracking. Inline code is a 12px JetBrains Mono at weight 300 in a pale chip with a 4px radius; shortcut and scope names appear as code chips throughout the README.",
+    "color": "Page rgb(7,8,10) with a faint purple gradient behind the listing header. Text is white; secondary links and nav are rgb(156,156,157). Links in the README are light blue. The hue in screenshots is Raycast's red and blue; the app icon is monochrome white on black.",
+    "surfaces": "Buttons use a 1px rgba(255,255,255,0.25) ring plus a 1px inset top highlight and 8px radius at 40px high. The tab group is a rounded rim container with a filled pill for the selected tab. README tables are bordered with a 1px rim and rounded corners; a tip is shown as a left-ruled quote. No heavy shadows.",
+    "icons": "App icon in a 96px rounded square. 16px outline icons for installs, AI Extension, platforms (Apple and Windows logos) and GitHub. Commands use the extension's own small glyph."
+  },
+  "interaction": {
+    "observed": [
+      "Selecting the Commands tab swaps the body to a list headed Commands 13 and highlights the tab with a filled pill; the header and sidebar stay fixed",
+      "At 1100px scroll the floating header overlaps the README and remains legible, the text behind it blurs under the header"
+    ],
+    "notObserved": [
+      "Install Extension flow and the split dropdown",
+      "Screenshot carousel arrow, Version History tab, and Share"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the listing header becomes a centred stack: icon, name, description, meta row, Share button. The tab group wraps so that Version History drops to a second row inside the rounded container, which looks like a layout flaw. The install button and the sidebar are not visible in the first screen."
+  },
+  "accessibility": [
+    "README body is white on rgb(7,8,10), high contrast; grey sidebar labels at 14px rgb(156,156,157) are about 7:1",
+    "The tab group wraps unevenly on mobile; tab semantics were not inspected",
+    "Light-blue links in the README are distinguishable from text by colour only in the screenshots; underline was not verified"
+  ],
+  "principles": [
+    "Show only the actions a credential can actually perform: the README says a read-only token sees no write actions instead of errors",
+    "Gate AI creation behind confirmation and honour the same scopes as the manual commands",
+    "Preserve half-finished forms as drafts when the overlay is dismissed",
+    "State dependencies that are easy to miss (tasks need the member scope) in a table keyed by scope and command",
+    "Make listings scannable: icon, name, one line, three meta items and a single primary button"
+  ],
+  "implementation": [
+    "Listing header: 96px icon, name, one-line description with ellipsis, meta row, primary install button with a secondary dropdown",
+    "Pill tab group, selected tab filled; stack on mobile with a horizontal scroll instead of wrapping",
+    "README tables for scope-to-feature mapping with code chips",
+    "Hide, not disable, actions that the current permission cannot perform, and say so in docs"
+  ],
+  "doNotCopy": [
+    "Wrapping a rounded tab pill onto two rows on mobile",
+    "Clipping the screenshot strip without making the arrow obvious",
+    "The store's purple header haze if your product page has to look neutral"
+  ],
+  "limitations": [
+    "Third-party extension page: the AI confirmation and draft behaviour are documented in README text and not observed in a running product",
+    "The report's claims of scoped write gates, draft saving and pre-write confirmation for the Attio extension match the README. They describe documented behaviour, not behaviour tested here",
+    "Store page chrome is Raycast's; the README content belongs to the extension author",
+    "Only the Overview and Commands tabs were captured at desktop width"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Raycast Technologies Ltd; extension text by its contributors",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

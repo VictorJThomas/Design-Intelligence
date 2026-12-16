@@ -1,0 +1,54 @@
+{
+  "name": "FilterBar",
+  "id": "filter-bar",
+  "pattern": "filters",
+  "purpose": "Search, filter popovers and removable chips that describe and change the same state.",
+  "import": "import { FilterBar } from \"@di/patterns\"",
+  "useWhen": [
+    "A list or table can be narrowed by a few attributes",
+    "The result count matters"
+  ],
+  "avoidWhen": [
+    "Fewer than about ten items: show them all",
+    "Complex boolean queries: build a dedicated query editor"
+  ],
+  "directions": {
+    "quiet": "Same-height outline buttons and a hairline chip row.",
+    "fintech": "Show counts beside filter names and keep the result count visible.",
+    "editorial": "Fewer filters; prefer search first.",
+    "expressive": "Pill radii come from the direction; do not add colour to chips."
+  },
+  "composition": [
+    "Search input",
+    "One popover button per filter, with a count when applied",
+    "Chips for every applied value, each removable",
+    "Clear all",
+    "Result count in a polite live region"
+  ],
+  "components": [
+    "input",
+    "button",
+    "popover",
+    "checkbox",
+    "radio-group",
+    "icon-button",
+    "drawer"
+  ],
+  "interaction": [
+    "Typing updates the query in controlled state; the caller debounces",
+    "Removing a chip or clearing all returns focus to the search box",
+    "Under 768px the popovers collapse into one Filters button opening a drawer with every filter and a Show results button"
+  ],
+  "responsive": "Popovers from 768px; one drawer (bottom sheet on phones) below.",
+  "accessibility": [
+    "Container is a search landmark",
+    "Chip remove buttons name the filter: Remove filter Status: Open",
+    "The result count is aria-live polite and uses singular and plural",
+    "Each filter panel is a named dialog; the drawer groups options in fieldsets"
+  ],
+  "references": [
+    "github-issues-list",
+    "plausible-live-demo"
+  ],
+  "example": "<FilterBar filters={filters} value={value} onChange={setValue} resultCount={128} />"
+}

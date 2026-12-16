@@ -1,0 +1,275 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "baymard-cart-abandonment",
+  "name": "Baymard: Cart abandonment rate, 50 statistics",
+  "source": "Baymard Institute",
+  "url": "https://baymard.com/blog/cart-abandonment-rate",
+  "captureDate": "2026-12-16",
+  "evidenceType": "publication",
+  "productCategory": "UX research publication on e-commerce checkout",
+  "directions": [
+    "fintech",
+    "editorial"
+  ],
+  "patterns": [
+    "article",
+    "checkout",
+    "data-table",
+    "kpi-cards",
+    "analytics"
+  ],
+  "tags": [
+    "research-article",
+    "stat-hero",
+    "on-this-page-nav",
+    "horizontal-bar-chart",
+    "faq",
+    "source-table",
+    "checkout-research",
+    "cart-abandonment"
+  ],
+  "summary": "Research article with a light title area, then a dark stat block (70.22% average abandonment across 50 studies) with four supporting figures, then a reasons-for-abandonment bar chart, FAQs and a 50-row source table. Used here for its checkout findings and for how it presents statistics with provenance.",
+  "captures": [
+    {
+      "path": "references/captures/baymard-cart-abandonment/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:20:27.294Z",
+      "sha256": "eddde57cb89a50416e184a06d7bd2e239364916a4dbbf20f62538e075014108a"
+    },
+    {
+      "path": "references/captures/baymard-cart-abandonment/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:20:33.016Z",
+      "sha256": "d612e136ca5adef4e893fe1919a3f479e22317fa3698786f83f0cc272d9e2fc3"
+    },
+    {
+      "path": "references/captures/baymard-cart-abandonment/desktop-light-scrolled-stats.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled-stats",
+      "capturedAt": "2026-12-16T17:21:00.924Z",
+      "sha256": "6159fbb88f15c9543ed10d02fa665f9bf1f0b5915bacbaed968da4e038a19265"
+    },
+    {
+      "path": "references/captures/baymard-cart-abandonment/desktop-light-scrolled-reasons.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled-reasons",
+      "capturedAt": "2026-12-16T17:21:09.126Z",
+      "sha256": "93b497f16bdbcba1bb79c8bd91bcd018b8ab3e0a022503abd730841d6a53131e"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "Figtree, \"Figtree Fallback\""
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "380"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(45, 51, 57)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "39px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "550"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "46.8px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(31, 36, 41)"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "550"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "36.8px"
+    },
+    {
+      "target": "nav a",
+      "property": "height",
+      "value": "50px"
+    },
+    {
+      "target": "button",
+      "property": "border-radius",
+      "value": "6px"
+    },
+    {
+      "target": "table",
+      "property": "border",
+      "value": "1px solid rgb(223, 229, 236)"
+    },
+    {
+      "target": "table",
+      "property": "border-radius",
+      "value": "8px"
+    },
+    {
+      "target": "th",
+      "property": "font-size",
+      "value": "12px"
+    },
+    {
+      "target": "th",
+      "property": "letter-spacing",
+      "value": "0.3px"
+    },
+    {
+      "target": "th",
+      "property": "background-color",
+      "value": "rgb(248, 250, 252)"
+    },
+    {
+      "target": "th",
+      "property": "padding",
+      "value": "12px 16px"
+    },
+    {
+      "target": "td",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "td",
+      "property": "height",
+      "value": "44.25px"
+    },
+    {
+      "target": "td",
+      "property": "color",
+      "value": "rgb(55, 65, 81)"
+    }
+  ],
+  "visual": {
+    "composition": "A dark navy 56px nav bar with the wordmark, then a white article page: breadcrumb, a left sticky On this page index (about 215px) with 13 entries, and a 756px article column beginning at x=476. The column opens with two topic pills, a 39px title, a grey standfirst, a byline with date and read time, a framed illustration of the reasons chart, then a dark navy stat panel with the headline number.",
+    "hierarchy": "In the stat panel, 70.22% is set at about 85px in white, far larger than anything else, with four supporting tiles (50 studies, 55 to 84 percent range, 35.26 percent lift, $260B recoverable) as 26px figures with 13px captions, and two buttons (Cite this statistic filled white, See all 50 studies outlined). The article title is 39px, section headings 32px, body 16px, so the number outranks the title.",
+    "layout": "Three columns: index, article, and implicit right margin. Charts and the stat panel are full article width inside rounded cards with a 1px light border; the bar chart labels sit left (about 250px) and bars start at a shared x. The final source table has columns Rate, Source, Study year and Retrieved with 44px rows.",
+    "spacing": "Body paragraphs have a 28px line pitch on 16px type (judged from pixels; the measured body line height is 24px). Sections are separated by about 100px. Table cells use 12px 16px padding with a 39px header row and 44px body rows.",
+    "typography": "Figtree throughout: 16px at weight 380 for body, 39px at 550 for the title with a 46.8px line, 32px at 550 for h2, 12px at 550 with 0.5px tracking for small uppercase labels. The index and nav use 16px regular. The table uses 14px with 12px uppercase-style headers at 0.3px tracking on a pale grey fill.",
+    "color": "Body text rgb(45,51,57), headings rgb(31,36,41), secondary rgb(101,114,129), links in a medium blue, nav and stat panel in deep navy (about rgb(11,35,60)). In the charts, one blue is used for all bars and a red bar marks the top abandonment reason (extra costs) in the illustration at the top; in the in-article chart all bars are one blue, so there is no emphasis colour.",
+    "surfaces": "Cards have 1px borders in rgb(223,229,236), 8px radius and no shadow; the stat panel is a solid navy block with 16px radius and slightly lighter navy tiles inside. Pills for topics are fully rounded with a 1px border. Buttons are 6px radius at 37px high.",
+    "icons": "A clock icon beside the read time, a down arrow in the See all 50 studies button, chevrons on nav items, a cart glyph in a red tile in the header illustration."
+  },
+  "interaction": {
+    "observed": [
+      "The On this page index highlights the section in view with a 2px blue left rule and darker text (Cart abandonment rate over time in the first frame, Why Users Abandon Their Cart in the later frame)",
+      "The chart carries a legend and instruction text saying hovering a dot reveals source and year, so it is interactive",
+      "In the Resources nav item, a blue underline marks the current section"
+    ],
+    "notObserved": [
+      "The chart hover tooltips and the Cite this statistic dialog were not opened",
+      "FAQ item collapse behaviour was not observed",
+      "Sorting of the 50-study table was not tested"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav collapses to Navigation with a hamburger, the sticky index disappears, the breadcrumb wraps to three lines, the title wraps to four lines, and the illustration scales to full width with its text too small to read; the stat panel starts below the fold."
+  },
+  "accessibility": [
+    "Body rgb(45,51,57) on white is about 12:1; secondary grey rgb(101,114,129) is about 4.8:1",
+    "The in-article chart encodes values with bar length and direct labels, so it does not depend on colour, but all bars share one blue with white 12px labels inside the bar, which is hard to read on short bars (9 percent)",
+    "The illustration at the top is a picture with its text unreadable on mobile"
+  ],
+  "principles": [
+    "Extra costs are the leading controllable reason (40 percent): show shipping, tax and fees before the final step and show a running total",
+    "Prevent forced registration (18 percent) with guest checkout",
+    "Distrust of the site with card details (19 percent) is a UI problem: use clear security cues, familiar payment methods and consistent styling on the payment step",
+    "Shorten the form: an ideal checkout needs 12 to 14 form elements (7 to 8 fields) while the average US checkout shows 23.48 elements (14.88 fields)",
+    "A total that cannot be calculated up front (12 percent) and slow or unclear delivery (20 percent) are separate causes: show the order cost and delivery estimate early",
+    "Errors and crashes (17 percent) and declined cards (10 percent) need recovery paths that keep entered data",
+    "Mobile has higher abandonment risk because of form entry and weak error recovery",
+    "Present a statistic with its method and provenance: name the number of studies, the range, the formula and list every source in a table"
+  ],
+  "implementation": [
+    "Show a cost summary with shipping and tax estimates in the cart, before checkout starts",
+    "Offer guest checkout as the default path and move account creation after the purchase",
+    "Cut the default checkout to the 12 to 14 element range, hiding optional fields behind links",
+    "State delivery date alongside price in the summary",
+    "Present KPIs as one very large figure with 3 to 4 supporting tiles, a source link and a cite action",
+    "Source table: 12px uppercase headers on a pale fill, 14px cells, 44px rows, 1px border, 8px radius"
+  ],
+  "doNotCopy": [
+    "The 70 percent figure as a target for your own product: it is an unweighted average of vendor studies, not a benchmark for a specific site",
+    "The use of one blue for all bars with in-bar white labels, which fails on short bars",
+    "Reading the reasons list as shares of a whole: the chart notes multiple selections were allowed, so the percentages do not sum to 100",
+    "Baymard's illustration and branding"
+  ],
+  "limitations": [
+    "Publication, not product UI: it evidences research claims and page design, not user behaviour in any specific checkout",
+    "Findings come from page text read once on the capture date; the underlying 140-issue benchmark is behind a paywall and was not seen",
+    "Comparison with section E-Commerce and Consumer Applications of the report: the figures that the report quotes match the live page (70.22 percent, 55 to 84 percent range, 35.26 percent lift, $260B on $738B of US and EU sales, 42 percent just browsing, then 40, 20, 19, 18, 17 and 17 percent, 12 to 14 elements versus 23.48 elements and 14.88 fields)",
+    "Contradictions with the report: the report says 134 usability guidelines, while the live page says 140 documented checkout usability causes; the report calls 23.48 the average of leading US sites, while the page attributes it to its benchmark database of US checkout flows and separately says 60 leading sites have on average 39 areas to improve",
+    "The report omits the lower reasons that matter for fintech: 13 percent unsatisfactory returns, 12 percent could not see the total up front, 10 percent card declined, 9 percent too few payment methods, 7 percent do not know",
+    "The report says the research is dated October 2026; the page shows October 28, 2026 both as published and updated"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Baymard Institute ApS",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

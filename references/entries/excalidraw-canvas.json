@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "excalidraw-canvas",
+  "name": "Excalidraw whiteboard canvas",
+  "source": "Excalidraw",
+  "url": "https://excalidraw.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Whiteboard and diagramming tool",
+  "directions": [
+    "quiet",
+    "expressive"
+  ],
+  "patterns": [
+    "app-shell",
+    "header-toolbar",
+    "command-palette",
+    "empty-state",
+    "settings",
+    "theming"
+  ],
+  "tags": [
+    "floating-toolbar",
+    "canvas-first",
+    "properties-panel",
+    "hand-drawn-hints",
+    "shortcut-badges",
+    "icon-only-tools"
+  ],
+  "summary": "A near-empty canvas surrounded by small floating islands: a top tool strip with letter shortcuts, a menu button and Share at the corners, zoom and undo bottom left. Hand-drawn arrows and a handwriting face teach the controls on first load.",
+  "captures": [
+    {
+      "path": "references/captures/excalidraw-canvas/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:40.250Z",
+      "sha256": "d8bfb02a849d14e2ac14b3f9095128ec05f2481a242e41010e564767a6d2f288"
+    },
+    {
+      "path": "references/captures/excalidraw-canvas/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:46.250Z",
+      "sha256": "2361f499c167ae5aea6cfbb8c9d43f24934451c529321c440c505718c0863076"
+    },
+    {
+      "path": "references/captures/excalidraw-canvas/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:52.199Z",
+      "sha256": "a0b9675c1bfd7d9f6efc6193f92e23281fda2419131217cc6e429be1b9e54ec4"
+    },
+    {
+      "path": "references/captures/excalidraw-canvas/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:30:58.098Z",
+      "sha256": "2361f499c167ae5aea6cfbb8c9d43f24934451c529321c440c505718c0863076"
+    },
+    {
+      "path": "references/captures/excalidraw-canvas/desktop-light-rectangle-tool-properties.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "rectangle-tool-properties",
+      "capturedAt": "2026-12-16T13:31:12.434Z",
+      "sha256": "b25eb9eb52a1c9e5be2228d9c6cab5458289fdd35d48b1d27017a5be75a23ee7"
+    },
+    {
+      "path": "references/captures/excalidraw-canvas/desktop-light-main-menu-open.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "main-menu-open",
+      "capturedAt": "2026-12-16T13:31:19.734Z",
+      "sha256": "64ce04b49036335a251c5772a20920ee4f0f090f27ebcb2b26d1c02c002545c1"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Toolbar island",
+      "property": "size",
+      "value": "542 x 44px, padding 4px, radius 8px, white fill"
+    },
+    {
+      "target": "Tool button",
+      "property": "size",
+      "value": "36 x 36px, radius 8px"
+    },
+    {
+      "target": "Menu trigger button",
+      "property": "size",
+      "value": "36 x 36px, padding 10px, fill rgb(236,236,244), radius 8px"
+    },
+    {
+      "target": "Interface font",
+      "property": "value",
+      "value": "Assistant, system-ui"
+    },
+    {
+      "target": "Text colour",
+      "property": "color",
+      "value": "rgb(27, 27, 31)"
+    }
+  ],
+  "visual": {
+    "composition": "Everything except the welcome block floats over a blank canvas: a centred 542px tool strip at the top, menu at the top left, Share and a promo button at the top right, zoom and history controls at the bottom left, help at the bottom right. The centre holds a logo and a short text list of start actions.",
+    "hierarchy": "The selected tool has a lilac fill and a heavier icon; Share is the one solid violet button. The welcome logo is the largest object, but every hint is in light grey handwriting so it recedes the moment the user draws.",
+    "layout": "Control islands are aligned to the corners with about 16px margins and never take space from the canvas. A properties panel of about 196px wide drops down on the left when a drawing tool is selected, with labelled groups for stroke, background, width, style, sloppiness, edges, opacity and layers.",
+    "spacing": "Tool buttons are 36px squares with about 4px gaps and sit in a 44px strip with 4px padding. In the properties panel each group has about 24px between label baselines and swatch rows 27px tall.",
+    "typography": "The interface uses Assistant at 12 to 14px; the only display type is a handwriting face used for the logo and onboarding hints, which sets the product's tone without affecting the controls. Tool shortcut letters appear as tiny 9px subscripts at each icon's bottom right.",
+    "color": "Greys on white with one violet-indigo accent for selection and Share. The stroke and background swatches show five hue choices plus a custom slot, so the palette of the tool is limited and legible.",
+    "surfaces": "Islands are white with a 1px border and a soft diffuse shadow at 8px radius; the page behind is white, so the shadow is the only separator. The main menu is a larger island that covers part of the canvas.",
+    "icons": "Single-weight outline icons at 16px with rounded joins, all drawn on one grid, with letter shortcuts beside each tool; the lock icon at the left toggles keeping a tool active."
+  },
+  "interaction": {
+    "observed": [
+      "Pressing the R key selects the rectangle tool: its button fills with a dark square and the hint text disappears",
+      "Selecting a drawing tool opens the properties panel on the left with grouped swatches and segmented choices",
+      "The menu button opens a list with shortcut text, a highlighted command palette item, links, a theme switch of light, dark and system, a language selector and canvas background swatches"
+    ],
+    "notObserved": [
+      "Drawing, selecting and moving elements",
+      "Dark theme appearance (requested scheme did not change the UI)",
+      "Collaboration and Share dialog",
+      "Command palette itself",
+      "Library panel"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the tool strip moves to a bottom bar of seven tools (hand, lasso, pen, eraser, rectangle, arrow, text) plus an overflow, the Share and promo buttons are removed, history buttons sit above the bar, and the welcome text rewraps. Zoom controls are not visible."
+  },
+  "accessibility": [
+    "The default hint text is light grey handwriting and its contrast is low; it is decorative guidance and not essential",
+    "Tool shortcuts are shown as 9px subscripts, which is below comfortable reading size",
+    "Theme choice is stored in the app, not taken from the system by default, so prefers-color-scheme did not change the capture"
+  ],
+  "principles": [
+    "Let the work surface fill the viewport and put controls in small floating islands at the corners",
+    "Open a contextual properties panel only when a tool needs it, with labelled groups of 3 to 5 options",
+    "Teach by drawing hints onto the empty state itself and remove them after first use",
+    "Show each tool's single-key shortcut on its button so the toolbar is also the cheat sheet"
+  ],
+  "implementation": [
+    "Tool strip: 44px island with 4px padding, 36px buttons, 8px radius, selected state a tinted fill",
+    "Properties panel: 196px wide, group label 12px above a row of 27 to 32px swatches or segmented buttons",
+    "Menu: sections divided by hairlines, accent colour on the single promoted item",
+    "At mobile widths move the tool strip to the bottom edge and drop secondary buttons"
+  ],
+  "doNotCopy": [
+    "The hand-drawn face and arrows in a product whose output is not sketch style",
+    "Shortcut subscripts at 9px, which fail legibility on a normal display",
+    "The Excalidraw+ promo placement beside the primary Share button"
+  ],
+  "limitations": [
+    "Only an empty canvas was captured; the look with content, selection handles or a collaboration cursor is unknown",
+    "The dark theme was not reached because it is switched in a menu and not by the system scheme",
+    "Measured sizes come from two elements; spacing in the properties panel is from the screenshot"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "Excalidraw contributors",
+    "license": "Application code is MIT-licensed; captures of the hosted interface are kept non-redistributable",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

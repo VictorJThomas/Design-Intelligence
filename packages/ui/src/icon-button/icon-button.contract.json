@@ -1,0 +1,113 @@
+{
+  "name": "IconButton",
+  "id": "icon-button",
+  "status": "stable",
+  "summary": "A square button that shows only an icon. The required label is its accessible name and tooltip.",
+  "import": "import { IconButton } from \"@di/ui\"",
+  "useWhen": [
+    "A familiar icon carries the action in a toolbar, table row or input affix",
+    "A toggle such as bold or favourite: use pressed"
+  ],
+  "avoidWhen": [
+    "The action is unfamiliar or important: use Button with text",
+    "The control changes a persistent setting: use Switch"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "What it does. Used as aria-label and title."
+    },
+    {
+      "name": "variant",
+      "type": "\"secondary\" | \"ghost\"",
+      "default": "ghost",
+      "required": false,
+      "description": "Ghost for dense toolbars, secondary when it needs a visible boundary."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "md",
+      "required": false,
+      "description": "Square, from the direction's control heights; never under 24px."
+    },
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Toggle state, sets aria-pressed. Leave undefined for a plain action."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "As Button: spinner, blocks activation, keeps the name."
+    },
+    {
+      "name": "unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "As Button: blocks activation, stays focusable, announces why."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "One icon element, marked aria-hidden."
+    }
+  ],
+  "variants": {
+    "variant": [
+      "secondary",
+      "ghost"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "states": {
+    "default": "Bare icon (ghost) or hairline border (secondary).",
+    "hover": "One surface step. Colour only.",
+    "active": "One further step while pressed.",
+    "focusVisible": "Shared focus-ring: 2px outline with a 2px gap.",
+    "selected": "pressed: selected surface and aria-pressed=true.",
+    "disabled": "unavailableReason: 55% opacity, aria-disabled, focusable, reason exposed as description and tooltip.",
+    "loading": "Spinner replaces the icon; aria-busy is set and the name is kept.",
+    "error": "Not applicable: report failures next to the action or in a Toast."
+  },
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Activate or toggle"
+    }
+  ],
+  "aria": [
+    "Native button with aria-label from label",
+    "aria-pressed only when pressed is provided",
+    "aria-disabled instead of disabled",
+    "aria-busy while loading"
+  ],
+  "responsive": "Square at control-sm/md/lg heights; the smallest direction size is 28px, above the 24px target minimum.",
+  "tokens": [
+    "bg.hover",
+    "bg.selected",
+    "text.secondary",
+    "border.default",
+    "focus.ring"
+  ],
+  "patterns": [
+    "header-toolbar",
+    "data-table",
+    "search"
+  ],
+  "example": "<IconButton label=\"Bold\" pressed={bold} onClick={toggleBold}><Bold aria-hidden /></IconButton>"
+}

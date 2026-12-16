@@ -1,0 +1,31 @@
+{
+  "id": "expressive",
+  "name": "Expressive Consumer",
+  "philosophy": "The product has a personality and shows it in the first second: one oversized statement, one saturated field, one clear thing to do. The expression is concentrated rather than spread around, so the rest of the screen can stay simple and fast. Designed at phone size first, with thumb-sized controls. What this gives up: density and neutrality. It dates faster than the others, and it tires people who must look at it all day.",
+  "useCases": ["Consumer apps and their marketing", "Launches, campaigns and events", "Creative tools speaking to new users"],
+  "notFor": ["Data-heavy tools", "Contexts of stress, loss or risk, such as health results or debt", "Signed-in work surfaces used daily"],
+  "references": ["framer-home", "raycast-home", "superhuman-home", "wise-home", "ramp-home", "notion-home", "stripe-press", "pudding-home", "ai-in-design-report"],
+  "typography": {
+    "sans": "Onest Variable", "display": "Bricolage Grotesque Variable", "mono": "Geist Mono Variable",
+    "rules": ["One hero line at weight 800, line height below 1 and tracking near -0.048em. Keep it under seven words.", "Everything else is plain Onest at 15 to 17px. The contrast in scale is the design.", "Check line breaks at 390px by hand. Giant type fails there first."]
+  },
+  "color": {
+    "neutral": "Clean, slightly violet grey", "accent": "Cobalt for actions, citron for the feature field",
+    "rules": ["One saturated field per screen. Two compete and neither wins.", "brand.feature is a surface, never text or a status.", "Keep status colours off the feature surface, or they lose their meaning."]
+  },
+  "surface": {
+    "radius": "Pill controls, 22px cards, 26px overlays", "elevation": "Soft shadow in light, inset highlight in dark.",
+    "rules": ["Use large shapes and few of them.", "Nested corners shrink inward: outer radius minus padding."]
+  },
+  "density": "Generous. 42px default and 52px large controls for thumbs.",
+  "motion": { "fast": "120ms", "base": "220ms", "rules": ["One signature moment per page, triggered by the user.", "Nothing loops, pulses or follows the cursor."] },
+  "adaptation": {
+    "button": "Size lg for the main action. Verb plus object: Start a planter.",
+    "input": "Pill shape at 42px or taller. Multi-line fields use the item radius.",
+    "table": "Usually wrong here. Use a list with one figure per row.",
+    "drawer": "Prefer a bottom sheet on phones.",
+    "empty-state": "A good place for voice and the feature colour."
+  },
+  "recommendedPatterns": ["hero", "landing-section", "onboarding", "pricing", "gallery"],
+  "antiPatterns": ["Purple gradients, glowing orbs and sparkle icons", "A bento grid as the default layout", "Every section shouting at the same volume", "Custom cursors", "Expression in settings, errors or payment steps"]
+}

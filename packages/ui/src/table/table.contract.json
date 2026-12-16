@@ -1,0 +1,118 @@
+{
+  "name": "Table",
+  "id": "table",
+  "status": "stable",
+  "summary": "Semantic table parts with numeric columns, sortable headers, selected rows, density, a sticky header and a focusable scroll region. Not a data grid.",
+  "import": "import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from \"@di/ui\"",
+  "useWhen": [
+    "Comparing records across columns",
+    "Small to medium lists the user scans and sorts"
+  ],
+  "avoidWhen": [
+    "Cells are editable, resizable or virtualised: use a data-grid engine",
+    "A single record: use a definition list or Card",
+    "Layout only: use CSS grid"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "On Table. Names the scroll region."
+    },
+    {
+      "name": "density",
+      "type": "\"compact\" | \"comfortable\"",
+      "default": "comfortable",
+      "required": false,
+      "description": "On Table. Comfortable rows use the direction's row height; compact is 8px shorter."
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "On Table. Needs a height on the region (regionClassName)."
+    },
+    {
+      "name": "numeric",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "On TableHead and TableCell. Right-aligned with tabular figures."
+    },
+    {
+      "name": "sort",
+      "type": "\"ascending\" | \"descending\" | \"none\"",
+      "default": null,
+      "required": false,
+      "description": "On TableHead. With onSort, the header becomes a button and sets aria-sort."
+    },
+    {
+      "name": "onSort",
+      "type": "() => void",
+      "default": null,
+      "required": false,
+      "description": "On TableHead."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "On TableRow."
+    }
+  ],
+  "variants": {
+    "density": [
+      "compact",
+      "comfortable"
+    ]
+  },
+  "states": {
+    "default": "Hairline row dividers on the surface.",
+    "hover": "Row takes table.row-hover.",
+    "active": "Not applicable: rows are not pressable; put controls in cells.",
+    "focusVisible": "Inset focus-ring on the scroll region and on sort buttons.",
+    "selected": "table.row-selected background, aria-selected, and an accent bar on the first cell.",
+    "disabled": "Not applicable: rows hold their own controls.",
+    "loading": "Not applicable: render skeleton rows from the caller.",
+    "error": "Not applicable: render an error row or message from the caller."
+  },
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Focus the scroll region, then sort buttons and cell controls"
+    },
+    {
+      "keys": "Arrow keys",
+      "action": "Scroll the focused region"
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Sort from a header button"
+    }
+  ],
+  "aria": [
+    "Native table, thead, tbody, th scope=col",
+    "aria-sort on sortable headers",
+    "Scroll region has role=region, a label and tabindex=0",
+    "Optional caption names the table"
+  ],
+  "responsive": "The region scrolls in both directions; the header stays sticky when it has a fixed height.",
+  "tokens": [
+    "table.header-bg",
+    "table.row-hover",
+    "table.row-selected",
+    "border.subtle",
+    "border.default",
+    "size.row",
+    "accent.interactive"
+  ],
+  "patterns": [
+    "data-table",
+    "filters"
+  ],
+  "example": "<Table label=\"Invoices\"><TableHeader><TableRow><TableHead>Customer</TableHead><TableHead numeric>Amount</TableHead></TableRow></TableHeader><TableBody><TableRow><TableCell>Acme</TableCell><TableCell numeric>1,200.00</TableCell></TableRow></TableBody></Table>"
+}

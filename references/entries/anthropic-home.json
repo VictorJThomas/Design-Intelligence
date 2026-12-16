@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anthropic-home",
+  "name": "Anthropic home page",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/",
+  "evidenceType": "production-marketing",
+  "productCategory": "AI research lab and model provider",
+  "directions": [
+    "editorial"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "gallery",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "serif-sans-pairing",
+    "halftone-collage",
+    "paper-background",
+    "pill-nav",
+    "statement-headline",
+    "dark-footer"
+  ],
+  "summary": "Warm off-white page opened by a three-line statement that switches from bold sans to regular serif mid-sentence, then a full-width halftone illustration. Below, model announcements sit in tinted panels and a row of tall collage tiles acts as the story index.",
+  "visual": {
+    "composition": "The first screen is a masthead row of pills, one 3-line statement, and an illustration that spans the whole 1265px content width and runs off the bottom of the 900px viewport. There is no button and no product screenshot above the fold; the image is the only focal object. Below it, three announcement panels and a ruled 'Learn more' row start the index.",
+    "hierarchy": "One sentence carries the page. Its first clause is set in bold sans and the rest in regular serif at the same size, so the eye reads the bold clause as the headline and the serif as the subheading without any size step. Navigation pills are small and low-contrast so they stay behind the statement.",
+    "layout": "A single container with about 80px side margins holds everything: pills left, centred wordmark, tools right, then headline, image, cards on one left and right edge. Announcement panels are three equal columns; the story tiles are four equal portrait columns with about 16px gutters. The centred wordmark collapses to a monogram when the page scrolls, seen in the 1400px scroll capture.",
+    "spacing": "About 80px between the pill row and the headline, about 50px between headline and illustration. Inside announcement panels the text block is separated from the link rows by a large empty gap, so every card ends at the same height whatever the copy length. Hairline rules, not boxes, separate the 'Learn more' heading from the tiles.",
+    "typography": "Two custom families: a serif and a grotesque sans. The h1 measured 40.8px, regular weight, line-height 51px (1.25) and letter-spacing -0.41px (-0.01em); the sans lead-in inside it is bold. Sizes are fractional (16.69px body, 21.37px card titles at weight 700 and 26.7px line-height), which indicates viewport-scaled type. Card titles and tile titles are bold sans; descriptive copy is regular sans in a lighter grey (rgb(61,61,58)).",
+    "color": "Page background rgb(250,249,245), text rgb(20,20,19), secondary text rgb(61,61,58). Hue lives in the artwork only: halftone blue with black grid lines on the hero, and sage, green, mustard and blue collage tiles below. The footer inverts to near-black. The terracotta accent named in the research report was not visible in any captured frame.",
+    "surfaces": "No shadows. Announcement panels are a slightly darker tint than the page with about 16px radius; the inner 'Read announcement' button is a flatter, darker tint with a 2-4px radius. Nav items are pill outlines with a pale fill. Illustration has a small radius of about 4px and a visible paper-grain halftone texture.",
+    "icons": "Thin 1.5px line icons for search, menu, chevrons and arrows, matching the sans text grey. Tag chips use a three-dot glyph in a pill before the category label."
+  },
+  "interaction": {
+    "observed": [
+      "On scroll to 1400px the centred ANTHROPIC wordmark is replaced by a compact monogram while the pill nav stays fixed",
+      "The hero artwork area is blank in the full-page capture, which shows it loads or animates lazily; a pause control sits at its lower right"
+    ],
+    "notObserved": [
+      "Hover, focus and dropdown states of the nav pills were not captured",
+      "Whether the hero illustration animates or rotates between images was not verified",
+      "The accordion footer open state was not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the pill row reduces to a Try Claude pill, search and menu, and the wordmark becomes the monogram. The headline wraps to 7 lines at a similar size and the illustration is cropped to a tall frame showing the left part of the grid."
+  },
+  "accessibility": [
+    "Body grey rgb(61,61,58) on rgb(250,249,245) is high contrast; the lighter tag and date labels in the cards look lower and were not measured",
+    "The hero has a visible pause control, which is the correct mechanism for moving imagery",
+    "The headline mixes two typefaces in one h1, so screen readers get one sentence, which is fine, but the visual hierarchy depends on weight alone"
+  ],
+  "principles": [
+    "Use one sentence with a weight and family switch as headline plus subheading, instead of two text elements",
+    "Let one large illustration carry the brand, and keep hue out of chrome",
+    "Make index cards the same height by pinning link rows to the bottom, not by trimming copy",
+    "Collapse the wordmark to a monogram on scroll to free the masthead"
+  ],
+  "implementation": [
+    "Headline: serif 400 at about 2.8vw (40px at 1440), line-height 1.25, tracking -0.01em, with a bold sans span for the lead clause",
+    "Page tokens: paper #FAF9F5 background, #141413 text, #3D3D3A secondary",
+    "Card panel: tint fill, 16px radius, flex column with margin-top:auto on the link rows",
+    "Full-bleed-to-container image at 1265px wide with about 4px radius and a halftone texture; crop, do not scale, on mobile"
+  ],
+  "doNotCopy": [
+    "The halftone collage art style and the wordmark: they are the brand's identity and read as imitation on another product",
+    "A hero with no call to action, which works for a lab with strong organic traffic but would lose conversions for a product that needs sign-ups",
+    "The all-sans-then-serif switch inside one headline without checking that your two families share x-height"
+  ],
+  "limitations": [
+    "Marketing page, so it does not prove behaviour of the Claude product UI",
+    "The full-page capture shows lazy-loaded areas as blank paper (hero art faded, a large empty band under 'Learn more'); real page rhythm in that zone was not seen, only the 1400px scroll capture shows the tile row",
+    "Report says Anthropic uses a terracotta #d97757 accent; no terracotta appeared in the captured frames, so the accent may live in product or other pages",
+    "Model names and dates on the cards change often; only layout was analysed"
+  ],
+  "confidence": "high",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/anthropic-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:44.700Z",
+      "sha256": "0ffc5080714e4b79573a2057db3dd2cc2eec6ae6083bae083385f5019191e50c"
+    },
+    {
+      "path": "references/captures/anthropic-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:48.288Z",
+      "sha256": "3c25b89577adad590a83f482b79c97e9aca5f768f6e49f613d0e3410f0a25038"
+    },
+    {
+      "path": "references/captures/anthropic-home/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:22:53.770Z",
+      "sha256": "6210ac75100e251164e55c754114c76b23b6ecbcb75023fb918ea1efe3df6ade"
+    },
+    {
+      "path": "references/captures/anthropic-home/desktop-light-scroll-1400.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1400",
+      "capturedAt": "2026-12-16T13:23:06.976Z",
+      "sha256": "d3c339e43dbb1af9cf39265dd668f3ad1086ac423b02b1e82cfefce3354a5d11"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16.6863px"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "25.53px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(20, 20, 19)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(250, 249, 245)"
+    },
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "anthropicSerif, \"anthropicSerif Fallback\", serif"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "40.7843px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "50.9804px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-0.407843px"
+    },
+    {
+      "target": "h3",
+      "property": "font-size",
+      "value": "21.3725px"
+    },
+    {
+      "target": "h3",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "target": "h3",
+      "property": "line-height",
+      "value": "26.7157px"
+    },
+    {
+      "target": "p",
+      "property": "font-family",
+      "value": "anthropicSans, \"anthropicSans Fallback\", sans-serif"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgb(61, 61, 58)"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Anthropic",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

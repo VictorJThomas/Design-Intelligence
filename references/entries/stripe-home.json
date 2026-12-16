@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "stripe-home",
+  "name": "Stripe home page",
+  "source": "Stripe",
+  "url": "https://stripe.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Payments and financial infrastructure",
+  "directions": [
+    "fintech",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "bento-grid",
+    "checkout",
+    "pricing"
+  ],
+  "tags": [
+    "gradient-hero",
+    "light-weight-display-type",
+    "two-tone-headline",
+    "live-ticker",
+    "mega-menu",
+    "embedded-product-tiles",
+    "tabular-nums"
+  ],
+  "summary": "Light marketing page whose hero is a large 300-weight headline in two tones, over a saturated ribbon gradient that crosses the type. The tile grid below embeds mini product UIs, including a receipt table with right-aligned tabular amounts.",
+  "captures": [
+    {
+      "path": "references/captures/stripe-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:43.797Z",
+      "sha256": "ced01b5c94564fe66b3371afdfc76fc4fcc69041bbde74b5a8b2082484054e2e"
+    },
+    {
+      "path": "references/captures/stripe-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:48.089Z",
+      "sha256": "73e01eed47efb66b8c7a7ad909ce738e92926b8d43e15ba0cd7a71a83626d759"
+    },
+    {
+      "path": "references/captures/stripe-home/desktop-light-scrolled.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled",
+      "capturedAt": "2026-12-16T13:22:55.317Z",
+      "sha256": "14095990776b4548ef95d8901820ab2585321dbf3786fbb1d4e4b8cd97506cb7"
+    },
+    {
+      "path": "references/captures/stripe-home/desktop-light-nav-products-hover.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "nav-products-hover",
+      "capturedAt": "2026-12-16T13:23:09.654Z",
+      "sha256": "c42116a20a80136a254ca4a6c64377979216d8bda9afed1be50bd818456c72d4"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "sohne-var, \"SF Pro Display\", sans-serif"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "48px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "300"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "55.2px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-0.96px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h2",
+      "property": "color",
+      "value": "rgb(6, 27, 49)"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgb(100, 116, 141)"
+    },
+    {
+      "target": "button",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "button",
+      "property": "border-radius",
+      "value": "4px"
+    },
+    {
+      "target": "button",
+      "property": "height",
+      "value": "40px"
+    },
+    {
+      "target": "nav a",
+      "property": "transition-duration",
+      "value": "0.24s"
+    },
+    {
+      "target": "Get started button",
+      "property": "background-color",
+      "value": "rgb(83, 58, 253)"
+    },
+    {
+      "target": "Get started button",
+      "property": "height",
+      "value": "48px"
+    },
+    {
+      "target": "Get started button",
+      "property": "border-radius",
+      "value": "4px"
+    },
+    {
+      "target": "Get started button",
+      "property": "padding",
+      "value": "15.5px 24px 16.5px"
+    },
+    {
+      "target": "amount text inside embedded checkout tile ($40.73, $0.01)",
+      "property": "font-variant-numeric",
+      "value": "tabular-nums"
+    }
+  ],
+  "visual": {
+    "composition": "Slim white nav bar, then a hero that starts about 130px below it with a small live-counter line, a four-line headline and two buttons. A wide orange, pink and violet ribbon sweeps diagonally from the top right and passes behind the headline text. A logo strip separates the hero from a tile grid.",
+    "hierarchy": "The headline is first by size (48px at weight 300), then the filled indigo Get started button, then the outlined Sign up with Google button. The headline itself is split into a dark navy first sentence and a mid-grey-blue remainder, so the first claim is read first and the rest is read as supporting copy.",
+    "layout": "Content is boxed between two faint vertical rules about 1350px apart, with a left text edge near x=208. Below the fold the tiles form a bento arrangement: a wide pair on top and three equal tiles below, each tile a titled card with an expand icon at its top right and a product fragment filling the lower half.",
+    "spacing": "Vertical rhythm is loose: about 130px from nav to the counter line and about 50px from headline to buttons. Inside the tiles the embedded UIs are packed tight (9px to 11px text, row pitch around 25px), so the marketing frame is airy while the product fragments are dense.",
+    "typography": "One variable family (sohne-var) in weight 300 for display type. Measured h1 is 48px on a 55.2px line with -0.96px tracking; h2 and the large intro paragraph are 32px on 35.2px. Light weight at large size keeps the headline from feeling heavy next to the saturated gradient. Amounts in the embedded checkout tile use tabular-nums.",
+    "color": "Navy (about rgb(6,27,49)) and slate (rgb(100,116,141)) text on white, with one brand indigo, rgb(83,58,253), used for the primary button and links. The ribbon gradient carries all of the warm hues, so the UI chrome stays near-monochrome. The Affirm radio and Cash App icons inside the tile bring small brand colours as content.",
+    "surfaces": "Tiles are white cards with 1px light borders and about 4px to 8px radius, sitting over pastel gradient fills in their upper halves. Buttons have 4px radius, tighter than most consumer fintech. The chat launcher at lower right is a solid dark pill that overlaps content.",
+    "icons": "Small 12px to 16px outline icons: chevrons on nav items, an expand glyph in lavender square buttons on each tile, brand glyphs for payment methods inside the checkout fragment."
+  },
+  "interaction": {
+    "observed": [
+      "Hovering the Products nav item opens a full-width mega menu: five columns (four product groups plus a More column), each entry as a blue link over a one-line grey description, and a promo card in the last column. The rest of the page blurs and dims behind it, and the chevron flips up.",
+      "The Contact sales button stays visible and unchanged while the menu is open."
+    ],
+    "notObserved": [
+      "The live counter animation, tile expand behaviour and the other nav menus were not captured",
+      "Keyboard and focus behaviour were not captured",
+      "Whether the embedded checkout and dashboard fragments are interactive"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav collapses to a logo and a white menu button. The headline drops to two lines at a smaller size, both buttons become full width and stacked, the gradient ribbon is cropped to the top right, and the logo strip is a horizontal scroller that cuts the third logo off."
+  },
+  "accessibility": [
+    "The grey-blue second half of the headline (rgb(100,116,141)) on white is about 4.6:1, close to the AA limit for body text; at 32px it passes as large text",
+    "The ribbon gradient passes behind headline text, so contrast on the words that overlap the orange and violet areas is lower than on the left part and was not measured",
+    "The mega menu is shown on hover in the capture; keyboard operation was not checked"
+  ],
+  "principles": [
+    "Show the money UI inside the marketing tile, with real line items, subtotal, tax and total in right-aligned tabular figures, so the product demonstrates its own clarity",
+    "Use one saturated hue for actions and keep every other surface neutral; let a single illustration carry the expressive colour",
+    "Split a long headline into a dark claim and a muted elaboration to build two reading levels with colour value alone",
+    "A live counter near the hero (a running figure with many decimals) signals scale and activity without a chart"
+  ],
+  "implementation": [
+    "Set display type at weight 300 and 48px with about -0.02em tracking when the page is otherwise light and quiet",
+    "Apply font-variant-numeric: tabular-nums to every amount, including those in marketing mockups",
+    "Keep primary buttons at 48px high with 24px horizontal padding and 4px radius",
+    "Mega menu: columns of link plus one-line description, 5 columns, promo card last, dim the page behind"
+  ],
+  "doNotCopy": [
+    "The ribbon gradient and its placement behind text: it depends on Stripe's illustration system and lowers headline legibility for a product without that brand recognition",
+    "The logo strip of named companies and the live GDP counter: these are claims only Stripe can make",
+    "The product names and mega menu taxonomy"
+  ],
+  "limitations": [
+    "Marketing page. The embedded checkout, receipt and chart fragments are illustrations, not the live Dashboard, so they do not prove in-app status colours",
+    "The research report says Stripe uses green for settled and red for failed payments and shows 3 to 4 overview figures; none of that is visible on this page and it was not verified first-hand here (the docs and demo entries cover the checkout side)",
+    "The report gives sohne-var and #533afd; both match the live measurement (font family and button background)",
+    "The measured h1 colour read by the tool returned a green value from a hidden duplicate element and was discarded",
+    "Only the top, one scrolled frame and the open menu were captured"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Stripe, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

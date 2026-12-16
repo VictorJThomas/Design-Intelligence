@@ -1,0 +1,65 @@
+{
+  "name": "Skeleton",
+  "id": "skeleton",
+  "status": "stable",
+  "summary": "A placeholder shaped like content that is loading, with one Loading message for the whole group.",
+  "import": "import { Skeleton } from \"@di/ui\"",
+  "useWhen": [
+    "The layout is known and content will arrive in about 1 to 10 seconds"
+  ],
+  "avoidWhen": [
+    "The wait is under about 300ms: show nothing",
+    "A single action is busy: use the loading prop of that control"
+  ],
+  "props": [
+    {
+      "name": "shape",
+      "type": "\"block\" | \"text\" | \"circle\"",
+      "default": "block",
+      "required": false,
+      "description": "Rounding and default size."
+    },
+    {
+      "name": "SkeletonGroup.label",
+      "type": "string",
+      "default": "Loading",
+      "required": false,
+      "description": "The one message assistive technology hears."
+    }
+  ],
+  "variants": {
+    "shape": [
+      "block",
+      "text",
+      "circle"
+    ]
+  },
+  "states": {
+    "default": "Pulsing active-surface shape.",
+    "hover": "Not applicable: Not interactive.",
+    "active": "Not applicable: Not interactive.",
+    "focusVisible": "Not applicable: Not focusable.",
+    "selected": "Not applicable: Not selectable.",
+    "disabled": "Not applicable: Not interactive.",
+    "loading": "This is the loading state; the pulse stops under prefers-reduced-motion.",
+    "error": "Not applicable: Replace with EmptyState variant error if loading fails."
+  },
+  "keyboard": [],
+  "aria": [
+    "Each Skeleton is aria-hidden",
+    "SkeletonGroup is role=status with one visually hidden message",
+    "Wrap the loaded region in aria-busy yourself if it updates in place"
+  ],
+  "responsive": "Size with className to match the real content, so layout does not jump.",
+  "tokens": [
+    "bg.active",
+    "radius.item",
+    "radius.card"
+  ],
+  "patterns": [
+    "dashboard-overview",
+    "data-table",
+    "detail-panel"
+  ],
+  "example": "<SkeletonGroup><Skeleton shape=\"text\" /><Skeleton shape=\"text\" className=\"w-2/3\" /></SkeletonGroup>"
+}

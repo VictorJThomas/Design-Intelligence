@@ -1,0 +1,72 @@
+{
+  "name": "Badge",
+  "id": "badge",
+  "status": "stable",
+  "summary": "A short status or category label. Text always states the meaning.",
+  "import": "import { Badge } from \"@di/ui\"",
+  "useWhen": [
+    "Status, category or count beside a title or in a table cell"
+  ],
+  "avoidWhen": [
+    "Something clickable: use Button or a link",
+    "Long messages: use a banner"
+  ],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\"",
+      "default": "neutral",
+      "required": false,
+      "description": "Meaning of the status."
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Decorative dot before the text."
+    }
+  ],
+  "variants": {
+    "tone": [
+      "neutral",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "accent"
+    ]
+  },
+  "states": {
+    "default": "Subtle status fill with matching status text.",
+    "hover": "Not applicable: Badges are not interactive.",
+    "active": "Not applicable: Badges are not interactive.",
+    "focusVisible": "Not applicable: Badges are not focusable.",
+    "selected": "Not applicable: Badges are not selectable.",
+    "disabled": "Not applicable: Badges are not interactive.",
+    "loading": "Not applicable: Show a Skeleton while the status loads.",
+    "error": "Use tone danger with text naming the problem."
+  },
+  "keyboard": [],
+  "aria": [
+    "Plain span; the text is the only content AT receives",
+    "The dot is aria-hidden"
+  ],
+  "responsive": "Never wraps; truncate the surrounding layout instead.",
+  "tokens": [
+    "status.success-subtle",
+    "status.success-text",
+    "status.warning-subtle",
+    "status.danger-subtle",
+    "status.info-subtle",
+    "accent.subtle",
+    "bg.sunken"
+  ],
+  "patterns": [
+    "data-table",
+    "detail-panel",
+    "activity-feed",
+    "status-page"
+  ],
+  "example": "<Badge tone=\"success\" dot>Paid</Badge>"
+}

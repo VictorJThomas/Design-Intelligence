@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "anthropic-article",
+  "name": "Anthropic long-form research post",
+  "source": "Anthropic",
+  "url": "https://www.anthropic.com/research/building-effective-agents",
+  "evidenceType": "production-marketing",
+  "productCategory": "Long-form engineering article on a company site",
+  "directions": [
+    "editorial",
+    "quiet"
+  ],
+  "patterns": [
+    "article",
+    "typography-system",
+    "landing-section"
+  ],
+  "tags": [
+    "three-column-article",
+    "sticky-toc",
+    "serif-body",
+    "metadata-rail",
+    "collage-hero",
+    "sans-headings"
+  ],
+  "summary": "Centred bold sans title over a 625px serif reading column, flanked by a numbered table of contents on the left and a ruled metadata table on the right. The TOC collapses into a sticky one-line section selector on scroll.",
+  "visual": {
+    "composition": "Title is centred over a three-column grid: numbered contents at left (about 200px), the reading column and hero collage at centre (625px), and a metadata table at right. The hero image is the same width as the text column, so image and prose share edges and the page reads as a printed page with marginalia.",
+    "hierarchy": "Order is title, collage, italic editorial note, then body. Headings are bold sans at 26px against serif body at 16.7px, so the family change does the separation, not a big size jump. Section numbers in the TOC (01 to 08) are lighter mono-style figures that rank below the labels.",
+    "layout": "Reading column about 625px wide, roughly 75 characters per line, with the TOC and metadata hung in the outer columns at the same top rule (y=265). Metadata rows are label and value pairs divided by 1px rules. On mobile the three columns stack as title, image, metadata rows, then text, and the TOC becomes a sticky row.",
+    "spacing": "Title sits about 100px below the nav and about 70px above the hero. Body paragraphs are separated by about 25px, equal to one line height; h2s have about 50px above and 25px below, so a heading attaches to the paragraph that follows. List items are on a tighter 33px pitch.",
+    "typography": "Body serif 16.69px / 25.53px (1.53), black rgb(20,20,19), no tracking. Title is bold sans 32.5px / 37.1px; h2 26.1px / 31.3px at weight 700. Bold links are underlined with a thick rule, and an italic serif note opens the text. Labels in the metadata table use 11px sans with about 0.2px tracking.",
+    "color": "Same paper background rgb(250,249,245) as the home page and near-black text. The only colour is the hero collage in sage, saturated green and grey-white; links carry no hue and rely on underline.",
+    "surfaces": "No cards or shadows. Structure comes from 1px rules above each TOC item and metadata row, and from the sticky header gaining a bottom hairline once the page scrolls. Diagrams further down are placed on a light tinted panel (visible in the full-page capture at low resolution).",
+    "icons": "Only the nav icons: search, a reading-mode eye, menu and chevrons, all thin outline. The sticky contents bar uses a chevron to open the section list."
+  },
+  "interaction": {
+    "observed": [
+      "At 1500px scroll the TOC disappears from the left and a sticky bar under the header shows the current section number and title with a chevron",
+      "The wordmark shrinks to a monogram once scrolled",
+      "A reading-mode eye icon is present in the header on this page only"
+    ],
+    "notObserved": [
+      "The expanded sticky contents list and the reading-mode toggle were not opened",
+      "Scroll-spy timing was not observed",
+      "Code blocks and tables further down were not inspected at full size"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the left and right rails drop out of the columns: a one-line sticky contents bar sits under the header, the title is left-aligned at about 28px, the hero follows at full width and the metadata becomes two ruled rows before the text begins."
+  },
+  "accessibility": [
+    "Black on paper body text is far above 4.5:1; metadata labels at 11px grey rgb(94,93,89) are small and should be at least 12px",
+    "Underlined links do not depend on colour",
+    "A sticky contents bar adds header height on small screens and needs scroll-padding so headings are not hidden",
+    "Serif at 16.7px is small for long reading; the 1.53 line-height helps, but user text scaling should be tested"
+  ],
+  "principles": [
+    "Hang navigation and metadata in margins so the reading column stays uninterrupted",
+    "Make the text column and the hero image the same width to give the page a single strong edge",
+    "Separate heading from body by family and weight, not only size",
+    "Turn the side TOC into a one-line sticky selector when the margin disappears"
+  ],
+  "implementation": [
+    "Grid: 200px / 625px / 245px with 80px outer margins; reading column max-width about 75ch",
+    "Body serif 16.7px/1.53; h2 sans 700 26px/1.2; paragraph gap equals one line-height",
+    "Metadata table: dl with 1px top rules, 12px label, value in secondary grey",
+    "Sticky contents bar uses IntersectionObserver for the current section and scroll-margin-top on headings"
+  ],
+  "doNotCopy": [
+    "The collage hero style: it is the brand's art direction and carries meaning only for this publisher",
+    "Body size of 16.7px for a long-form product where users read for several minutes; consider 18px or more",
+    "A right-hand metadata table without a plan for posts that have long topic lists"
+  ],
+  "limitations": [
+    "The post at /engineering/building-effective-agents redirected to /research/building-effective-agents on the capture date, so this is the research layout, which looks identical to engineering posts in the nav but was not compared against another post",
+    "One article only; other posts with tables, footnotes or videos may differ",
+    "Body type size was read from the DOM; the first auto-measured p is an 11px metadata label, so the article paragraph values were read separately and are recorded as manual measurements"
+  ],
+  "confidence": "high",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/anthropic-article/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:18.314Z",
+      "sha256": "0230cca7cd3744bbf4b20bef7be992e8a02bd2f4feb0904e797475af38e432f5"
+    },
+    {
+      "path": "references/captures/anthropic-article/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:21.750Z",
+      "sha256": "bbfe4151c65f42a9fa308e8727cccee169278010c1d8d6e60061ca50675d2199"
+    },
+    {
+      "path": "references/captures/anthropic-article/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:23:36.085Z",
+      "sha256": "00f3d134320e9775e0707b995c013996132ede0f1ebc815e4552e305de672dab"
+    },
+    {
+      "path": "references/captures/anthropic-article/desktop-light-scroll-1500.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1500",
+      "capturedAt": "2026-12-16T13:23:42.158Z",
+      "sha256": "9b52a72c7ac629d8c07cf7c1d7a45a99669ba2f1a25ebc90380bead7e6bf4919"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(250, 249, 245)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "32.549px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "37.1059px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "26.1176px"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "31.3412px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "target": "figcaption",
+      "property": "font-size",
+      "value": "16.6863px"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "11px"
+    },
+    {
+      "target": "p",
+      "property": "letter-spacing",
+      "value": "0.198px"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgb(94, 93, 89)"
+    },
+    {
+      "target": "main p (article body)",
+      "property": "font-family",
+      "value": "anthropicSerif"
+    },
+    {
+      "target": "main p (article body)",
+      "property": "font-size / line-height",
+      "value": "16.69px / 25.53px (1.53)"
+    },
+    {
+      "target": "main p (article body)",
+      "property": "width",
+      "value": "625px (about 75 characters per line at 0.5em average)"
+    },
+    {
+      "target": "main p (article body)",
+      "property": "color",
+      "value": "rgb(20, 20, 19)"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Anthropic",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

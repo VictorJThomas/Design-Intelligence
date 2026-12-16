@@ -1,0 +1,216 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pudding-home",
+  "name": "The Pudding home page",
+  "source": "The Pudding",
+  "url": "https://pudding.cool/",
+  "evidenceType": "production-marketing",
+  "productCategory": "Digital publication of visual essays and data stories",
+  "directions": [
+    "editorial",
+    "expressive"
+  ],
+  "patterns": [
+    "gallery",
+    "landing-section",
+    "search",
+    "filters",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "story-index",
+    "colour-block-thumbnails",
+    "numbered-issues",
+    "mono-meta",
+    "hand-lettered-logo",
+    "three-column-grid",
+    "inline-promo-cells",
+    "light"
+  ],
+  "summary": "White index page: a hand-lettered logo and sticker-style nav above a three-column grid of numbered stories, each a flat saturated colour field framing a screenshot, with a 32px condensed serif title and one grey line of description under it.",
+  "visual": {
+    "composition": "Header is three parts: a two-line tagline at left, a large black hand-lettered logo with a white sticker outline at centre and three sticker-lettered links (About, Subscribe, More) at right. A search field and six icon-plus-mono filters follow, then the grid begins about 100px lower with 3 columns of 394px tiles and about 32px gutters.",
+    "hierarchy": "Each tile is ordered issue pill, date in mono, a 394px by 394px colour block, bold serif title, grey description. The colour block is the strongest element, then the title; description and meta are muted. The logo is the single biggest typographic object, and the filters are visually tied to it by sharing its hand-drawn icon style.",
+    "layout": "Container is 96px to 1343px. The three tile columns share a left edge with the search field and tagline. Promo cells (newsletter sign-up, merchandise, a staff note) occupy a grid slot in place of a story, so the grid never changes columns. Footer repeats a three-slot pattern: donate, subscribe, logo and link lists.",
+    "spacing": "Meta row sits 24px above each image, title 24px below it, description 10px under the title. Rows are separated by about 70px. The tile padding inside the colour block is about 62px at left and right, 70px at top, so the screenshot floats as a framed card on its colour.",
+    "typography": "Titles use a semi-condensed serif (Gooper) at 32px/32px (1.0), weight 500, tracking -0.8px (-0.025em), set in lowercase. Descriptions use Atlas Grotesk 14px/18.6px in grey; issue numbers, dates and controls use a typewriter-style mono at 12.8px uppercase with wide tracking. Body baseline 16px on 22.4px.",
+    "color": "White page with rgb(38,38,38) text. Colour comes only from tile backgrounds: green, red, blue, mustard, magenta, purple, orange, pink, teal and pastel fields; each story has its own hue, and neighbouring tiles in a row never repeat one. The newsletter and merch cells are white to remain quiet.",
+    "surfaces": "No shadows on tiles and square corners on colour blocks. Controls are small: pill outlines for issue numbers, 2px-radius dark buttons, and a search field with a 2px drop shadow like a sticker. Logo and nav labels have white outlines and tiny shadows, like die-cut stickers.",
+    "icons": "Hand-drawn illustrated icons (heart with eyes, lightning, cursor, camera, music notes) beside the mono filter labels; each is a monochrome black drawing about 32px tall. Logo letterforms are custom script."
+  },
+  "interaction": {
+    "observed": [
+      "On mobile the filter row becomes a dropdown labelled All with a caret",
+      "A Load more stories button sits below the grid, indicating paginated loading",
+      "Lower tiles in the full-page capture are flat colour blocks with no screenshot, which suggests lazy-loaded images"
+    ],
+    "notObserved": [
+      "Hover treatment of tiles, filter activation and search results were not captured",
+      "Story pages (the actual visual essays) were not captured, so scrollytelling and chart design were not seen",
+      "Sticker nav hover states were not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the grid becomes a single column of 358px tiles with the same issue pill and date row; the logo shrinks to about 170px, About and Subscribe move into the More menu, and the six filters collapse into a dropdown next to the search box."
+  },
+  "accessibility": [
+    "Grey description rgb(38,38,38) variants appear lighter (about #777 at 14px) in the render and may fall below 4.5:1; not measured",
+    "Mono 12.8px labels and small pills are tight; targets under 44px on mobile",
+    "Text inside screenshots is decorative and unreadable at thumbnail size, so the title and description must carry the meaning",
+    "Colour blocks carry no information, which is good, but white sticker outlines on nav items may not give enough contrast against grey backgrounds"
+  ],
+  "principles": [
+    "Give each item in an index its own flat colour field and frame its image on it, to make a repeated grid feel curated",
+    "Keep tile text to a lowercase serif title plus one grey line so scanning is fast",
+    "Use mono uppercase only for metadata (number, date, filters)",
+    "Drop promo cells into grid slots at equal size, so the rhythm holds"
+  ],
+  "implementation": [
+    "Tile: 394px square colour block, 62px inner padding, framed image, 24px gap to title",
+    "Title serif 32/32/-0.025em weight 500 lowercase; description 14/18.6 grey; meta mono 12.8px uppercase 0.1em tracking",
+    "Grid: 3 columns, 32px gutters, promo cells as ordinary grid children",
+    "Assign one hue per story from a palette of 10 to 12; ensure neighbouring tiles differ"
+  ],
+  "doNotCopy": [
+    "Hand-lettered logo, sticker nav and icon drawings: they are bespoke art by the publication's staff",
+    "Colour assignment per story is editorial, not a system; without a curator it becomes arbitrary",
+    "Mono 12.8px filter labels with decorative icons for a product with task-critical filters"
+  ],
+  "limitations": [
+    "Marketing and index page: it shows how stories are presented, not how the visual essays read; no story page was captured",
+    "The full-page capture shows lazy-loaded tiles as empty colour blocks below the sixth row",
+    "Hover and filter states were not exercised",
+    "The report does not mention The Pudding, so there is nothing to contradict; all measurements are from the live DOM"
+  ],
+  "confidence": "medium",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/pudding-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:33:29.602Z",
+      "sha256": "d215989885a501962f61af207a43d14cc1bb13883071f5047af135a23760b7a7"
+    },
+    {
+      "path": "references/captures/pudding-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:33:32.751Z",
+      "sha256": "eeb8d9e13c5c33be0456f32450a05dd0bf1120d822db9555f31315d02c92f163"
+    },
+    {
+      "path": "references/captures/pudding-home/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:33:39.285Z",
+      "sha256": "07693662a5251c6e94d19d4a7f57ff3669c5324b35de4412381ebf8b08c6a587"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "\"Gooper SemiCondensed\", \"Iowan Old Style\", \"Times New Roman\", Times, serif"
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "22.4px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(38, 38, 38)"
+    },
+    {
+      "target": "h3",
+      "property": "font-family",
+      "value": "\"Gooper SemiCondensed\", \"Iowan Old Style\", \"Times New Roman\", Times, serif"
+    },
+    {
+      "target": "h3",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h3",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "h3",
+      "property": "line-height",
+      "value": "32px"
+    },
+    {
+      "target": "h3",
+      "property": "letter-spacing",
+      "value": "-0.8px"
+    },
+    {
+      "target": "p",
+      "property": "font-family",
+      "value": "\"Atlas Grotesk\", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "18.55px"
+    },
+    {
+      "target": "button",
+      "property": "font-family",
+      "value": "\"Atlas Typewriter\", Menlo, Consolas, Monaco, monospace"
+    },
+    {
+      "target": "button",
+      "property": "font-size",
+      "value": "12.8px"
+    },
+    {
+      "target": "button",
+      "property": "border-radius",
+      "value": "2px"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "The Pudding",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

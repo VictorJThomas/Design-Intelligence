@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "arc-home",
+  "name": "Arc farewell and Dia migration page",
+  "source": "The Browser Company",
+  "url": "https://arc.net/",
+  "evidenceType": "production-marketing",
+  "productCategory": "Web browser (product sunset and migration notice)",
+  "directions": [
+    "editorial",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "article",
+    "gallery",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "dark-to-light-split",
+    "scalloped-edge",
+    "handwritten-signatures",
+    "serif-display",
+    "timeline",
+    "tight-tracking",
+    "sticky-banner",
+    "alternating-feature-grid"
+  ],
+  "summary": "A dark hero filled with faint handwritten signatures and a tightly tracked serif headline, separated from a white feature page by a scalloped edge. Below, a timeline, a tabbed feature explainer with alternating image/text rows, and an FAQ accordion.",
+  "visual": {
+    "composition": "The page was a farewell note on the capture date (shutdown announced for 6 days later). The first screen is a dark band about 560px tall with a centred serif headline, a subhead, grey paragraph and a pill button, all on a field of ghosted signatures scattered across the full width. A scalloped white edge cuts the band, then white content begins with a Timeline heading at left and a vertical dated rail at right.",
+    "hierarchy": "H1 76px serif in white is far above the 38px sans subhead and the 28px grey paragraph; the subhead is whiter than the paragraph, which is dimmed by opacity. The secondary-grey pill button is the only control. A fixed bottom banner offers Download Dia in a white outlined button, outranking nothing above it but staying visible.",
+    "layout": "Dark hero content is centred on a narrow 470px column. Below, Timeline splits into a left heading and a right dated list with a 1px vertical rule and dots. The feature section returns to a centred heading, a pill tab bar, then a two-column grid of image tile over serif headline over grey copy, with every second row inverted (text left, image right).",
+    "spacing": "About 100px of black above the headline and about 110px between hero button and the scalloped edge. White sections are separated by about 120px; inside each feature the image-to-heading gap is about 50px and heading-to-copy about 20px. The FAQ rows are about 40px apart with hairline dividers.",
+    "typography": "H1 is a variable serif at 76px, weight 600, line-height 86.6px (1.14) and a very tight -4.3px tracking (-0.057em). Subhead and body are a sans: h2 38px at weight 350 with -1.14px tracking (-0.03em); paragraph 28px/36px with -1.12px (-0.04em); nav 15px with -0.225px. Even small text is set tight, and light weights (350) keep it open. Feature titles are serif about 44px, copy is grey sans about 20px.",
+    "color": "Hero background rgb(11,11,11) with white text and signatures at about 25% grey. After the scalloped edge, white page with black serif headings and mid-grey copy. All hue is in the product tiles: pastel sky, pink and amber painterly backgrounds behind browser mockups, plus a blue dial.",
+    "surfaces": "Hero uses a dark flat field with no shadow; button is a translucent white fill (rgba(255,255,255,0.12)) with 60px radius. The scalloped zig-zag edge is a graphic mask. Feature tiles have about 28px radius, no border, with a mock window inside. Tabs are a grey pill bar with a black active pill.",
+    "icons": "Minimal: a chevron in the hero button, small chevrons in FAQ rows, and the Dia mark in the download buttons. Browser favicons appear only inside the product mockups."
+  },
+  "interaction": {
+    "observed": [
+      "The tab bar shows Spaces selected as a black pill, with Themes, Folders, Sidebar, Pinned Tabs, Air Traffic Control and Peek unselected",
+      "A Personal and Work segmented switch appears under the first feature headline",
+      "A fixed bottom banner stays in view at 0 and 1500px scroll positions",
+      "The 1500px capture shows tile images lighter on one half, suggesting an in-view reveal"
+    ],
+    "notObserved": [
+      "Tab switching, FAQ expansion and Read announcement scroll behaviour were not exercised",
+      "Whether signatures animate or are static was not verified",
+      "Timeline dot animation was not observed"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the hero keeps its signature field, the headline wraps to 2 lines at about 48px, the paragraph is narrowed to 4 lines, and the Timeline heading sits above a single stacked list. The bottom banner is not visible in the mobile capture."
+  },
+  "accessibility": [
+    "Dimmed grey paragraph on near-black is likely above 4.5:1 but the ghosted dated timeline entries on white are very light (about 2:1) and fail legibility in the first capture",
+    "Signatures behind text are decorative and low contrast so they do not hurt reading, but should be aria-hidden",
+    "A fixed bottom banner takes about 110px of vertical space on desktop and needs a dismiss action",
+    "Tight tracking of -0.04em on 28px body paragraphs reduces word-shape clarity for dyslexic readers"
+  ],
+  "principles": [
+    "Use human traces (signatures) as texture instead of illustration when the moment is personal",
+    "Pair a very tightly tracked serif display with a light, equally tight sans so both read as one voice",
+    "Cut dark and light sections with a graphic edge, not a flat line, to mark the tonal shift",
+    "Alternate image and text rows to give a long feature list a visible rhythm"
+  ],
+  "implementation": [
+    "Display: serif 76px/1.14/-0.057em; sans subhead 38px/350/-0.03em",
+    "Hero: #0B0B0B background, signatures at 20-30% white, 470px text column",
+    "Scalloped edge: repeating radial-gradient mask 12-16px period at the section boundary",
+    "Feature rows: two-column grid, 28px-radius image tiles, serif 44px titles, alternate with row:nth-child(even) order swap"
+  ],
+  "doNotCopy": [
+    "Light 350-weight grey at -0.04em tracking for long copy: it only works at display scale",
+    "Signature artwork: these are real people's marks and are specific to this event",
+    "The pastel painterly tiles that belong to the browser's identity"
+  ],
+  "limitations": [
+    "The page is a time-bound farewell and migration notice (shutdown on 22 December 2026), not Arc's regular marketing site, so it will change or disappear after that date",
+    "Marketing page; mock browser windows are promotional",
+    "Report cites Arc's site only for directional light cues and surfaces; the captured page uses flat fills and no directional light",
+    "Hero signature motion and tab interactions were not captured"
+  ],
+  "confidence": "medium",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/arc-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:23.621Z",
+      "sha256": "92ab49fee71437ec5c36a489f2aa41463ddec04430e8acfdefe6d10d6e990543"
+    },
+    {
+      "path": "references/captures/arc-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:26.571Z",
+      "sha256": "35f34833a605c4795e68373096b3536fac7f2122aef66d2118ae82879cda6e9a"
+    },
+    {
+      "path": "references/captures/arc-home/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:27:33.139Z",
+      "sha256": "41cb74b9f454cff47505a7cb57517dee8eb974bfe7f4620cfaf1f8c63b219711"
+    },
+    {
+      "path": "references/captures/arc-home/desktop-light-scroll-1500.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1500",
+      "capturedAt": "2026-12-16T13:27:38.574Z",
+      "sha256": "59bea91b07843949715b9dd104609732de52016a15023420106d7ae6868db26b"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "Marlin, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, ..."
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(11, 11, 11)"
+    },
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "\"Exposure VAR\", \"Iowan Old Style\", Georgia, serif"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "76px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "86.64px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-4.332px"
+    },
+    {
+      "target": "h2",
+      "property": "font-family",
+      "value": "\"ABC Oracle\", -apple-system, system-ui, sans-serif"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "38px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "350"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "49.02px"
+    },
+    {
+      "target": "h2",
+      "property": "letter-spacing",
+      "value": "-1.14px"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "28px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "36.12px"
+    },
+    {
+      "target": "p",
+      "property": "letter-spacing",
+      "value": "-1.12px"
+    },
+    {
+      "target": "nav a",
+      "property": "font-size",
+      "value": "15px"
+    },
+    {
+      "target": "button",
+      "property": "background-color",
+      "value": "rgba(255, 255, 255, 0.12)"
+    },
+    {
+      "target": "button",
+      "property": "border-radius",
+      "value": "60px"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "The Browser Company",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

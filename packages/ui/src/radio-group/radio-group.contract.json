@@ -1,0 +1,103 @@
+{
+  "name": "RadioGroup",
+  "id": "radio-group",
+  "status": "stable",
+  "summary": "One choice among a few visible options, each with a label and optional description.",
+  "import": "import { RadioGroup } from \"@di/ui\"",
+  "useWhen": [
+    "Two to five mutually exclusive options that deserve to be seen together"
+  ],
+  "avoidWhen": [
+    "Many options: use Select",
+    "Independent choices: use Checkbox"
+  ],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\"",
+      "default": "vertical",
+      "required": false,
+      "description": "Layout and arrow-key axis."
+    },
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Radix state."
+    },
+    {
+      "name": "RadioGroupItem.label",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "Visible label; the whole row selects."
+    },
+    {
+      "name": "RadioGroupItem.description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Secondary text."
+    },
+    {
+      "name": "RadioGroupItem.unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "That option cannot be chosen yet stays reachable and explains why."
+    }
+  ],
+  "variants": {
+    "orientation": [
+      "vertical",
+      "horizontal"
+    ]
+  },
+  "states": {
+    "default": "Round 20px control with input.border; a dot when chosen.",
+    "hover": "Not applicable: The border is already the strongest border step; the row cursor shows it is clickable.",
+    "active": "Not applicable: Selection is immediate.",
+    "focusVisible": "Shared focus-ring: 2px outline with a 2px gap.",
+    "selected": "Accent border and inner dot.",
+    "disabled": "Per item with unavailableReason: control at 55% opacity, label muted but readable, aria-disabled, focusable, reason exposed.",
+    "loading": "Not applicable: Options are static.",
+    "error": "Group aria-invalid and message through Field."
+  },
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Enter or leave the group"
+    },
+    {
+      "keys": "ArrowDown, ArrowRight",
+      "action": "Move to next option"
+    },
+    {
+      "keys": "ArrowUp, ArrowLeft",
+      "action": "Move to previous option"
+    },
+    {
+      "keys": "Space",
+      "action": "Select the focused option"
+    }
+  ],
+  "aria": [
+    "role=radiogroup named by aria-label, aria-labelledby or the Field label",
+    "Items role=radio with aria-checked, named by label, described by description",
+    "Roving tabindex, one stop"
+  ],
+  "responsive": "Horizontal wraps onto new lines when narrow.",
+  "tokens": [
+    "input.bg",
+    "input.border",
+    "accent.interactive",
+    "focus.ring"
+  ],
+  "patterns": [
+    "form",
+    "settings",
+    "multi-step-form"
+  ],
+  "example": "<RadioGroup aria-label=\"Contact\"><RadioGroupItem value=\"email\" label=\"Email\" /></RadioGroup>"
+}

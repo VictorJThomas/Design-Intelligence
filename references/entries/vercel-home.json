@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "vercel-home",
+  "name": "Vercel home page",
+  "source": "Vercel",
+  "url": "https://vercel.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Developer cloud platform",
+  "directions": [
+    "quiet",
+    "editorial"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "header-toolbar"
+  ],
+  "tags": [
+    "dual-scheme",
+    "monochrome",
+    "tight-tracking",
+    "three-column-hero",
+    "full-bleed-menu",
+    "logo-row"
+  ],
+  "summary": "Monochrome hero in light and dark: a 64px regular-weight headline with very tight tracking on the left, a black triangle with a glow in the centre and three one-line statements on the right, over a customer logo row. Products opens a full-bleed link menu.",
+  "captures": [
+    {
+      "path": "references/captures/vercel-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:39.973Z",
+      "sha256": "b4291389b477dc832649d49f6a7daf5a9b3a4d9ee1086261633b93bfcdd57e9c"
+    },
+    {
+      "path": "references/captures/vercel-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:43.525Z",
+      "sha256": "96156f896370f3242af544c9d4bdeacf561dcfb83d062af1e6e327e59a1adeb2"
+    },
+    {
+      "path": "references/captures/vercel-home/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:47.148Z",
+      "sha256": "d37b89df4fb563b5b16405f4527b056a360700778a34da70a148322523dfbf3a"
+    },
+    {
+      "path": "references/captures/vercel-home/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:50.685Z",
+      "sha256": "4fa731e94bcde13d796979b88731f046abd22fcc8d5a4b40ca5e9257e6dcc81d"
+    },
+    {
+      "path": "references/captures/vercel-home/desktop-light-products-menu.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "products-menu",
+      "capturedAt": "2026-12-16T13:25:02.959Z",
+      "sha256": "81902f184fd3e38ec1d6aedfc90611272940e01f809894dda0007cbaf7d7a825"
+    },
+    {
+      "path": "references/captures/vercel-home/desktop-light-scroll-1100.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1100",
+      "capturedAt": "2026-12-16T13:25:09.130Z",
+      "sha256": "498d6ad5813613d4ae17730a91f7e43ed6edcb56db26d01c38e9dfc0c846ff44"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(250, 250, 250)"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(23, 23, 23)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(0, 0, 0)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "rgb(237, 237, 237)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "64px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "64px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-3.84px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "56px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "450"
+    },
+    {
+      "target": "h2",
+      "property": "letter-spacing",
+      "value": "-3.36px"
+    },
+    {
+      "target": "a[href*=signup],a[href*=new]",
+      "property": "background-color",
+      "value": "rgb(23, 23, 23)"
+    },
+    {
+      "target": "a[href*=signup],a[href*=new]",
+      "property": "border-radius",
+      "value": "6px"
+    },
+    {
+      "target": "a[href*=signup],a[href*=new]",
+      "property": "height",
+      "value": "32px"
+    },
+    {
+      "target": "a[href*=signup],a[href*=new]",
+      "property": "transition-duration",
+      "value": "0.15s"
+    },
+    {
+      "target": "a[href*=signup],a[href*=new] (dark)",
+      "property": "background-color",
+      "value": "rgb(237, 237, 237)"
+    },
+    {
+      "target": "a[href*=signup],a[href*=new] (dark)",
+      "property": "color",
+      "value": "rgb(10, 10, 10)"
+    }
+  ],
+  "visual": {
+    "composition": "A 64px bar carries the mark, Products and Resources dropdowns, Enterprise and Pricing on the left and Get a Demo, Log In and Sign Up on the right. Below it a centred announcement pill with a blue-tinted New badge. The hero is three columns across a full-width container with 24px side margins: headline and two buttons at x=24, the triangle at the centre, three stacked statements at x=1060. A row of six customer logos spans the bottom of the first viewport.",
+    "hierarchy": "The headline is the only large type, at 64px two lines, and sits level with the triangle. The two buttons (filled pill and outlined pill) come second; the right-hand statements are 16px and read as annotations. Logos are in monochrome at the bottom, a quiet proof band.",
+    "layout": "Columns are not equal: headline block about 350px, a large empty centre dominated by the triangle, and a narrow text block on the far right. Everything is left or right anchored to the 24px margins, so there is no centred text column except the pill. The logo row distributes six logos with equal space between them from edge to edge.",
+    "spacing": "About 230px of empty space between the announcement pill and the headline, and about 280px between the buttons and the logo row, so the hero is mostly air. Header and nav buttons are 32px tall, hero buttons about 40px.",
+    "typography": "Geist Sans. The 64px H1 is weight 400, not bold, with a 64px line height (1.0) and -3.84px tracking, which is -0.06em. The section H2 below is 56px at weight 450 with -3.36px. Small UI is 14px (buttons, paragraphs) and nav 16px. On mobile a single mono tagline replaces the three right-hand statements.",
+    "color": "Light: page rgb(250,250,250), text rgb(23,23,23), secondary button text rgb(77,77,77). Dark: page pure black rgb(0,0,0), text rgb(237,237,237), secondary text rgb(161,161,161). The primary button inverts with the scheme (dark fill and white text in light; rgb(237,237,237) fill and near-black text in dark). The only hue is the pale blue New badge.",
+    "surfaces": "Buttons are hairline-outlined pills on the page colour; header buttons are 32px with 6px radius. In dark the triangle has a white halo that outlines it, and in light it casts a soft drop shadow. The products menu has no card at all: it is the page colour, full width, closed with a hairline at its lower edge.",
+    "icons": "Chevrons next to Products and Resources; an up-right arrow marks external destinations (Domains, v0) in the menu; the mark itself shows a small red hat in the default captures and a plain triangle in later captures, so it is seasonal or animated."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking Products opens a full-width panel of three labelled link columns (Agent Stack, Core Platform, Tools) with 20px links and 14px grey group labels; the chevron flips up and the page content behind fades to about half opacity",
+      "Scrolled capture shows a product frame (an AI chat mock for a notes app) with two-tone caption text: the first words dark and the rest grey"
+    ],
+    "notObserved": [
+      "Hover states on hero buttons and the Resources menu",
+      "Animation of the triangle, and whether the glow responds to the pointer",
+      "Content below the first two screens; the page is about 5,333px tall"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav reduces to the mark and a menu icon; the triangle moves above a centred two-line headline; the three statements become one mono line (For coding agents); the buttons stack at full width with the filled one first; and logos are cropped at both edges as a marquee."
+  },
+  "accessibility": [
+    "Page rgb(250,250,250) with rgb(23,23,23) text and black with rgb(237,237,237) text are both far above 4.5:1",
+    "The announcement pill uses blue text on a pale blue badge in a 12px size: contrast not measured",
+    "A fixed 64px header and a 64px H1 at weight 400 depend on the Geist font loading; the declared fallback is a system face"
+  ],
+  "principles": [
+    "At display sizes use regular weight with strong negative tracking (-0.06em, line height 1.0) instead of bold",
+    "Support dual schemes by swapping the page between about #fafafa and #000 and inverting the primary button",
+    "Make the hero one symbol plus one sentence; put secondary claims into tiny right-aligned annotation lines",
+    "A menu can be a plain, page-coloured sheet with a hairline: no card, no icons, no shadows"
+  ],
+  "implementation": [
+    "H1 token: 64px / 64px / weight 400 / letter-spacing -0.06em; H2 56px / 56px / 450 / -0.06em",
+    "Primary button: bg text.primary, text bg.page; 32px high with 6px radius in the header, pill in the hero",
+    "Dark glow: radial white halo around the mark at low opacity; light: soft shadow instead",
+    "Mobile hero: collapse multi-line side copy to one mono tagline"
+  ],
+  "doNotCopy": [
+    "Weight 400 at -0.06em for text below about 40px; the tracking comes apart at small sizes",
+    "The triangle: a brand mark used as hero art only works for a mark everyone already recognises",
+    "A seasonal mark on the logo: it changed between captures and may confuse recognition"
+  ],
+  "limitations": [
+    "Marketing page. Only the first two screens were captured",
+    "The research report gives #FAFAFA, #171717 and a 150ms hover; live values match (250,250,250; 23,23,23; 0.15s). The report does not mention that dark is pure black (0,0,0) rather than a near-black",
+    "Heading weights (400 and 450) are as computed in headless Chromium with the web font loaded"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Vercel Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

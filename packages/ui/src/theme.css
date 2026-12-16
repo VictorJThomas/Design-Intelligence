@@ -1,0 +1,10 @@
+/* For apps that already run Tailwind 4:
+     @import "tailwindcss";
+     @import "@di/tokens/fonts.css";   (or load only your direction's fonts)
+     @import "@di/ui/theme.css";
+   The @source lines let Tailwind find the classes used inside the package. */
+@import "@di/tokens/tokens.css";
+@import "@di/tokens/tailwind.css";
+@import "./dialog/overlay-motion.css";
+@source "./";
+@source "../dist";

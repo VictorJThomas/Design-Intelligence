@@ -1,0 +1,55 @@
+{
+  "name": "NotificationCenter",
+  "id": "notification-center",
+  "pattern": "notifications",
+  "purpose": "A bell with an unread count that opens a list of notifications grouped by day: a popover on wide screens, a bottom drawer on narrow ones.",
+  "import": "import { NotificationCenter } from \"@di/patterns\"",
+  "useWhen": [
+    "People need a place to catch up on mentions, approvals and system events",
+    "Some notifications ask for an action"
+  ],
+  "avoidWhen": [
+    "Transient confirmation of an action the person just took: use a toast",
+    "Anything urgent that must interrupt: use a dialog or an inline banner",
+    "A full activity history: use an activity feed page"
+  ],
+  "directions": {
+    "quiet": "Default. Hairline dividers, small accent count on the bell.",
+    "editorial": "Use generous line height and prose-like titles; keep actions to one per item.",
+    "fintech": "Pair every item with an amount or object reference in tabular figures where relevant.",
+    "expressive": "The count badge may be larger; the list itself stays plain."
+  },
+  "composition": [
+    "Bell icon button whose name includes the unread count",
+    "Header row: unread summary and Mark all as read",
+    "Day groups: Today, Yesterday, then dates",
+    "Rows: state marker, title, optional detail, time, optional action, mark as read",
+    "Empty, loading and error states in the same panel"
+  ],
+  "components": [
+    "popover",
+    "drawer",
+    "icon-button",
+    "button",
+    "empty-state",
+    "skeleton"
+  ],
+  "interaction": [
+    "Unread rows have a filled marker, bold title and a hidden 'Unread:' prefix; read rows have an outlined marker",
+    "Mark as read applies to one row; Mark all as read is unavailable with a reason when nothing is unread",
+    "An item's action runs without closing the panel, so several can be handled in a row",
+    "Escape closes the panel and focus returns to the bell"
+  ],
+  "responsive": "From 768px the panel is a 24rem popover under the bell. Below that it is a bottom sheet drawer.",
+  "accessibility": [
+    "The bell's accessible name states the unread count",
+    "Unread state is conveyed by text for assistive technology and by weight and marker shape visually, never colour alone",
+    "Each day is a labelled region with its own heading",
+    "The unread summary is a polite live region",
+    "Loading is announced once as a status"
+  ],
+  "references": [
+    "linear-home"
+  ],
+  "example": "<NotificationCenter items={items} onMarkRead={markRead} onMarkAllRead={markAll} status={isLoading ? \"loading\" : \"ready\"} />"
+}

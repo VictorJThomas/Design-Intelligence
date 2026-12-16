@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "shadcn-blocks",
+  "name": "shadcn/ui blocks gallery",
+  "source": "shadcn/ui",
+  "url": "https://ui.shadcn.com/blocks",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Component library documentation",
+  "directions": [
+    "quiet",
+    "fintech"
+  ],
+  "patterns": [
+    "hero",
+    "gallery",
+    "app-shell",
+    "sidebar-navigation",
+    "dashboard-overview",
+    "kpi-cards",
+    "data-table",
+    "filters",
+    "theming"
+  ],
+  "tags": [
+    "block-preview-frame",
+    "kpi-card-row",
+    "segmented-toggle",
+    "tab-table",
+    "icon-sidebar",
+    "dark"
+  ],
+  "summary": "A black-and-white gallery page with a centred hero and tabs of live block previews. The featured block is a full dashboard: collapsible sidebar, four KPI cards with trend pills, a time-range chart card and a tabbed data table with a column menu.",
+  "captures": [
+    {
+      "path": "references/captures/shadcn-blocks/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:30.944Z",
+      "sha256": "6f013cf138e522025aa3e5373607dee0ff884c2327506f879a522248cd2f5250"
+    },
+    {
+      "path": "references/captures/shadcn-blocks/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:36.551Z",
+      "sha256": "26d153854e046c47701ce77cb2876fa9de3a4f1f661dff02f88f084a2e55ecea"
+    },
+    {
+      "path": "references/captures/shadcn-blocks/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:42.161Z",
+      "sha256": "a1d2fe05cb1352b9d1de59168d51a1268f0cfccd5c5dadb614aacaa8ce1d598f"
+    },
+    {
+      "path": "references/captures/shadcn-blocks/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:47.709Z",
+      "sha256": "1273f8292f3afd65ec517459c7df186c060b040da03acc7ee619049bcdde34c2"
+    },
+    {
+      "path": "references/captures/shadcn-blocks/desktop-light-dashboard-scrolled.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "dashboard-scrolled",
+      "capturedAt": "2026-12-16T17:17:03.559Z",
+      "sha256": "6f16230b9374d4b2b1320eeac716c6e9252b0712326666463a32280f8e72fd18"
+    },
+    {
+      "path": "references/captures/shadcn-blocks/desktop-light-sidebar-tab.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "sidebar-tab",
+      "capturedAt": "2026-12-16T17:17:10.591Z",
+      "sha256": "822e693754777c7db31598c4c50645ed952c0ac7b08503db261c87172a452f14"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Hero headline (h1)",
+      "property": "font",
+      "value": "48px, weight 600, 52.8px line height"
+    },
+    {
+      "target": "Button and nav link",
+      "property": "font",
+      "value": "14px, weight 500, 20px line height, 32px high"
+    },
+    {
+      "target": "Button radius",
+      "property": "border-radius",
+      "value": "10px"
+    },
+    {
+      "target": "Nav link radius",
+      "property": "border-radius",
+      "value": "8px"
+    },
+    {
+      "target": "Body text",
+      "property": "font",
+      "value": "16px, 24px line height"
+    }
+  ],
+  "visual": {
+    "composition": "A text nav row, a centred hero with a small announcement chip, headline, two-line intro and two buttons, then a tab row (Featured, Sidebar, Login, Signup) with a link at the far right. Below is a preview frame with its own toolbar, then the embedded block fills the frame to its full width of about 1320px.",
+    "hierarchy": "The 48px headline and the black Browse Blocks button are the only heavy objects above the fold; the dashboard preview starts at about y=600 and is the second focal point. Inside it the KPI values at about 24px weight 600 lead and trend pills are small outlined chips.",
+    "layout": "Preview toolbar holds a Preview/Code segmented toggle, a one-line description, device-size icons, an install command chip and an Open in button. The embedded dashboard uses a 280px left sidebar and a content area with a four-card row, then a full-width chart card, then a table.",
+    "spacing": "Dashboard sidebar rows are 36px apart; KPI cards are about 232px wide and 200px tall with 16px gaps; the table header is about 40px tall and rows about 53px. The hero uses very large vertical gaps (about 120px above the tabs) that make the preview feel like a separate exhibit.",
+    "typography": "A grotesque sans throughout with tight tracking on the headline. In the preview, labels are grey regular and values are black semibold, so reading order is label then number then trend. Table headings are regular weight, and numeric columns are centred.",
+    "color": "Pure black and white with grey secondary text; the dashboard's chart uses a grey gradient fill, with no chromatic accent at all. Dark mode inverts the primary buttons to white on black and keeps the structure identical.",
+    "surfaces": "KPI cards have a 1px border, an 8 to 12px radius and a very faint top-to-bottom grey gradient; the preview frame has a 1px border and a rounded outer corner. Segmented toggles use a white pill with border and shadow over a grey track.",
+    "icons": "Thin 16px outline icons in the sidebar and toolbars; trend arrows sit inside outlined pills; table rows end in a three-dot menu and begin with drag handles and checkboxes."
+  },
+  "interaction": {
+    "observed": [
+      "Selecting the Sidebar tab changed the heading from Featured to Sidebar and swapped the preview to a documentation-style sidebar with search, grouped sections and breadcrumbs; the URL changed to /blocks/sidebar",
+      "The Sidebar tab became black text while Featured turned grey, so the active tab is shown by colour alone",
+      "In the dashboard, the first sidebar action is a filled black pill with an icon button beside it, and the other rows are plain text",
+      "The chart card has a three-option segmented range control (3 months, 30 days, 7 days) with the first option selected"
+    ],
+    "notObserved": [
+      "Code view",
+      "Device-size toggles",
+      "Table sorting, drag and column menu",
+      "Sidebar collapse"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav becomes a Menu button with GitHub, theme and New controls, the hero reflows to centred two-line headline and wrapped intro, and the preview becomes a list of thumbnail cards, each with a one-line description and the block id in monospace, replacing the live embedded preview."
+  },
+  "accessibility": [
+    "Inactive tabs are mid-grey on white; contrast was not measured and may be borderline",
+    "Active tab is differentiated by colour only in the capture; real implementation needs aria-selected",
+    "Trend pills pair an arrow icon with a signed number, so direction is not colour-only"
+  ],
+  "principles": [
+    "Show a component set inside a realistic whole screen, not as isolated parts",
+    "Pair label, value and trend pill in every KPI card, in that order",
+    "Use a segmented control for 3 mutually exclusive time ranges in a chart card header",
+    "Put table view tabs with counts above the table, with column and add actions at the right"
+  ],
+  "implementation": [
+    "KPI card: 12 to 14px grey label, 24px semibold value, outlined trend pill at top right, two-line caption below",
+    "Segmented control: white selected pill with 1px border over a grey track, 32px high",
+    "Table: 40px header, about 53px rows, drag handle, checkbox, badge cells and a three-dot menu",
+    "Preview toolbar: Preview/Code toggle, install command chip and a single filled action at the right"
+  ],
+  "doNotCopy": [
+    "Grey-only charts when more than two series must be told apart",
+    "Very large hero spacing in a product UI",
+    "The sample data and the Acme brand in the preview"
+  ],
+  "limitations": [
+    "The dashboard is a demo with placeholder data, so it does not show loading, empty or error states",
+    "Sizes inside the preview are read from screenshots, since the block renders in an embedded frame that DOM reads did not reach",
+    "The page does not prove the block behaves identically once copied into another app"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "shadcn",
+    "license": "Component code is MIT-licensed; this site's page design and captures are kept non-redistributable",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

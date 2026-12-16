@@ -1,0 +1,57 @@
+{
+  "name": "MultiStepForm",
+  "id": "multi-step-form",
+  "pattern": "multi-step-form",
+  "purpose": "A long task split into named steps, with validation per step, an error summary that moves focus, a review step with edit links, and clear submit outcomes.",
+  "import": "import { MultiStepForm } from \"@di/patterns\"",
+  "useWhen": [
+    "A task has more than about seven fields that fall into natural groups",
+    "Later answers depend on earlier ones, such as a booking or an onboarding"
+  ],
+  "avoidWhen": [
+    "Short forms: one page is faster and easier to review",
+    "Steps that are really independent settings: use a settings page",
+    "Payment-only checkouts where fewer fields beat more steps"
+  ],
+  "directions": {
+    "quiet": "Default. Thin progress bar on the canvas; review cards on the surface.",
+    "editorial": "Give each step a display heading and a sentence of context; the pace can be slower.",
+    "fintech": "Show a running summary of cost where money is involved and keep every step on one screen height.",
+    "expressive": "The progress bar may carry the accent strongly; keep fields plain."
+  },
+  "composition": [
+    "Progress: text 'Step n of m: name' and a segmented bar read as a list",
+    "Step heading that receives focus on every step change",
+    "Optional error summary above the fields",
+    "Step controls built from Field, Input and friends",
+    "Back and Continue; Back never clears data",
+    "Review step: one card per step with an Edit button",
+    "Submit with progress, then a success message or a failure that keeps the data"
+  ],
+  "components": [
+    "field",
+    "input",
+    "button",
+    "checkbox"
+  ],
+  "interaction": [
+    "Continue validates the step. Errors appear in a summary and inline, and focus moves to the first invalid field",
+    "Each summary entry moves focus to its field",
+    "Back keeps every answer; so does editing from the review step, which returns to the review",
+    "Values can be prefilled so nobody enters the same information twice (WCAG 3.3.7)",
+    "Submitting sets aria-busy on the button and blocks a second submission",
+    "A server failure explains the cause, keeps the data and offers Try again"
+  ],
+  "responsive": "One column at every width, maximum 36rem. Actions wrap under each other on very narrow screens.",
+  "accessibility": [
+    "Progress is a labelled nav with an ordered list; current step has aria-current=step and completed steps are announced",
+    "Step heading takes focus on change, so the new context is announced",
+    "Error summary is role=alert; fields get aria-invalid and an inline message",
+    "Success is a status message with focus on its heading",
+    "Required and optional state is stated in text, not colour"
+  ],
+  "references": [
+    "stripe-checkout-demo"
+  ],
+  "example": "<MultiStepForm title=\"Book a trip\" steps={steps} initialValues={known} onSubmit={book} successTitle=\"Trip booked\" />"
+}

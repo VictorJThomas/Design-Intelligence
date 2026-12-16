@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "mercury-demo",
+  "name": "Mercury demo banking app (dashboard and transactions)",
+  "source": "Mercury",
+  "url": "https://demo.mercury.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Business banking for startups",
+  "directions": [
+    "fintech"
+  ],
+  "patterns": [
+    "app-shell",
+    "sidebar-navigation",
+    "dashboard-overview",
+    "kpi-cards",
+    "data-table",
+    "filters",
+    "detail-panel",
+    "search",
+    "command-palette",
+    "onboarding"
+  ],
+  "tags": [
+    "money-in-money-out",
+    "tabular-nums",
+    "cents-subscript",
+    "status-badge",
+    "struck-amount",
+    "filter-popover",
+    "slide-over-detail",
+    "demo-data",
+    "amount-column-right-aligned"
+  ],
+  "summary": "Public demo of the real banking app with fictional data. Balances use a 28px figure with smaller cents, the transactions table right-aligns tabular amounts in a column of its own, credits are green, debits stay in text colour with a minus sign, and a failed payment is struck through with a badge.",
+  "captures": [
+    {
+      "path": "references/captures/mercury-demo/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:34.169Z",
+      "sha256": "0971c511b99800d8fe3a82b6de100c751b30cfe1a37fa14c5ab7b2d6c3ac30ba"
+    },
+    {
+      "path": "references/captures/mercury-demo/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:50.745Z",
+      "sha256": "dc4b805588242fbc7f90e4215f5c417cd7f8e0d75faea0d7e2420927a6fd2f7c"
+    },
+    {
+      "path": "references/captures/mercury-demo/desktop-light-transactions.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "transactions",
+      "capturedAt": "2026-12-16T13:27:12.503Z",
+      "sha256": "d45cc322a790fd049428b22c166159f4462ac98bece6bafdc2507dee8ab50f44"
+    },
+    {
+      "path": "references/captures/mercury-demo/mobile-light-transactions.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "transactions",
+      "capturedAt": "2026-12-16T13:27:29.032Z",
+      "sha256": "1f2f7426beadf4690727e1a0864d51430924a8dbb096b14a91f16449bc7e3a20"
+    },
+    {
+      "path": "references/captures/mercury-demo/desktop-light-filters-open.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "filters-open",
+      "capturedAt": "2026-12-16T13:27:52.758Z",
+      "sha256": "a225c9f0ef20bcc1b2eff7d584cbfd9b8f7639644edb74ed04f622feee8d8415"
+    },
+    {
+      "path": "references/captures/mercury-demo/desktop-light-row-detail.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "row-detail",
+      "capturedAt": "2026-12-16T13:28:12.561Z",
+      "sha256": "157e315c6a8d09b0ace481a6957cd8d23c61288e5e1ecdba8b845e9a11e7e72f"
+    }
+  ],
+  "measured": [
+    {
+      "target": "balance ($5,216,471.18)",
+      "property": "font-size / font-weight",
+      "value": "28px / 380"
+    },
+    {
+      "target": "balance cents (.18)",
+      "property": "font-size",
+      "value": "20.44px (73% of the integer part), same weight"
+    },
+    {
+      "target": "balance",
+      "property": "font-variant-numeric",
+      "value": "tabular-nums"
+    },
+    {
+      "target": "font family",
+      "property": "font-family",
+      "value": "Arcadia Text, system-ui"
+    },
+    {
+      "target": "transaction amount cell",
+      "property": "font-size / font-weight / text-align",
+      "value": "15px / 400 / end"
+    },
+    {
+      "target": "transaction amount cell",
+      "property": "font-variant-numeric",
+      "value": "tabular-nums"
+    },
+    {
+      "target": "credit amount colour",
+      "property": "color",
+      "value": "rgb(3, 110, 67)"
+    },
+    {
+      "target": "debit amount colour",
+      "property": "color",
+      "value": "rgb(30, 30, 42), with a leading minus sign"
+    },
+    {
+      "target": "Failed badge",
+      "property": "color / font-size / radius",
+      "value": "rgb(176, 23, 95) / 12px / 4px"
+    },
+    {
+      "target": "Failed row amount",
+      "property": "text-decoration",
+      "value": "line-through, in the credit green"
+    },
+    {
+      "target": "table row",
+      "property": "height",
+      "value": "51px, 1px transparent bottom border"
+    },
+    {
+      "target": "summary metrics (1.8M, 490K)",
+      "property": "font-size / color",
+      "value": "15px / rgb(54, 54, 68), tabular-nums"
+    },
+    {
+      "target": "secondary balance in bookmarks",
+      "property": "font-size / color",
+      "value": "13px / rgb(112, 112, 125), tabular-nums"
+    },
+    {
+      "target": "primary nav link",
+      "property": "font-size / weight",
+      "value": "16px / 360"
+    }
+  ],
+  "visual": {
+    "composition": "A demo banner across the top (dark navy, 56px) sits above a two-column app: a 220px left rail with workspace switcher, a Banking, Payroll, Books segmented control, then grouped navigation and bookmarks, and a main column with a top bar (search, Move money, icons, avatar). The Home view opens with a greeting, a row of pill actions (Send is filled, the rest are outlined pills) and two cards: Mercury balance with an area chart, and Accounts. A floating onboarding checklist overlaps the right card.",
+    "hierarchy": "The balance is the largest figure on Home (28px at weight 380) with its cents dropped to 20px, so the integer part dominates. Under it the period selector and in and out totals are 15px, with a green up arrow and a red down arrow for direction. The filled blue Send pill is the only saturated button, the others are grey pills.",
+    "layout": "Transactions page: title and a Match receipts action on one row; a filter bar (Saved views, Filters, Date, Keyword, Amount) with view controls and Export all on the right; a summary strip of Net change this month, Money in and Money out in 16px to 20px figures above the grid; then the table. Columns run Date, To/From, Amount, Account, a method or counterparty column, Category and Budget. Amount has its own column, right-aligned, between counterparty and account.",
+    "spacing": "Rows are 51px including a hairline, with an avatar of about 28px at the left of the To/From cell. The checkbox column is 44px wide. The filter bar buttons are about 32px high with 8px gaps and a vertical divider after Saved views.",
+    "typography": "Single custom family (Arcadia Text) at light weights: 360 for body and table text, 380 for the balance, 400 for figures set with tabular-nums. Table amounts are 15px with the cents set as a smaller raised fragment, so the decimals recede while the whole-currency units align. Column headers are small grey 12px to 13px.",
+    "color": "Surfaces are white and a faint grey on the rail; text is a blue-black rgb(30,30,42). Colour carries state only: credits and net positive in green rgb(3,110,67), the failed label in magenta-red rgb(176,23,95), the selected rail item in a light grey fill, and the primary Send in blue. Debits are not red: they use plain text with a typographic minus.",
+    "surfaces": "Cards on Home have a 1px hairline and about 12px radius with no shadow; popovers and the detail drawer have a soft shadow and 16px radius. Pills are fully rounded. The dark card visual and the dark tooltip are the only inverted surfaces.",
+    "icons": "Thin 16px outline icons beside every rail item, count badges (11 tasks) and a New tag on Command. Counterparty avatars are initials in tinted circles, the Mercury mark for internal transfers, and a brand mark for known merchants."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking Filters opens a two-pane popover: a list of 15 filter fields (Date, Keyword, Amount, Method, Category, Merchant type, GL code, Account, Team member, Department, Budget, Card, Status, Policy, Attachment) on the left, with the chosen field's controls on the right (a range selector, From and To fields and a month grid)",
+      "Clicking a row opens a right-hand drawer (about 425px) with the amount in a large figure, a two-point timeline with timestamps, Category, Department and GL Code dropdowns, a comment box with a hint for mentions and Enter, and action icons; the clicked row stays highlighted with a darker 1px top and bottom border and the URL changes to a transaction route",
+      "A Failed badge on a payment row, with the amount struck through in green",
+      "A dark tooltip over the Category column announces auto-categorised history with a View link"
+    ],
+    "notObserved": [
+      "Sorting, column resizing, bulk selection and the Command (AI) feature were not captured",
+      "Hover and keyboard states of rows were not captured",
+      "Mobile filters, the Send flow and any confirmation step were not captured",
+      "Nothing was entered or submitted"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the demo banner and the rail disappear into a hamburger, the top bar keeps search, Move and icons, the filter bar becomes a horizontal scroller, and the summary strip shows two figures with Money out cut off. The transactions table keeps its desktop columns and scrolls horizontally: only Date and To/From are visible at first, so the Amount column is off screen. A bottom bar offers Learn more about Mercury."
+  },
+  "accessibility": [
+    "Credits are shown in green and debits only by a minus sign, so direction survives colour blindness; green rgb(3,110,67) on white is about 6:1",
+    "A failed payment is signalled by a text badge and a strike-through, not colour alone",
+    "The amount column keeps text-align end with tabular-nums, which keeps digit columns aligned for screen magnifier users",
+    "On mobile the amount is hidden by horizontal scroll, which is a usability gap, since the number is the main reason to open the list"
+  ],
+  "principles": [
+    "Amount is its own right-aligned column of tabular figures so decimals line up and magnitudes compare at a glance",
+    "Colour only the good direction: credits green, debits plain with a minus sign. This keeps the table calm and keeps red free for failure",
+    "Mark failure redundantly: a labelled badge, a distinct magenta-red, and a strike-through on the amount",
+    "Shrink the cents to about 70 percent of the integer size in headline balances",
+    "Put in, out and net for the period above the table as summary figures in a strip above the grid",
+    "Row click opens a side drawer that keeps the list visible and the selected row highlighted"
+  ],
+  "implementation": [
+    "Table amount cell: 15px, weight 400, font-variant-numeric: tabular-nums, text-align: end; credit rgb(3,110,67), debit text colour with a U+2212 minus",
+    "Row height 51px with a 1px hairline; avatars about 28px; header 12px to 13px grey",
+    "Balance: 28px at weight about 380 with a cents span at 0.73em",
+    "Filter popover as a two-pane list: field list left (about 220px), controls right",
+    "Failure badge: 12px text, 4px radius, a 1px magenta-red outline"
+  ],
+  "doNotCopy": [
+    "Mercury's Arcadia Text typeface and logo mark",
+    "The onboarding checklist popover and the demo banner: these exist for the demo",
+    "The mobile table treatment: the whole desktop grid scrolls sideways and the Amount column starts off screen"
+  ],
+  "limitations": [
+    "Public demo with fictional accounts and generated data (Jane, Acme Corp, NASA names). Real data density, empty states and error handling are not shown",
+    "The demo timestamps every transaction on the capture date, so date grouping and sorting behaviour is not evidenced",
+    "The app is client-rendered and showed a loader for several seconds; captures were taken after a 15 second wait",
+    "No sign-in was needed; the demo banner reads as an invitation to open an account and no field was touched",
+    "The research report states screen-level evidence for Mercury was absent; this entry closes that gap. No figure in the report conflicts, but its generic claim that fintech dashboards use red for negative amounts is not true here: Mercury leaves debits uncoloured",
+    "Only the first screenful of the transaction table was captured"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Mercury Technologies, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary and interaction notes compared with the captures. Measurements not repeated."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "KpiCards",
+  "id": "kpi-cards",
+  "pattern": "kpi-cards",
+  "purpose": "A strip of three to five headline figures, each with its change, what that change means and the period it is compared with.",
+  "import": "import { KpiCards } from \"@di/patterns\"",
+  "useWhen": [
+    "The first thing people check is a handful of numbers",
+    "Each figure compares with an earlier period"
+  ],
+  "avoidWhen": [
+    "More than six figures: group them or use a table",
+    "A single number with no comparison: put it in the heading of the section it belongs to"
+  ],
+  "directions": {
+    "quiet": "One divided strip on the surface, hairline separators, no fills.",
+    "fintech": "Keep figures tabular and the dominant first figure for balance or revenue.",
+    "editorial": "Fewer figures and more air; let the dominant figure carry a display size.",
+    "expressive": "The first figure may be dominant. Keep the rest calm and do not give each figure its own colour."
+  },
+  "composition": [
+    "Section labelled Key figures",
+    "One divided strip, not separate boxes",
+    "Per figure: label, value in tabular figures, change in words, comparison period, optional sparkline",
+    "Optional dominant first figure spanning two columns"
+  ],
+  "components": [
+    "skeleton"
+  ],
+  "interaction": [
+    "A figure with no data shows a dash and reads No data, never zero",
+    "Loading shows the same number of cells so the layout does not jump"
+  ],
+  "responsive": "Two columns below 1024px, one row from 1024px. The dominant figure always spans two columns.",
+  "accessibility": [
+    "Change is written as Up, Down or No change plus the amount, and its meaning (favourable, unfavourable, neutral) is in text for assistive technology",
+    "Colour reinforces the meaning and never carries it alone: direction has an arrow and a word",
+    "dl, dt and dd pair each label with its value",
+    "Sparklines are aria-hidden: the value and change carry the information"
+  ],
+  "references": [
+    "plausible-live-demo",
+    "grafana-play",
+    "mercury-demo"
+  ],
+  "example": "<KpiCards featured figures={[{ id: \"rev\", label: \"Net revenue\", value: \"$48,200\", change: { direction: \"up\", amount: \"12.4%\", sentiment: \"good\" }, comparison: \"vs previous 30 days\" }]} />"
+}

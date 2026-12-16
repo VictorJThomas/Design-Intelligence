@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "raycast-home",
+  "name": "Raycast home page",
+  "source": "Raycast",
+  "url": "https://www.raycast.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Desktop launcher and productivity tools",
+  "directions": [
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "command-palette"
+  ],
+  "tags": [
+    "dark",
+    "grain-gradient-art",
+    "floating-header",
+    "platform-aware-cta",
+    "inset-highlight-button",
+    "scroll-reveal"
+  ],
+  "summary": "Dark page whose hero is a centred headline laid over large diagonal red and blue grain-gradient rays, with a platform-aware white download button below. A floating glass header and a framed product window follow on scroll.",
+  "captures": [
+    {
+      "path": "references/captures/raycast-home/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:46.686Z",
+      "sha256": "8547595b0bcbce27dd1f9af10c4807eda2398ff52f2e6337a33988216df03753"
+    },
+    {
+      "path": "references/captures/raycast-home/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:52.838Z",
+      "sha256": "a28f18a7ddfeb4c8787920c32c15b5f4986c34fbbbe07e8042388f97ac4b2df5"
+    },
+    {
+      "path": "references/captures/raycast-home/desktop-dark-scroll-1000.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-1000",
+      "capturedAt": "2026-12-16T13:28:09.783Z",
+      "sha256": "9c1d7da81f21e15c7007bc32b696be89626c69bb446ff03f5ad84e257b06f416"
+    },
+    {
+      "path": "references/captures/raycast-home/desktop-dark-scroll-2200.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-2200",
+      "capturedAt": "2026-12-16T13:28:20.977Z",
+      "sha256": "15f37c727b73338292b716783bafbd9f39988097d2f971b1af175d729579ca98"
+    },
+    {
+      "path": "references/captures/raycast-home/desktop-dark-download-hover.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "download-hover",
+      "capturedAt": "2026-12-16T13:28:52.395Z",
+      "sha256": "7a9507a64af475f175254503ceda7765db12b3719ff4a9039dc72cc01381247c"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(7, 8, 10)"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "64px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "line-height",
+      "value": "64px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "letter-spacing",
+      "value": "-1.28px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-size",
+      "value": "18px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "letter-spacing",
+      "value": "0.2px"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "background-color",
+      "value": "rgb(230, 230, 230)"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "color",
+      "value": "rgb(47, 48, 49)"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "border-radius",
+      "value": "8px"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "padding",
+      "value": "8px 12px"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "height",
+      "value": "36px"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "box-shadow",
+      "value": "rgba(0, 0, 0, 0.5) 0px 0px 0px 2px, rgba(255, 255, 255, 0.19) 0px 0px 14px 0px, rgba(0, 0, 0, 0.2) 0px -1px 0.4px 0px inset, rgb(255, 255, 255) 0px 1px 0.4px 0px inset"
+    },
+    {
+      "target": "a[href*=download] (dark)",
+      "property": "transition-duration",
+      "value": "0.2s, 0.2s, 0.2s, 0.1s"
+    }
+  ],
+  "visual": {
+    "composition": "A floating header is inset into the page as a rounded container about 1204px wide (x=118 to 1322, y=17 to 91) holding the logo, nine links centred, Log in and a Download button. The hero is a centred stack: 64px headline in two lines, an 18px two-line paragraph, then a download button at about y=800, with two lines of mono small print below. Behind the first three elements sits a grain-textured diagonal ray graphic about 700px wide.",
+    "hierarchy": "Headline first by size and by sitting on the brightest red. The download button is the second brightest object, a light pill on a dark page, and the only element with a glow. Mono small print (Windows 10+, WinGet) is the quietest and tells the user the CTA is tailored to their system.",
+    "layout": "Everything is centred on the viewport axis; the header container aligns to the same 1204px width as the product window shown in the next screen, so the header and the frames share edges. The ray graphic is not centred: rays run top-right to bottom-left and cross the text block.",
+    "spacing": "About 280px between the header and the headline, then about 70px from the headline to the paragraph and about 220px from the paragraph to the button. The next section begins about 310px below and uses a two-tone caption, with a frame of about 1204px after it.",
+    "typography": "Inter. H1 64px at weight 600 with a 64px line height and -1.28px tracking (-0.02em), much looser than Linear and Vercel at similar sizes. Paragraph 18px with +0.2px tracking; buttons 14px at weight 500; small print uses a 12px monospace in rgb(156,156,157). Section captions are two-tone: bold white lead, grey follow-up.",
+    "color": "Page rgb(7,8,10). The hero art is a saturated red to pink body with blue edges and dithered grain; it occupies the area behind the headline and is the dominant colour on the page. Text is white, the CTA fill is rgb(230,230,230) with rgb(47,48,49) label. The product frame below returns to grey surfaces with one coloured swatch list.",
+    "surfaces": "The CTA is built from four shadows: a 2px rgba(0,0,0,0.5) outer ring, a 14px rgba(255,255,255,0.19) glow, a 1px white inset highlight at the top edge and a 1px dark inset at the bottom edge, so it looks like a physical keycap. The header container has about 16px radius with a 1px edge, and the product frame has a slightly lighter rim and an outer glow instead of a shadow.",
+    "icons": "A Windows logo inside the download buttons (swapped by platform), a red pixel-style logo mark, and a hamburger icon on mobile. The product mock shows a back arrow button and a list icon in a filter field."
+  },
+  "interaction": {
+    "observed": [
+      "Hover on the download button: the pill looks whiter than its rest state (rest fill rgb(230,230,230)); the ray graphic had also advanced between the rest and hover captures, so the hero art is animated",
+      "At 1000px scroll a framed product window shows a clipboard-history list with a filter field (caret and placeholder), an All Types select, a selected row and a preview card with a colour swatch",
+      "At 2200px scroll a keyboard-themed section was caught mid-reveal with tiles at low opacity, so content fades in on scroll"
+    ],
+    "notObserved": [
+      "Whether the product window is an interactive demo or a recording",
+      "Header link hover states and the mobile menu",
+      "Content past 2200px; the page is about 16,069px tall"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the header is a rounded floating bar with the logo and a hamburger; the headline drops to about 34px; the rays fill the whole width at a steeper angle; and the CTA is replaced by a red-outlined pill announcing a new product feature. About 230px of empty dark space follows the pill, which suggests content that is revealed on scroll."
+  },
+  "accessibility": [
+    "White paragraph text overlaps the brightest red rays; contrast there is not measured and may be below 4.5:1 for 18px text",
+    "Moving background art needs a prefers-reduced-motion path; none was checked",
+    "Positive letter spacing on 18px body is a legibility help; the small mono print at 12px in rgb(156,156,157) is about 7:1 on near-black"
+  ],
+  "principles": [
+    "One saturated art area on an otherwise near-black page can carry the brand without chrome colour",
+    "Make the primary button physical: outer ring, soft glow, and a 1px inset highlight on the top edge",
+    "Tailor the CTA to the visitor's operating system and say the requirements in small mono print under it",
+    "Float the header as an inset container aligned to the page's frame width so it reads as one of the panels"
+  ],
+  "implementation": [
+    "Button: bg #e6e6e6, 36px high, 8px radius, 8px 12px padding, 0.2s transitions",
+    "Box shadow: 0 0 0 2px rgba(0,0,0,0.5), 0 0 14px rgba(255,255,255,0.19), inset 0 -1px 0.4px rgba(0,0,0,0.2), inset 0 1px 0.4px #fff",
+    "Hero art as a canvas or video behind text with a reduced-motion still",
+    "Two-tone captions: first sentence white weight 600, second in grey"
+  ],
+  "doNotCopy": [
+    "Placing body text over the brightest part of an animated gradient",
+    "Heavy grain art for a product where trust and calm matter more than energy, for example finance",
+    "The glow on every button: it works because there is only one on the screen"
+  ],
+  "limitations": [
+    "Marketing page; Windows variant was served because the capture ran on Windows, a Mac visitor sees different CTA copy and imagery",
+    "The report says Raycast Red is reserved for highlights and destructive alerts. Here a red-pink gradient is the dominant hero element, so on the marketing site red is brand art, not a restrained highlight",
+    "The report's #07080a page (measured rgb(7,8,10)) and #e6e6e6 CTA (measured rgb(230,230,230)) are confirmed; its 4-step surface ladder was not measured",
+    "Only the first 2,200px of a 16,069px page were captured"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Raycast Technologies Ltd",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

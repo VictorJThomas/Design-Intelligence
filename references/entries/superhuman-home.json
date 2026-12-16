@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "superhuman-home",
+  "name": "Superhuman home page",
+  "source": "Superhuman",
+  "url": "https://superhuman.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Email, docs and AI assistant",
+  "directions": [
+    "expressive",
+    "quiet"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "ai-assistant",
+    "bento-grid",
+    "footer"
+  ],
+  "tags": [
+    "photo-hero",
+    "frosted-glass-cards",
+    "dark-pill-cta",
+    "rotating-hero-image",
+    "ai-agent-ui-mockups",
+    "warm-neutral-sections"
+  ],
+  "summary": "Full-bleed sky photograph hero with a centred 64px headline, a dark CTA with a gradient arrow chip, and frosted-glass product cards (AI chat, docs editor, inbox tabs) floating over a portrait. Below, the page changes to warm off-white with a logo grid.",
+  "captures": [
+    {
+      "path": "references/captures/superhuman-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:31:26.397Z",
+      "sha256": "e97d4400e3d635a9f3d90a80e81f405d0734a4bef9412ff611ab88858235a6d3"
+    },
+    {
+      "path": "references/captures/superhuman-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:31:32.493Z",
+      "sha256": "566a4238dd56116005134afd56b11a06927597a6f1fc906ed2562257546698d6"
+    },
+    {
+      "path": "references/captures/superhuman-home/desktop-light-cta-hover.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "cta-hover",
+      "capturedAt": "2026-12-16T13:31:47.462Z",
+      "sha256": "c238a6b4f1fc7719c6d81e202a5293f1c66da353c32d08cba8db26efae49d379"
+    },
+    {
+      "path": "references/captures/superhuman-home/desktop-light-scrolled.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled",
+      "capturedAt": "2026-12-16T13:31:56.235Z",
+      "sha256": "301c8f4350dae4bf925013fcf07e6c1cdb57fec72702ea81e55d56fc7e21c118"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-family / size / weight",
+      "value": "Super Sans VF / 64px / 440"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "61.4px (0.96)"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(255, 255, 255)"
+    },
+    {
+      "target": "Get Superhuman button",
+      "property": "height / radius / fill",
+      "value": "50px / 12px / rgb(27, 25, 56)"
+    },
+    {
+      "target": "Try Go button",
+      "property": "height / radius / fill",
+      "value": "52px / 12px / rgb(113, 76, 182)"
+    },
+    {
+      "target": "subhead h2",
+      "property": "font-size / weight",
+      "value": "26px / 360"
+    },
+    {
+      "target": "nav buttons",
+      "property": "font-size / color",
+      "value": "16px / rgb(41, 40, 39)"
+    }
+  ],
+  "visual": {
+    "composition": "A white 66px nav bar and a lavender announcement strip (Looking for Superhuman Mail?) sit above a full-width photo of a person against a dusk sky. The headline and subhead are centred in white over the sky; the CTA sits below them; and the lower half is occupied by three translucent cards around the portrait: an AI assistant chat at left, a vertical icon dock in the middle and a document editor at right with a floating suggestion pill above it, and an inbox strip at the bottom left.",
+    "hierarchy": "The 64px white headline over the light sky is first, then the subhead at 26px, then the dark navy CTA which is the darkest object on the bright image. The product cards are lower and smaller, in white 13px to 14px text on blurred translucent fills, so they read as a secondary layer.",
+    "layout": "Everything is centred on the 1440px viewport in the hero; the cards are placed asymmetrically left and right of the head to avoid covering the face. Below the fold a six-cell logo grid with hairlines spans the full width, then a centred text block (Superhuman Go), two buttons and a dark teal product panel that bleeds off the bottom.",
+    "spacing": "About 70px between nav and headline; 40px from subhead to CTA; about 50px from CTA to the first card. In the lower section vertical gaps grow to 150px to 200px so each message is isolated.",
+    "typography": "Super Sans VF, a variable sans, at weight 440 for the headline with a line-height below 1 (0.96), at 360 for body and nav, and at 500 for the secondary button. The headline is set in sentence case with no tracking changes; UI text inside the cards is small at 13px to 14px.",
+    "color": "The hero takes its colour from the photograph (blue to violet sky, orange cap or warm skin tones). UI colour is restrained: navy rgb(27,25,56) for the main button, a purple rgb(113,76,182) for the secondary Try Go button, lavender for the banner, and dark brown text (rgb(41,40,39)) in the nav. Below the fold the page uses warm off-white (about #f5f4f0) and a deep teal panel.",
+    "surfaces": "Frosted glass: the product cards use a blur and a white 10 to 20 percent fill with a 1px light border and 16px radius over the image, which keeps the portrait visible behind them. The CTA is a 12px radius navy button with a nested gradient chip holding an arrow. The logo grid uses 1px borders and no fills.",
+    "icons": "White line icons in a vertical dock (assistant, Grammarly, contact, map, calendar), small clock icons inside suggested-time pills, and an arrow-in-gradient-chip on the CTA."
+  },
+  "interaction": {
+    "observed": [
+      "The hero photograph rotates: the default frame shows a woman at the centre, while the later frames (including mobile) show a man in an orange beanie; the headline also gains a From the makers of Grammarly line above it in later frames, so the hero has a time-based intro",
+      "The CTA shows a small dot beneath it in the hovered frame; the CTA otherwise looks identical, so the hover change is minimal",
+      "The AI chat card shows a worked exchange: a proposed action (find a time), a user reply, and two suggested time chips"
+    ],
+    "notObserved": [
+      "No state change for the CTA beyond that dot was identified",
+      "Nav menus, the Sign in dropdown and the logo-grid links were not opened",
+      "The mail product UI itself is not on this page: it sits behind the Learn more banner",
+      "Keyboard and focus behaviour were not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav becomes the wordmark and a hamburger under the lavender strip. The headline wraps to two lines at about 32px with a From the makers of Grammarly line above, the CTA stays centred, and the cards disappear, replaced by a tall portrait crop of the photograph that fills the rest of the screen. The trust text and logo grid follow on warm off-white."
+  },
+  "accessibility": [
+    "White 64px text over a sky photograph is large and the sky is mid-tone; contrast changes with the rotating image and was not measured",
+    "The translucent cards place 13px text over a blurred image; contrast depends on the photo and is lower than on a solid fill",
+    "Auto-rotating hero imagery should respect reduced-motion preferences, which was not tested"
+  ],
+  "principles": [
+    "Let a full-bleed photograph carry the emotion and keep UI inside frosted cards so product and person share one frame",
+    "Use a very dark CTA on a bright image: it is the highest-contrast object and needs no accent hue",
+    "Put the AI interaction as a short, believable exchange (proposal, one-word answer, options) instead of an abstract diagram",
+    "Switch to a calm, warm neutral background after the hero so the expressive part has a clear end"
+  ],
+  "implementation": [
+    "Headline 64px at weight about 440 with line-height 0.96",
+    "Glass card: backdrop blur, rgba(255,255,255,0.12) fill, 1px rgba(255,255,255,0.25) border, 16px radius",
+    "CTA 50px high, 12px radius, near-black navy fill, with an arrow chip using a gradient",
+    "Keep the card text 13px to 14px and limit each card to one idea"
+  ],
+  "doNotCopy": [
+    "The portrait photographs and the sky grade",
+    "Super Sans VF and the logo",
+    "The headline claim: it applies to a product with multiple apps and would be vague elsewhere",
+    "Glass cards over a photo for text-heavy UI: legibility depends on the image behind"
+  ],
+  "limitations": [
+    "Marketing page. The mail product was not shown; the page now promotes docs, AI and the Go assistant. The report notes the lack of Superhuman screen-level evidence; this entry gives marketing-level evidence only and nothing about the inbox UI, keyboard shortcuts or split inbox behaviour",
+    "Hero image rotates, so the default capture is not reproducible across visits",
+    "Some frames were taken partway through an intro animation",
+    "Values were read at 1440px only",
+    "No contradiction found with the report"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Superhuman Platform Inc. (Grammarly, Inc.)",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

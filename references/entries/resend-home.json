@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "resend-home",
+  "name": "Resend home page",
+  "source": "Resend",
+  "url": "https://resend.com/",
+  "evidenceType": "production-marketing",
+  "productCategory": "Email API for developers",
+  "directions": [
+    "editorial",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "code-display",
+    "typography-system",
+    "footer"
+  ],
+  "tags": [
+    "dark",
+    "serif-display",
+    "gradient-text",
+    "3d-render",
+    "glass-controls",
+    "centered-sections",
+    "code-tabs"
+  ],
+  "summary": "Black page whose hero is a 96px serif headline with a grey-fade gradient over a dim 3D object, followed by centred sections that each open with an object render, a sans headline and a product or code panel.",
+  "visual": {
+    "composition": "Hero is left-aligned at about x=168: a two-line serif headline, a 2-line sub, then a filled-glass button and a text action. The right and lower areas are a barely visible light streak and a dark 3D form, so the text sits in negative space. Later sections switch to centred stacks: render icon, headline, sub, then a wide panel.",
+    "hierarchy": "The 96px serif headline dominates and fades from white to grey top to bottom. Sub copy at 18px grey is clearly secondary. The primary button is the only bordered, lighter surface in the viewport. Section headlines drop to 56px sans, so the hero stays the loudest moment.",
+    "layout": "Hero text starts about 168px from the left while the nav uses a 104px to 1336px container, so the hero is indented relative to the header. Lower sections are centred; the integration block uses a 1024px code panel with a 13-icon language row above it. Feature pairs below are two equal cards.",
+    "spacing": "About 280px of black above the headline and about 100px of empty space under the CTA before the first section, so the first screen is mostly empty. Lines inside the headline are set solid (line-height equals 96px) with -0.96px tracking. Section headlines use 67px line-height on 56px type, which is looser than the hero.",
+    "typography": "Three families: a serif display (h1, 96px, 400, line-height 96px, -0.96px tracking), a grotesque for h2 (56px, 400, 67.2px line-height, -2.8px tracking which is -0.05em) and Inter for UI and copy (16px body, 18px paragraphs on 27px). The code panel uses monospace with a line-number gutter. One word group in 'Integrate this morning' is filled with an orange gradient.",
+    "color": "Pure black page, text rgb(240,240,240), secondary copy rgb(161,164,165). Headlines use a vertical white-to-grey gradient fill. Warm orange gradient appears on one phrase and the code panel highlights strings in yellow. Hue is rare and reserved for emphasis words and syntax.",
+    "surfaces": "Controls and panels are dark glass: slightly lifted fill, 1px low-contrast border, large radius (buttons about 12px, code panel about 24px) and a faint top-edge glow on the code panel. Product renders sit on matte black with a soft rim light; there are no drop shadows.",
+    "icons": "Square tiles with rounded corners hold language logos; a single outline style for UI icons. The 3D objects (a cube, a glass sphere, a keycap-like block) act as section markers rather than icons."
+  },
+  "interaction": {
+    "observed": [
+      "The language row shows Node.js as selected with a brighter tile and bold label, and the code panel has a matching Node.js tab selected",
+      "Nav items with chevrons indicate dropdown menus",
+      "A Setup prompt text button with a copy icon sits beside the primary CTA"
+    ],
+    "notObserved": [
+      "Hover, focus and open dropdown states were not captured",
+      "Animation of the hero render and light streak was not captured",
+      "Sections below the code panel appear as empty dark blocks in the full-page capture, so their scroll-in animation was not seen"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the hero re-centres: the cube render moves above the headline, text is centred with a smaller serif headline of about 56px on 3 lines, the CTA is a full-width glass bar and the Setup prompt link stacks beneath. The nav collapses to a menu icon."
+  },
+  "accessibility": [
+    "Secondary grey rgb(161,164,165) on black is above 4.5:1, but the dim language labels and line numbers in the code panel look lower and were not measured",
+    "Gradient-filled headline text fades to grey at the bottom lines; contrast of the bottom edge should be verified",
+    "Tile selection relies on brightness and bold only; real tabs need aria-selected",
+    "A very dark hero with decorative streak gives no information, so it needs prefers-reduced-motion handling if animated"
+  ],
+  "principles": [
+    "Use a serif display for the one brand moment and sans for everything operational",
+    "Leave the hero mostly empty: 280px of black makes 96px type feel expensive",
+    "Tighten section headlines with strongly negative tracking (-0.05em) while body stays at 0",
+    "Reserve a warm gradient for one phrase per section so emphasis is unmistakable on black"
+  ],
+  "implementation": [
+    "Display: serif 96px/96px/-0.01em, white-to-#A1A4A5 vertical gradient via background-clip:text",
+    "Section heading: sans 56px/1.2/-0.05em, centred, max-width about 700px",
+    "Glass button: 1px rgba border, lifted fill, 12px radius, 14px/500 label",
+    "Code panel: 1024px wide, 24px radius, icon tabs, line-number gutter, mono 13px"
+  ],
+  "doNotCopy": [
+    "Pure #000 background with grey gradient headlines for a product people read for long periods; contrast fatigue and halation apply",
+    "Three typefaces in one page without a strong brand reason: here the serif is the brand, elsewhere it will look arbitrary",
+    "The 3D object renders as section markers: they are custom assets and signature"
+  ],
+  "limitations": [
+    "Marketing page: the product UI shown in later sections is promotional",
+    "The research report says Resend uses an ice-blue #d6ebfd accent; in the captured frames the accent is orange/yellow gradients and no ice-blue was visible, so that value may apply to other parts of the site",
+    "Report says Inter plus a serif; the DOM shows three families (serif display, a grotesque for h2, Inter for body)",
+    "In the full-page capture several sections are blank dark panels because content animates in on scroll, so those sections were not analysed"
+  ],
+  "confidence": "high",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/resend-home/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:14.466Z",
+      "sha256": "3840c3281445fe67456dcb4912e19b665481a18a884501ad73bd1d8cde1a53b1"
+    },
+    {
+      "path": "references/captures/resend-home/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:18.392Z",
+      "sha256": "d62e35ebba38d18d3a2f66646be73c24042e0d3465807f60257c77f7076fd55b"
+    },
+    {
+      "path": "references/captures/resend-home/desktop-dark-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "dark",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:24:29.411Z",
+      "sha256": "434f6766f78efffc0d32baf1c40aed99a4e577c596519742d66801c1b53fb9c5"
+    },
+    {
+      "path": "references/captures/resend-home/desktop-dark-scroll-1800.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-1800",
+      "capturedAt": "2026-12-16T13:24:37.053Z",
+      "sha256": "1ef9b8486964a94268b805d8add5bca75dd9cd39f42d9c944f7c772095c0842c"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(0, 0, 0)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "rgb(240, 240, 240)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-family",
+      "value": "\"Inter Website\", ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoj..."
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-family",
+      "value": "domaine, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Seg..."
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "96px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "line-height",
+      "value": "96px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "letter-spacing",
+      "value": "-0.96px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-family",
+      "value": "aBCFavorit, ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"..."
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-size",
+      "value": "56px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "line-height",
+      "value": "67.2px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "letter-spacing",
+      "value": "-2.8px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-size",
+      "value": "18px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "line-height",
+      "value": "27px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "color",
+      "value": "rgb(161, 164, 165)"
+    },
+    {
+      "target": "button (dark)",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "button (dark)",
+      "property": "font-weight",
+      "value": "500"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Resend",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

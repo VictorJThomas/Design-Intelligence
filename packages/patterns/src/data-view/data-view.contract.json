@@ -1,0 +1,57 @@
+{
+  "name": "DataView",
+  "id": "data-view",
+  "pattern": "data-table",
+  "purpose": "A table with filtering, sorting, pagination, row selection and every loading and empty state, driven by controlled state.",
+  "import": "import { DataView } from \"@di/patterns\"",
+  "useWhen": [
+    "Records are the main content and people scan, sort and act on them",
+    "Several rows may need the same action"
+  ],
+  "avoidWhen": [
+    "Fewer than ten rows without filters: use a plain Table",
+    "Content that is mostly narrative: use a list"
+  ],
+  "directions": {
+    "quiet": "Compact density and hairline rows.",
+    "fintech": "Right-align amounts in their own column of tabular figures; keep the bulk bar always reachable.",
+    "editorial": "Comfortable density and fewer columns.",
+    "expressive": "Keep the table plain; personality belongs in surrounding headings."
+  },
+  "composition": [
+    "FilterBar",
+    "Bulk action bar when rows are selected",
+    "Table with sortable headers and optional selection column",
+    "Pagination: showing range, previous, next",
+    "Loading skeleton rows, first-use, no-results and error states"
+  ],
+  "components": [
+    "table",
+    "checkbox",
+    "button",
+    "skeleton",
+    "empty-state",
+    "input",
+    "popover",
+    "drawer"
+  ],
+  "interaction": [
+    "State (filters, sort, page, selection) is controlled, so a caller can keep it in the URL",
+    "Changing a filter or sort returns to page one; changing a filter clears the selection",
+    "Selection holds across pages; the header checkbox selects the current page",
+    "No results offers Clear filters; first use offers the first action; error offers Try again"
+  ],
+  "responsive": "The table scrolls inside a focusable region; filters collapse into a drawer under 768px. Pagination wraps.",
+  "accessibility": [
+    "Sortable headers are buttons with aria-sort",
+    "Each row checkbox is named with the row label",
+    "The bulk bar is a labelled region with a polite count",
+    "Loading sets aria-busy and one status message",
+    "Pagination buttons stay focusable and explain why they are unavailable at the ends"
+  ],
+  "references": [
+    "github-issues-list",
+    "mercury-demo"
+  ],
+  "example": "<DataView label=\"Invoices\" columns={columns} rows={page} total={total} pageSize={20} filters={filters} state={state} onStateChange={setState} getRowId={(r) => r.id} getRowLabel={(r) => r.number} firstUse={{ title: \"No invoices yet\" }} />"
+}

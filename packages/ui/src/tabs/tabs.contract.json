@@ -1,0 +1,83 @@
+{
+  "name": "Tabs",
+  "id": "tabs",
+  "status": "stable",
+  "summary": "Switches between views of one object. Underline or pill style, scrolls horizontally when crowded, optional counts.",
+  "import": "import { Tabs, TabsList, TabsTrigger, TabsContent } from \"@di/ui\"",
+  "useWhen": [
+    "Peer views of the same object, such as Overview, Activity and Settings",
+    "Filtering one list into a few named groups, with a count"
+  ],
+  "avoidWhen": [
+    "Steps of a process: use a stepper",
+    "Actions or commands: use Button or DropdownMenu",
+    "More than about seven sections: reconsider the structure"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"underline\" | \"pill\"",
+      "default": "underline",
+      "required": false,
+      "description": "On TabsList."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "default": null,
+      "required": false,
+      "description": "On TabsTrigger. Tally shown after the label and included in its name."
+    }
+  ],
+  "variants": {
+    "variant": [
+      "underline",
+      "pill"
+    ]
+  },
+  "states": {
+    "default": "Inactive tabs use text-secondary.",
+    "hover": "Text moves to text-primary.",
+    "active": "Not applicable: selection is the pressed result; there is no separate pressed style.",
+    "focusVisible": "Inset focus-ring so the scrolling list never clips it.",
+    "selected": "Active tab: text-primary with an accent underline, or a raised surface in the pill style.",
+    "disabled": "Not applicable: hide a view that does not apply, or explain why in its panel.",
+    "loading": "Not applicable: show loading inside the panel.",
+    "error": "Not applicable: report errors inside the panel."
+  },
+  "keyboard": [
+    {
+      "keys": "Tab",
+      "action": "Move into the list on the active tab, then into the panel"
+    },
+    {
+      "keys": "ArrowLeft, ArrowRight",
+      "action": "Move between tabs and activate"
+    },
+    {
+      "keys": "Home, End",
+      "action": "First or last tab"
+    }
+  ],
+  "aria": [
+    "role=tablist, tab and tabpanel",
+    "aria-selected and aria-controls on tabs",
+    "Provide aria-label on TabsList when the group needs a name"
+  ],
+  "responsive": "The list scrolls horizontally instead of wrapping or hiding tabs; focused tabs scroll into view.",
+  "tokens": [
+    "accent.interactive",
+    "bg.sunken",
+    "bg.surface",
+    "border.subtle",
+    "elevation.raised",
+    "radius.item",
+    "size.control-md"
+  ],
+  "patterns": [
+    "header-toolbar",
+    "settings",
+    "detail-panel"
+  ],
+  "example": "<Tabs defaultValue=\"open\"><TabsList><TabsTrigger value=\"open\" count={12}>Open</TabsTrigger><TabsTrigger value=\"closed\">Closed</TabsTrigger></TabsList><TabsContent value=\"open\">...</TabsContent></Tabs>"
+}

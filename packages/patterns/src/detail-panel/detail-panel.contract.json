@@ -1,0 +1,54 @@
+{
+  "name": "DetailPanel",
+  "id": "detail-panel",
+  "pattern": "detail-panel",
+  "purpose": "A record shown beside its list in a non-modal drawer, with inline editing, previous and next, sources and history.",
+  "import": "import { DetailPanel } from \"@di/patterns\"",
+  "useWhen": [
+    "People review records one after another and need the list in view",
+    "Small edits should not need a full form page"
+  ],
+  "avoidWhen": [
+    "Long forms: use a page",
+    "Decisions that need full attention: use a dialog"
+  ],
+  "directions": {
+    "quiet": "Hairline panel, plain fields, history in small type.",
+    "fintech": "Show amounts in tabular figures and keep sources one click away.",
+    "editorial": "Wider panel with longer descriptions.",
+    "expressive": "Keep the panel neutral; the list carries the brand."
+  },
+  "composition": [
+    "Header with title and close",
+    "Previous and next with position",
+    "Editable fields",
+    "Sources",
+    "History"
+  ],
+  "components": [
+    "drawer",
+    "icon-button",
+    "button",
+    "field",
+    "input"
+  ],
+  "interaction": [
+    "Non-modal: the list stays interactive and Escape closes the panel",
+    "Edit shows an input with Save and Cancel; Enter saves, Escape cancels",
+    "A saved change offers Undo until the next edit",
+    "Previous and next stay focusable at the ends and explain why they do nothing",
+    "A failed save keeps the editor open with an error"
+  ],
+  "responsive": "A right panel from 640px; a bottom sheet below.",
+  "accessibility": [
+    "The panel is a dialog named by the record title",
+    "Edit buttons name their field",
+    "Saved state and errors are in polite live regions",
+    "Focus returns to the edit button after save or cancel"
+  ],
+  "references": [
+    "mercury-demo",
+    "github-issues-list"
+  ],
+  "example": "<DetailPanel open={open} onOpenChange={setOpen} title=\"INV-2041\"><EditableField label=\"Customer\" value={customer} onSave={setCustomer} /></DetailPanel>"
+}

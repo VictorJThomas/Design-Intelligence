@@ -1,0 +1,97 @@
+{
+  "name": "EmptyState",
+  "id": "empty-state",
+  "status": "stable",
+  "summary": "Explains why a region is empty and what to do next. Copy differs by cause.",
+  "import": "import { EmptyState } from \"@di/ui\"",
+  "useWhen": [
+    "first-use: nothing exists yet",
+    "no-results: a search or filter matches nothing",
+    "error: loading failed"
+  ],
+  "avoidWhen": [
+    "A short list inside a card: use one line of text",
+    "Transient failures of an action: use a Toast"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"first-use\" | \"no-results\" | \"error\"",
+      "default": "first-use",
+      "required": false,
+      "description": "Sets the default icon and tone. Write copy for the cause."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "What is the situation, in a few words."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Why, and what the next step achieves."
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "One primary action first, at most one secondary."
+    },
+    {
+      "name": "media",
+      "type": "ReactNode",
+      "default": "variant icon",
+      "required": false,
+      "description": "Icon or illustration; null removes it."
+    },
+    {
+      "name": "headingLevel",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "default": "2",
+      "required": false,
+      "description": "Match the page outline."
+    }
+  ],
+  "variants": {
+    "variant": [
+      "first-use",
+      "no-results",
+      "error"
+    ]
+  },
+  "states": {
+    "default": "Centred icon, heading, description and actions.",
+    "hover": "Not applicable: Static content; actions are Buttons.",
+    "active": "Not applicable: Static content.",
+    "focusVisible": "Not applicable: Only the actions are focusable.",
+    "selected": "Not applicable: Static content.",
+    "disabled": "Not applicable: Static content; actions carry unavailableReason.",
+    "loading": "Not applicable: Show Skeleton until the empty state is known.",
+    "error": "variant error: danger-coloured icon and a retry action. The icon never carries meaning alone; the title does."
+  },
+  "keyboard": [],
+  "aria": [
+    "Real heading of configurable level",
+    "Icons are aria-hidden",
+    "Not a live region: if it replaces content after a user action, move focus or announce separately"
+  ],
+  "responsive": "Centred, max width 28rem, stacks actions when narrow.",
+  "tokens": [
+    "text.primary",
+    "text.secondary",
+    "text.muted",
+    "status.danger-text"
+  ],
+  "patterns": [
+    "empty-state",
+    "search",
+    "filters",
+    "data-table"
+  ],
+  "example": "<EmptyState variant=\"no-results\" title=\"No matches\" description=\"Try fewer filters.\" actions={<Button>Clear filters</Button>} />"
+}

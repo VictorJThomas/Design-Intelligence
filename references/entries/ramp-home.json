@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ramp-home",
+  "name": "Ramp home page",
+  "source": "Ramp",
+  "url": "https://ramp.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Corporate cards, spend management and accounts payable",
+  "directions": [
+    "fintech",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "bento-grid",
+    "kpi-cards",
+    "form"
+  ],
+  "tags": [
+    "live-counters",
+    "neon-accent",
+    "email-capture-hero",
+    "invoice-mockup",
+    "bottom-ticker",
+    "grotesque-display",
+    "dot-grid-background"
+  ],
+  "summary": "White hero with a very large 64px grotesque headline, an inline email field joined to a lime-yellow button, and a product mockup of a parsed invoice with subtotal, tax and total. A fixed bottom bar streams live counts of work done by its AI agents.",
+  "captures": [
+    {
+      "path": "references/captures/ramp-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:21.106Z",
+      "sha256": "75b881ea4bcc0aee41971dbe2f5127333d1f925daef507d0ac152afd502159ff"
+    },
+    {
+      "path": "references/captures/ramp-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:27.388Z",
+      "sha256": "73f3af287c7b6cdbb952ab605b08f7c9b74c4b15d113ca772d8506a840a00cae"
+    },
+    {
+      "path": "references/captures/ramp-home/desktop-light-scrolled.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled",
+      "capturedAt": "2026-12-16T13:29:43.893Z",
+      "sha256": "dfe17843d0ddd2594bba927d373d5bbd8d56c5dffef3c487395e48a5d0724bdc"
+    },
+    {
+      "path": "references/captures/ramp-home/desktop-light-cta-hover.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "cta-hover",
+      "capturedAt": "2026-12-16T13:29:53.280Z",
+      "sha256": "207890efba2704ebd938214dbcf1f4d6133b1a4e61c0d8c09b7e26ab28555a92"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "Lausanne, Arial, sans-serif"
+    },
+    {
+      "target": "h1",
+      "property": "font-size / font-weight",
+      "value": "64px / 400"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "64px (1.0)"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-0.01px (effectively none)"
+    },
+    {
+      "target": "eyebrow label (US corporate payments processed)",
+      "property": "font-size / letter-spacing",
+      "value": "10px / 0.18px, uppercase, 60% opacity"
+    },
+    {
+      "target": "Get started for free button",
+      "property": "height / radius / font-size",
+      "value": "52px / 8px / 16px"
+    },
+    {
+      "target": "Get started for free button",
+      "property": "background-color",
+      "value": "lab(92.14 -20.5 84.8), a lime-yellow"
+    },
+    {
+      "target": "body text",
+      "property": "color",
+      "value": "near-black, lab(2.84 0.37 0.97)"
+    },
+    {
+      "target": "bottom ticker counters",
+      "property": "font-size / weight",
+      "value": "9.6px / 300"
+    }
+  ],
+  "visual": {
+    "composition": "A 62px nav bar with the wordmark, four menus, Pricing, Sign in, a lime See a demo and a black Get started. The hero is left-aligned: a tiny uppercase eyebrow line with a live percentage in a grey chip, the headline, a one-line grey subhead, and a joined email and button capsule. Below it a large light-grey rounded panel holds a mockup of an invoice that, in the scrolled frame, is parsed into form fields. A bar fixed to the bottom edge carries counters.",
+    "hierarchy": "Scale does the work: 64px headline against 16px subhead and 10px eyebrow. The lime button is the only saturated object, bigger and brighter than the black nav CTA, so the free-trial action wins over the demo action. Inside the invoice mockup the total ($68,250.00 in the first frame) is the largest and darkest figure at the bottom right.",
+    "layout": "A 1312px content width with the left edge at x=64, headline left-aligned in the hero and centred headings later. In the scrolled frame the product tiles form a bento: two wide tiles (Cards and expenses, Procure to pay) over three narrower tiles (Accounting automation, Banking, Integrations). Each tile pairs a half-dark title (first phrase near black, rest grey) with a UI fragment and an arrow button at the top right.",
+    "spacing": "About 90px between nav and eyebrow, 40px under the headline, 40px between subhead and form, then about 50px to the mockup panel. The dotted background (about 16px grid of faint dots) fills the empty space around the hero and reads as graph paper.",
+    "typography": "Lausanne at weight 400 and 1.0 line height for display type, so lines nearly touch, and Lausanne at 16px with a 24px line for body. Eyebrows and ticker labels are 10px uppercase with letter-spacing, in grey; the counters themselves sit in small grey chips with tabular-looking digits. The invoice mockup uses 6px to 8px text and is illustrative, not readable.",
+    "color": "Near-black and mid-grey on white and a warm off-white panel (about #f3f2f0). One accent: a lime-yellow (measured lab(92 -20 85), about rgb(228,242,34)) used for the main button and the See a demo pill. No blue, no green for money. The collage frames that appear on scroll use warm brown, tan and slate photo textures.",
+    "surfaces": "Panels have large 16px to 24px radius, 1px light borders and no shadow. The email capsule is a grey field with a 1px border containing the lime button with its own 8px radius. Floating chat bubbles and a receipt card inside tiles use white fills with soft shadows.",
+    "icons": "Small outline arrow-in-square buttons on tiles, a spinner-like dot cluster before AGENTS AT WORK TODAY, and tiny emoji-style glyphs (card, receipt, memo) inside the notification bubbles."
+  },
+  "interaction": {
+    "observed": [
+      "A bottom bar fixed over the page lists AI work counters (processed, accounting fields coded, expenses reviewed, spend allocated, invoices processed, total AI actions); in the second frame the digits are mid-roll with stacked numerals, so they animate",
+      "In one capture, taken after pointing at the form, the hero is centred on a grey background with an invoice card and a Bill Details form with fields in loading and filled states over photo textures. It was not possible to tell hover from scroll position, so this is recorded as a scroll-linked scene, not a hover effect",
+      "The nav stays fixed with a hairline while the page scrolls"
+    ],
+    "notObserved": [
+      "No real hover colour change on the Get started for free button was identified",
+      "Nav menus, the demo booking, the email field focus state and validation were not captured; the form was not touched",
+      "The product UI behind the logins was not available"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav reduces to the wordmark and a hamburger in a grey rounded square. The headline breaks into two lines, the email field and button stack full width with the lime button below, the invoice panel fills the width with its mockup cropped small, and the bottom counters remain fixed and clip the first label."
+  },
+  "accessibility": [
+    "Eyebrow label at 10px and 60 percent opacity is below comfortable reading size and contrast, and the 9.6px ticker is smaller still",
+    "The lime button carries near-black text; contrast is high (about 15:1) but it is the only cue that the button is the primary action",
+    "Continuously rolling counters at the bottom need a way to pause for users who prefer reduced motion; this was not checked"
+  ],
+  "principles": [
+    "Embed the sign-up form in the hero (email field joined to the button) so conversion is one step",
+    "Use one electric accent only for the action you want clicked, and keep every other surface greyscale",
+    "Prove capability with live numbers: a counter strip that shows work actually done beats an adjective",
+    "Show a table-like document (invoice with rate, amount, subtotal, tax, total) as the product hero so the financial structure is visible",
+    "Split tile titles into a dark lead phrase and a grey rest to give each tile two reading levels"
+  ],
+  "implementation": [
+    "Display type at 64px with line-height 1.0 and no tracking adjustment for a tight grotesque hero",
+    "Primary button 52px high with 8px radius, joined inside a bordered capsule with the input",
+    "A fixed bottom bar of 10px uppercase labels and value chips, each separated by a thin vertical rule",
+    "Use a faint dot-grid background in the hero only"
+  ],
+  "doNotCopy": [
+    "The lime accent colour and the Lausanne typeface, which are part of Ramp's brand identity",
+    "The ticker counters: they assert real production numbers",
+    "Sub-10px text for labels and counters",
+    "The invoice mockup and its fictional vendor"
+  ],
+  "limitations": [
+    "Marketing page. The invoice and admin mockups are promotional and do not show Ramp's real dashboard, tables or status colours",
+    "The report states there was no screen-level evidence for Ramp; this entry provides marketing-level evidence only, not app-level, so the gap for Ramp's product UI is only partly closed",
+    "Scroll-linked animations meant some frames differ from the default state; the second hover frame cannot be attributed to hover",
+    "Heading colour was read as a lab() value and the accent hue is approximated from it",
+    "Only desktop top, one scroll frame and the mobile top were captured"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Ramp Business Corporation",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

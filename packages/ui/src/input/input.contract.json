@@ -1,0 +1,107 @@
+{
+  "name": "Input",
+  "id": "input",
+  "status": "stable",
+  "summary": "Single-line text-like input with optional leading and trailing slots.",
+  "import": "import { Input } from \"@di/ui\"",
+  "useWhen": [
+    "Short free text, email, search, numbers, passwords",
+    "Amounts: use numeric"
+  ],
+  "avoidWhen": [
+    "Multi-line text: use Textarea",
+    "Choosing from a list: use Select"
+  ],
+  "props": [
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "md",
+      "required": false,
+      "description": "Same heights as Button and Select."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Inside a Field this follows the Field error."
+    },
+    {
+      "name": "numeric",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "Right-aligned tabular figures."
+    },
+    {
+      "name": "leading",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Decorative content before the text."
+    },
+    {
+      "name": "trailing",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Decorative content after the text."
+    },
+    {
+      "name": "unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Read-only, focusable, announces why. There is no plain disabled prop."
+    }
+  ],
+  "variants": {
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "states": {
+    "default": "input.bg fill, input.border 3:1 border.",
+    "hover": "Not applicable: The border is already the strongest border step; no further step exists.",
+    "active": "Not applicable: Typing is the active state.",
+    "focusVisible": "Wrapper shows the shared 2px focus outline.",
+    "selected": "Not applicable: Text selection is native.",
+    "disabled": "unavailableReason: read-only, sunken surface with readable text, aria-disabled, reason referenced by aria-describedby.",
+    "loading": "Not applicable: Show async state in the surrounding Field or trailing slot.",
+    "error": "input.border-invalid border and aria-invalid; pair with Field for message text."
+  },
+  "keyboard": [
+    {
+      "keys": "Type",
+      "action": "Edit text"
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus in and out"
+    }
+  ],
+  "aria": [
+    "Native input",
+    "aria-invalid and aria-required merged from Field",
+    "aria-describedby merged from props, Field and the unavailable reason",
+    "Unavailable uses readOnly + aria-disabled, not disabled, so it stays focusable"
+  ],
+  "responsive": "Fills its container; set width with className on the wrapper.",
+  "tokens": [
+    "input.bg",
+    "input.border",
+    "input.border-invalid",
+    "text.muted",
+    "focus.ring"
+  ],
+  "patterns": [
+    "form",
+    "search",
+    "filters",
+    "settings"
+  ],
+  "example": "<Field label=\"Amount\"><Input numeric leading=\"$\" /></Field>"
+}

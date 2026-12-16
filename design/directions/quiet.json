@@ -1,0 +1,31 @@
+{
+  "id": "quiet",
+  "name": "Quiet Product",
+  "philosophy": "The user's work is the interface; everything else steps back. Each element has an attention budget, and navigation, toolbars and dividers get the smallest share. Hierarchy comes from grey value and weight at one text size, so a dense screen stays calm. What this gives up: it has little brand presence, and it looks unfinished if any state is missing, because there is no decoration to hide behind.",
+  "useCases": ["Developer tools and consoles", "Issue tracking, project and knowledge work", "B2B products used for hours a day by keyboard-first users"],
+  "notFor": ["Consumer products where warmth or excitement drives the choice", "First-time or occasional users who need visible, labelled controls", "Marketing for an unknown brand"],
+  "references": ["linear-home", "linear-refresh-article", "geist-colors", "geist-typography", "geist-materials", "github-issues-list", "github-pull-diff", "plausible-live-demo", "grafana-play", "excalidraw-canvas", "radix-dialog-docs"],
+  "typography": {
+    "sans": "Geist Variable", "display": "Geist Variable", "mono": "Geist Mono Variable",
+    "rules": ["Use 14px body and 13px label for almost everything. Step from text-primary to text-secondary to text-muted before adding a size.", "Negative tracking starts at 16px and tightens with size, to -0.034em at hero. Body text stays at 0.", "Use mono for identifiers, code and keyboard hints only.", "Use tabular-nums wherever figures align or update."]
+  },
+  "color": {
+    "neutral": "Near-neutral grey with a trace of blue", "accent": "Azure, for focus, selection marks and links",
+    "rules": ["The primary button is ink, not the accent: the highest-contrast object on the page needs no hue.", "Status colour appears as a small dot, icon or badge, never as a large fill.", "Chrome shares the canvas colour. Content panels are one step lighter."]
+  },
+  "surface": {
+    "radius": "7px controls, 10px cards, 12px overlays", "elevation": "Hairline borders and luminance steps. Shadow only under overlays.",
+    "rules": ["Try spacing first, then a divider, and a box last.", "Do not nest a card inside a card."]
+  },
+  "density": "Compact. 32px controls and 36px rows.",
+  "motion": { "fast": "90ms", "base": "140ms", "rules": ["Animate colour and opacity. Content never moves on hover.", "Keyboard-triggered actions such as opening the palette feel instant: keep to the fast duration."] },
+  "adaptation": {
+    "button": "One primary per view. Toolbar actions are ghost or secondary at size sm.",
+    "table": "Compact density. Row hover on, zebra stripes off.",
+    "tabs": "Underline for page sections, pill for switching a view.",
+    "badge": "Neutral by default. Use a tone only when the status needs action.",
+    "empty-state": "One sentence and the keyboard shortcut for the first action."
+  },
+  "recommendedPatterns": ["app-shell", "command-palette", "data-table", "detail-panel", "filters", "settings"],
+  "antiPatterns": ["Coloured tiles behind icons", "A row of identical metric cards as the default home", "Grey text below 4.5:1 in the name of calm", "Hiding an action until hover with no other way to reach it", "Dark theme as the only theme"]
+}

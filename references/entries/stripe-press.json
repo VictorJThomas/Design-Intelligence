@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "stripe-press",
+  "name": "Stripe Press home page",
+  "source": "Stripe",
+  "url": "https://press.stripe.com/",
+  "evidenceType": "production-marketing",
+  "productCategory": "Book publisher and media storefront",
+  "directions": [
+    "editorial",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "gallery",
+    "landing-section",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "serif-marquee",
+    "mono-chrome",
+    "3d-book-render",
+    "painting-backdrop",
+    "bracket-labels",
+    "warm-grey-paper",
+    "dark-media-band",
+    "index-list"
+  ],
+  "summary": "Warm grey page whose top screen is a scrolling marquee of italic serif book titles above a full-width oil-painting scene with a 3D book standing in it. Navigation is plain mono text in square brackets; a dark multimedia band with a 137px serif heading breaks the page.",
+  "visual": {
+    "composition": "A 44px header line of mono text over a 1px rule, then a bracketed filter label, a one-line marquee of book titles, and a 1408px-wide painted scene about 715px tall in which the current book is rendered as a 3D object. A bottom bar of mono commands (open book, view details) is pinned at the screen foot. The page is therefore one big image with text above and below it.",
+    "hierarchy": "The current title is in upright serif and darker; neighbours are italic and faded, so the selection reads by posture and opacity. The painted scene is the dominant mass. Mono chrome at 11px is deliberately the quietest layer. Below the fold the 137px Multimedia heading becomes the next loudest object.",
+    "layout": "Everything hangs on 16px side margins: header, marquee and painting span nearly full width at 1408px. The index is a two-column list under the scene (about 290px wide on the left, a smaller links column beside it) that leaves the right 80% of the screen empty. The multimedia band places a 137px heading, a 526px paragraph and two video panels side by side.",
+    "spacing": "Compact chrome (16px gutters, 11px mono) around a very large central object. Under the index list there is about 1,000px of empty grey before the dark band starts, a deliberate pause that also exposes lazy content. The footer pull paragraph is 1126px wide with about 40px above and below.",
+    "typography": "Four faces by role: a condensed old-style serif (Cardinal Fruit) for titles, a text serif (Ivar Headline) for the closing statement, a grotesque (Suisse) for descriptions at 17px/25.5px, and a mono (Suisse Mono) at 11px uppercase for every control. Display: h2 137.5px, weight 300, line-height 137.5px (1.0), tracking -4.1px (-0.03em). Footer statement 35px/39.2px at -0.03em.",
+    "color": "Page rgb(232,231,224) paper grey with near-black rgb(25,23,21) text. Hue lives in the painted scenes (lilac-pink sky and olive, or sage green) and the book itself. Multimedia band is near-black with rgb(247,247,239) text; video stills add warm orange fire and blue shirt colour.",
+    "surfaces": "No cards and no shadows on UI; scene panel has about 12px radius. The 3D book has a slight cast shadow under it. Controls are text only in brackets, or a hairline-outline pill for More info and Submit.",
+    "icons": "Almost none: a magnifier in the scene corner, a sun glyph for theme and a small triangle for the play control in the bottom label. Brackets and plus signs in mono text carry the affordance."
+  },
+  "interaction": {
+    "observed": [
+      "The marquee and scene change with scroll: at 1200px the current title becomes Built to Grow and the book renders as a plain green cover on a different painting",
+      "A theme toggle (sun icon) and cart counter are in the header",
+      "A pinned bottom bar offers Open Book [+] and View Details [+] actions for the current book"
+    ],
+    "notObserved": [
+      "Opening the book, the details view and the cart were not exercised",
+      "Dark theme state was not captured",
+      "Whether the marquee is auto-scrolling or scroll-linked was not determined"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the header keeps mono labels on two lines, the marquee shows one title at a time, and the painting becomes a 358px-wide portrait frame in which the 3D book is cropped off both sides. Bottom action labels move below the frame."
+  },
+  "accessibility": [
+    "Mono 11px text is small and bracket labels give the impression of links without being underlined; target sizes look under 24px tall",
+    "Italic and faded neighbouring titles in the marquee are low contrast by design and not reachable as text unless the list below is used",
+    "The index below the scene provides a plain-text alternative to the animated marquee, which is good",
+    "A pinned bottom bar and scroll-driven scene need reduced-motion handling"
+  ],
+  "principles": [
+    "Make the product (a book) a 3D object in a painted scene so that every item gets a unique stage",
+    "Use italic plus lower opacity to push neighbours back and upright to mark the current item",
+    "Assign four typefaces strictly by function: title serif, statement serif, grotesque description, mono controls",
+    "Set controls as bracketed mono text so chrome reads like a bibliographic apparatus"
+  ],
+  "implementation": [
+    "Display: serif 137px/1.0/-0.03em at weight 300 for section titles; 35px/1.12/-0.03em for statements",
+    "Controls: mono 11px uppercase with [ ] or [+] affordances; ensure 24px minimum target height with padding",
+    "Hero scene: 1408px by about 715px container, 12px radius, 3D asset or pre-rendered frame per item",
+    "Index list under the hero gives a no-animation path; keep it keyboard reachable"
+  ],
+  "doNotCopy": [
+    "Controls at 11px with no hover affordance visible in a static frame, which is a discoverability risk",
+    "A 1,000px empty gap under the index without a visible reason; it reads as an unfinished page",
+    "Commissioned paintings and 3D book renders: they are Stripe Press's per-title assets"
+  ],
+  "limitations": [
+    "Marketing and storefront page for a publisher; checkout and product pages were not examined",
+    "The press.stripe.com address redirected to stripe.press on capture",
+    "The full-page capture shows content (scene, list) in a single state; scroll-linked behaviour only appears in the 1200px capture",
+    "Marquee title size was estimated from pixels (about 50px), not read from the DOM, because the marquee text is rendered via scripts"
+  ],
+  "confidence": "high",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/stripe-press/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:31:00.441Z",
+      "sha256": "c1a6b6a6e77e39b9f9c2b0a28d1566d9e8175cd5f3be6610ee45d344ea7bbf3d"
+    },
+    {
+      "path": "references/captures/stripe-press/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:31:06.664Z",
+      "sha256": "b6fa962cf69a2cd10c4104c0e15b7e89f8c1cb57b61e3fdc1377cce3026b5963"
+    },
+    {
+      "path": "references/captures/stripe-press/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:31:19.004Z",
+      "sha256": "af438d60895c6de47ed9e5be78056c8486dedd39f65c86ee261a68b0d10add48"
+    },
+    {
+      "path": "references/captures/stripe-press/desktop-light-scroll-1200.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1200",
+      "capturedAt": "2026-12-16T13:31:29.081Z",
+      "sha256": "5864b54fdc68e3b0678a92e328a84ee8b07301e12afd4f6673a9e7d50ce49ab0"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(232, 231, 224)"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "\"Cardinal Fruit\""
+    },
+    {
+      "target": "h2",
+      "property": "font-family",
+      "value": "\"Cardinal Fruit\", Georgia, serif"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "137.5px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "300"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "137.5px"
+    },
+    {
+      "target": "h2",
+      "property": "letter-spacing",
+      "value": "-4.125px"
+    },
+    {
+      "target": "h2",
+      "property": "color",
+      "value": "rgb(247, 247, 239)"
+    },
+    {
+      "target": "h3",
+      "property": "font-family",
+      "value": "Suisse, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    {
+      "target": "h3",
+      "property": "font-size",
+      "value": "30px"
+    },
+    {
+      "target": "h3",
+      "property": "line-height",
+      "value": "33px"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgb(25, 23, 21)"
+    },
+    {
+      "target": "button",
+      "property": "font-family",
+      "value": "\"Suisse Mono\", \"SF Mono\", Monaco, Inconsolata, \"Fira Mono\", monospace"
+    },
+    {
+      "target": "button",
+      "property": "font-size",
+      "value": "11px"
+    },
+    {
+      "target": "button",
+      "property": "letter-spacing",
+      "value": "0.22px"
+    },
+    {
+      "target": "pull paragraph (footer statement)",
+      "property": "font-family / size / line-height / tracking",
+      "value": "Ivar Headline serif, 35px / 39.2px (1.12) / -1.05px (-0.03em), width 1126px"
+    },
+    {
+      "target": "multimedia intro p",
+      "property": "font-family / size / line-height / width",
+      "value": "Suisse sans, 17px / 25.5px (1.5), 526px, colour rgb(247,247,239)"
+    },
+    {
+      "target": "nav label span",
+      "property": "font / size / transform",
+      "value": "Suisse Mono 11px, uppercase, in square brackets"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Stripe",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

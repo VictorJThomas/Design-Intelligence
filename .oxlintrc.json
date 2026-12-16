@@ -1,0 +1,15 @@
+{
+  "plugins": ["react", "jsx-a11y", "typescript", "import", "unicorn"],
+  "categories": { "correctness": "error", "suspicious": "off" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // Scrollable regions need a Tab stop (axe: scrollable-region-focusable). The browser suite checks the result.
+    "jsx-a11y/no-noninteractive-tabindex": "off",
+    "typescript/no-explicit-any": "error",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error"
+  },
+  "ignorePatterns": ["**/dist/**", "**/generated/**", "**/storybook-static/**"]
+}

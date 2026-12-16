@@ -1,0 +1,15 @@
+node_modules/
+dist/
+storybook-static/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.tgz
+.env
+.env.*
+.claude/settings.local.json
+# PRIVATE: third-party screenshots and raw research. See docs/architecture/PUBLIC-PRIVATE.md
+references/captures/
+knowledge/research/private/
+tooling/visual-qa/.output/
+release/

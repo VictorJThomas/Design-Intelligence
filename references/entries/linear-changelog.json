@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "linear-changelog",
+  "name": "Linear changelog (Now)",
+  "source": "Linear",
+  "url": "https://linear.app/changelog",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Issue tracking; release notes feed",
+  "directions": [
+    "quiet",
+    "editorial"
+  ],
+  "patterns": [
+    "activity-feed",
+    "article",
+    "filters",
+    "search",
+    "landing-section"
+  ],
+  "tags": [
+    "dark",
+    "timeline-rail",
+    "sticky-date",
+    "light-screenshots-on-dark",
+    "mega-menu",
+    "release-notes"
+  ],
+  "summary": "Release notes laid out as a two-column timeline: a sticky date rail with a status dot on the left and a 620px entry column with title, a light-themed product screenshot and prose on the right. Filter tabs and search sit above it.",
+  "captures": [
+    {
+      "path": "references/captures/linear-changelog/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:08.200Z",
+      "sha256": "205e1fe0c3a0fced1917d936f4c0022c422699d9bd01fa96b2bba42c5b21e3e2"
+    },
+    {
+      "path": "references/captures/linear-changelog/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:11.616Z",
+      "sha256": "0196c1e919193361fc5c88734a1cf9a2e37bf0e3dff944339ca9deb2dafe9ace"
+    },
+    {
+      "path": "references/captures/linear-changelog/desktop-dark-scroll-1700.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-1700",
+      "capturedAt": "2026-12-16T13:24:23.360Z",
+      "sha256": "4f968cd8f5cb268b74115e18bfe1150b755d63930b06ecb80d3991a3e9728f1a"
+    },
+    {
+      "path": "references/captures/linear-changelog/desktop-dark-product-menu-hover.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "product-menu-hover",
+      "capturedAt": "2026-12-16T13:24:29.156Z",
+      "sha256": "bad80db0a5683fea98b878f90a88a36002a66cb2046ff4fc922c3e12df9fe6e6"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(8, 9, 10)"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "48px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-weight",
+      "value": "510"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "letter-spacing",
+      "value": "-1.056px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "font-weight",
+      "value": "590"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "line-height",
+      "value": "36px"
+    },
+    {
+      "target": "h2 (dark)",
+      "property": "letter-spacing",
+      "value": "-0.704px"
+    },
+    {
+      "target": "h3 (dark)",
+      "property": "font-size",
+      "value": "24px"
+    },
+    {
+      "target": "h3 (dark)",
+      "property": "letter-spacing",
+      "value": "-0.288px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-size",
+      "value": "17px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "line-height",
+      "value": "27.2px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "color",
+      "value": "rgb(208, 214, 224)"
+    },
+    {
+      "target": "time (dark)",
+      "property": "font-size",
+      "value": "13px"
+    },
+    {
+      "target": "time (dark)",
+      "property": "font-weight",
+      "value": "510"
+    }
+  ],
+  "visual": {
+    "composition": "Header is a 48px Now title with a tab row (All, Changelog, Product launches, From the team, From the community, Press) and a pill search field plus bell at the right, all above a full-width hairline. The feed below is two columns: a date rail starting at x=88 and an entry column starting at x=408 that is about 624px wide.",
+    "hierarchy": "In each entry the order is date, 32px title, screenshot, lead paragraph, then 24px subheads for each additional item. Titles at 32px are the largest thing in the feed, so entries scan as a list of titles with dates beside them. The active filter (Changelog) is brighter than its siblings but not boxed.",
+    "layout": "The date rail is a vertical hairline running down the left with a small dot per entry; the date label sits next to the dot. Entry content stays in the narrow column and the area to its right (about 400px) is left empty at 1440px. Screenshots are 624px wide, matching the text column.",
+    "spacing": "About 130px between the end of one entry and the next date. Within an entry: about 50px between the title and the screenshot, then about 20px between paragraphs and 85px above each 24px subhead, so subheads open new sections.",
+    "typography": "Inter Variable. Title 32px at weight 590 with -0.704px tracking; subheads 24px at 590 with -0.288px; body 17px with a 27.2px line height in rgb(208,214,224). Dates are 13px at weight 510. The H1 on this page is weight 510 where article titles elsewhere on linear.app are 590.",
+    "color": "Near-black page, off-white headings, softer body grey. The newest date has an orange dot and older ones have grey dots, the only hue in the page chrome. The lead screenshot is a light-theme app image, so it is the brightest block on screen.",
+    "surfaces": "The page is flat. Screenshots have a few pixels of rounded corner and a faint border; the timeline line is a 1px low-contrast rule. Search is a full-pill field with a 1px border, 32 to 40px high.",
+    "icons": "A bell (subscribe) and a magnifier inside the search pill, both thin outline and grey. No icons in tabs or entries."
+  },
+  "interaction": {
+    "observed": [
+      "Date label stays pinned under the header while its entry scrolls: the capture at 1700px shows the first date at y=108 while its entry text is mid-way",
+      "Hovering Product in the top nav opens a bordered panel with four labelled columns (Plan, Build, Review, Other) and a footer strip announcing a new feature; the hovered label gets a filled rounded background and the page behind is not dimmed"
+    ],
+    "notObserved": [
+      "Filter tab switching, search results, and the bell subscription flow",
+      "Loading more entries; the page is about 22,790px tall and only the first two entries were viewed"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the date moves above the title instead of a side rail, the filter tabs become a horizontally scrolling row that clips the sixth tab, search collapses out (bell stays at the right of the title row), and the screenshot spans the full 342px column."
+  },
+  "accessibility": [
+    "Dates are 13px white at weight 510, readable; the grey dots for older entries rely on colour only and carry no label",
+    "A light screenshot inside a dark page gives strong luminance contrast but can glare in dark rooms",
+    "Hover-only Product menu was seen via hover; keyboard access was not checked"
+  ],
+  "principles": [
+    "Put the date in a sticky side rail so entries stay chronologically anchored while the reader scrolls long posts",
+    "Keep the prose to about 620px and let only images and the navigation use more width",
+    "Use a single accent dot to mark the newest entry",
+    "Mega menus can be quiet: four labelled columns, title plus one-line descriptor, no icons or imagery"
+  ],
+  "implementation": [
+    "Timeline grid: 330px rail plus 624px content, rail line 1px rgba white at low alpha, dot 8px",
+    "Date as a position: sticky element with top equal to header height",
+    "Entry rhythm: 32px title, 50px gap, image, 17px/27px body, 24px subheads with 85px above",
+    "Filter row as plain text tabs with the active one at full brightness, no pills"
+  ],
+  "doNotCopy": [
+    "A right-hand 400px void at 1440px if your page has anything to put there, such as an in-page outline",
+    "Dot colour as the only recent-versus-old signal",
+    "Light-mode product screenshots on a dark page if your audience works in dark mode: the glare is real"
+  ],
+  "limitations": [
+    "Marketing-content surface, not product UI. Only the first two entries were examined",
+    "Sticky behaviour is inferred from two screenshots at different scroll offsets, not from CSS inspection",
+    "Report claims 72px display type at weight 510; live H1 here is 48px at 510, 32px at 590 for entry titles",
+    "Dark-only in headless Chromium; light scheme not captured"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Linear Orbit, Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "Drawer",
+  "id": "drawer",
+  "status": "stable",
+  "summary": "A side panel for detail or secondary tasks. Modal by default; non-modal keeps the page usable. Becomes a bottom sheet on narrow screens.",
+  "import": "import { Drawer, DrawerTrigger, DrawerContent, DrawerBody, DrawerFooter } from \"@di/ui\"",
+  "useWhen": [
+    "Showing details of a row or item while the list stays visible (modal={false})",
+    "A longer task or form that does not suit a centred dialog"
+  ],
+  "avoidWhen": [
+    "A short decision: use Dialog",
+    "Primary navigation: use the app shell sidebar"
+  ],
+  "props": [
+    {
+      "name": "modal",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "On Drawer. false keeps the page interactive, hides the scrim, and ignores outside clicks."
+    },
+    {
+      "name": "side",
+      "type": "\"right\" | \"left\" | \"bottom\"",
+      "default": "right",
+      "required": false,
+      "description": "On DrawerContent."
+    },
+    {
+      "name": "bottomOnMobile",
+      "type": "boolean",
+      "default": "true",
+      "required": false,
+      "description": "On DrawerContent. Left and right panels become a bottom sheet below the sm breakpoint."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "On DrawerContent. Required accessible name."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "On DrawerContent. Accessible description."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | null",
+      "default": null,
+      "required": false,
+      "description": "On DrawerContent. Portal target for theme scope."
+    }
+  ],
+  "variants": {
+    "side": [
+      "right",
+      "left",
+      "bottom"
+    ]
+  },
+  "states": {
+    "default": "Closed until opened; slides 8px and fades in.",
+    "hover": "Close and footer buttons follow their own hover states.",
+    "active": "Not applicable: the panel is not pressed.",
+    "focusVisible": "Shared focus-ring; focus is trapped when modal.",
+    "selected": "Not applicable: a drawer has no selection.",
+    "disabled": "Not applicable: a drawer is open or closed.",
+    "loading": "Not applicable: show loading inside the body.",
+    "error": "Not applicable: show errors inside the body or in a Toast."
+  },
+  "keyboard": [
+    {
+      "keys": "Tab / Shift+Tab",
+      "action": "Cycle within the panel when modal; follow page order when non-modal"
+    },
+    {
+      "keys": "Escape",
+      "action": "Close and return focus to the opener"
+    }
+  ],
+  "aria": [
+    "role=dialog named by the title",
+    "aria-modal behaviour and inert page only when modal",
+    "Focus returns to the trigger on close"
+  ],
+  "responsive": "Panel is 28rem wide, capped at the viewport. Below sm it becomes a bottom sheet up to 85% of the viewport height.",
+  "tokens": [
+    "overlay.bg",
+    "overlay.scrim",
+    "border.subtle",
+    "radius.overlay",
+    "elevation.overlay",
+    "motion.base"
+  ],
+  "patterns": [
+    "detail-panel",
+    "filters",
+    "settings"
+  ],
+  "example": "<Drawer modal={false}><DrawerTrigger asChild><Button>Details</Button></DrawerTrigger><DrawerContent title=\"Invoice 1042\"><DrawerBody>...</DrawerBody></DrawerContent></Drawer>"
+}

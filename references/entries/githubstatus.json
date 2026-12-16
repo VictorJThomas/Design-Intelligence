@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "githubstatus",
+  "name": "GitHub status page",
+  "source": "GitHub",
+  "url": "https://www.githubstatus.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Service status page",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "status-page",
+    "header-toolbar",
+    "footer"
+  ],
+  "tags": [
+    "uptime-bars",
+    "green-banner",
+    "two-column-grid",
+    "no-dark-mode",
+    "illustration-header"
+  ],
+  "summary": "Status page led by one full-width green banner stating overall health, followed by a two-column grid of component cards. Each card holds a 90-day strip of day bars, an uptime percentage and a current status word. Hover on a day bar gives a one-line report.",
+  "captures": [
+    {
+      "path": "references/captures/githubstatus/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:28:56.822Z",
+      "sha256": "9e2af0bd3ed25c73a77cc248bfb67a2a7aad3bc48d5858adc6627da254a497da"
+    },
+    {
+      "path": "references/captures/githubstatus/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:03.023Z",
+      "sha256": "e6d41376415b51c5974a74c3ec9f8160e8604ed2f837de6b2d2cff906786abf6"
+    },
+    {
+      "path": "references/captures/githubstatus/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:08.996Z",
+      "sha256": "9e2af0bd3ed25c73a77cc248bfb67a2a7aad3bc48d5858adc6627da254a497da"
+    },
+    {
+      "path": "references/captures/githubstatus/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:15.006Z",
+      "sha256": "e6d41376415b51c5974a74c3ec9f8160e8604ed2f837de6b2d2cff906786abf6"
+    },
+    {
+      "path": "references/captures/githubstatus/desktop-light-scrolled-components.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled-components",
+      "capturedAt": "2026-12-16T13:29:22.224Z",
+      "sha256": "70bea51b2c90ba842a49a36f9f62594b13141e9af5e07f03658e00bf653bbeec"
+    },
+    {
+      "path": "references/captures/githubstatus/desktop-light-day-bar-hover.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "day-bar-hover",
+      "capturedAt": "2026-12-16T13:29:35.653Z",
+      "sha256": "60b2f819104a1466737e07d60149fd40d1cc523220f21649925a3a210cb74b6e"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Overall status banner",
+      "property": "size",
+      "value": "980 x 55px, background rgb(40,167,69), radius 4px, padding 12px 20px 12px 48px"
+    },
+    {
+      "target": "Banner text",
+      "property": "font",
+      "value": "20px, weight 600, white"
+    },
+    {
+      "target": "Component card",
+      "property": "size",
+      "value": "489 x 156px, padding 17.6px 20px 16px"
+    },
+    {
+      "target": "Component name",
+      "property": "font",
+      "value": "16px, weight 500, 24px line height, rgb(36,41,46)"
+    },
+    {
+      "target": "Day bar",
+      "property": "size",
+      "value": "3px wide, 34px high; strip 448px wide"
+    },
+    {
+      "target": "Components container",
+      "property": "size",
+      "value": "980px wide, 4px radius"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "21px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(36, 41, 46)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(246, 248, 250)"
+    },
+    {
+      "target": "body",
+      "property": "height",
+      "value": "2308.48px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-family",
+      "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\""
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body (dark)",
+      "property": "line-height",
+      "value": "21px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "rgb(36, 41, 46)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(246, 248, 250)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "height",
+      "value": "2308.48px"
+    }
+  ],
+  "visual": {
+    "composition": "A 72px white header holds links at the edges and a logo at centre, over an illustrated band of a factory scene about 250px tall. The green banner overlaps the bottom of the illustration, followed by a section title and a bordered two-column grid, all inside a 980px column.",
+    "hierarchy": "The banner is the only large coloured block, so the answer to 'is it working' is read first and without text parsing. Within cards, the component name and the check icon share a row, and the bar strip is the largest element.",
+    "layout": "The grid has two columns separated by a 1px rule, with each card 156px tall and 489px wide. Under every strip is a row with 'days ago', a hairline, the uptime percentage, another hairline, and 'Today'. The status word sits on its own line below. The last row is half empty without an extra placeholder.",
+    "spacing": "Cards are padded 17.6px by 20px; the strip is 34px tall and the label row follows at about 24px pitch. Between banner and section title there is about 70px of air, much more than inside the grid, so the banner stands alone.",
+    "typography": "System font stack at 16px for names and 14px for labels, weight 500 for names. The page title is about 28px at weight 600. The uptime percentage is set between two hairlines so it reads as the midpoint label of the strip.",
+    "color": "A single saturated green (rgb(40,167,69)) for the banner and check icons, pale green bars, with amber and red bars appearing only on incident days. Text is near-black on white and the page background is a pale grey.",
+    "surfaces": "Cards share one outer 4px-radius border with hairline dividers between cells; there are no individual shadows. The header has a soft bottom shadow separating it from the illustration.",
+    "icons": "A white check inside the banner and a green circular check at the right of each card; question-mark circles beside names open component descriptions."
+  },
+  "interaction": {
+    "observed": [
+      "Hovering a day bar opens a small callout with the date and 'no downtime recorded on this day', anchored by an arrow to the bar",
+      "The callout overlaps the card below it instead of stretching the layout"
+    ],
+    "notObserved": [
+      "Incident banners and updates",
+      "Incident history page",
+      "Subscribe flow",
+      "Hover on a day with downtime"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the header stacks logo above links, the illustration is cropped to three figures, the grid becomes one column and the strip shows 30 days (fewer, wider bars) instead of 90, with the heading note changing to match."
+  },
+  "accessibility": [
+    "Status relies on colour in the bars; there is a text status word under each strip and a check glyph at the right",
+    "The 'days ago' and 'Today' labels are small grey and their contrast was not measured",
+    "Requested dark colour scheme had no effect: dark and light captures are identical"
+  ],
+  "principles": [
+    "Open with one whole-width status statement before any detail",
+    "Show history as a fixed strip of equal bars with the uptime number centred under it",
+    "Keep the green banner as the only large saturated area and use amber or red only for days with incidents",
+    "Use a hover callout on the bar for detail so the page stays compact"
+  ],
+  "implementation": [
+    "Banner: 55px high block, 20px/600 white text with a check icon at left",
+    "Component cell: name and status icon on one row, 34px strip with 3px bars, caption row, status word",
+    "Two-column grid with 1px rules; switch to one column below about 600px and reduce 90 bars to 30",
+    "Hover callout: date line plus one sentence, anchored to the bar, overlays neighbours"
+  ],
+  "doNotCopy": [
+    "The decorative factory illustration: it is GitHub brand character art and takes 250px before any data",
+    "The 3px bars for touch use: they are too narrow to hit on a phone"
+  ],
+  "limitations": [
+    "Captured on a day with no active incident, so no incident, partial-outage or maintenance state was seen",
+    "Page has no dark theme, so no dark capture exists even though one was requested",
+    "The mobile strip uses fewer days; its exact bar width was not measured"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "GitHub, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

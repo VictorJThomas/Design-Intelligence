@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "posthog-home",
+  "name": "PostHog home page",
+  "source": "PostHog",
+  "url": "https://posthog.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Product analytics platform",
+  "directions": [
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "ai-assistant",
+    "footer",
+    "header-toolbar"
+  ],
+  "tags": [
+    "desktop-metaphor",
+    "illustrated-background",
+    "icon-dock",
+    "highlighter-marks",
+    "tabbed-demo",
+    "cookie-banner-gag"
+  ],
+  "summary": "Marketing page staged as a desktop operating system: a photographic meadow background, icon dock columns on both sides, and the page itself as a rounded window with a headline, highlighter-style emphasis, a setup card and a tabbed product demo.",
+  "captures": [
+    {
+      "path": "references/captures/posthog-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:06.009Z",
+      "sha256": "e380c11116becc40880a5b662e23d35236b941229a1e4404f6463313d4de6c91"
+    },
+    {
+      "path": "references/captures/posthog-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:11.928Z",
+      "sha256": "1daf5271277e1bda574bbe5a477430f2391d626239382b340cbc2060cad3b527"
+    },
+    {
+      "path": "references/captures/posthog-home/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:18.017Z",
+      "sha256": "ab0ec0dd157aefc68971c360a4d53c88d684f514a41fc67b7ae79ec598d7c0f5"
+    },
+    {
+      "path": "references/captures/posthog-home/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:16:24.148Z",
+      "sha256": "f7f2e33eac31ec32a7ff08e84d400067d9401b91c427f398a6d791a3b3393264"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Headline (h1)",
+      "property": "font",
+      "value": "36px, weight 800, 40px line height, rgb(17,24,39)"
+    },
+    {
+      "target": "Section heading (h2)",
+      "property": "font",
+      "value": "24px, weight 700, 32px line height"
+    },
+    {
+      "target": "Button",
+      "property": "font",
+      "value": "13px, weight 500, 28px high, 4px radius, text rgb(35,37,29)"
+    },
+    {
+      "target": "Body text",
+      "property": "font",
+      "value": "16px, 24px line height"
+    }
+  ],
+  "visual": {
+    "composition": "A taskbar-style bar runs across the top; vertical stacks of labelled icons (Home, MCP, CLI, Pricing, Docs, Demo) sit at the left and a second set (About, Changelog, Handbook, Store, Careers, Trash) at the right. A rounded window about 1140px wide holds the page, and a cookie notice floats over its lower-right corner as a separate card.",
+    "hierarchy": "In the window, the 36px headline with one blue highlighted phrase leads, then a white setup card with an orange primary button, then a purple-framed demo with tabs. The orange button is the only warm solid colour, so it wins over the purple frame.",
+    "layout": "Headline and intro take the left half, the setup card the right half, with a three-tab strip across the full window below them. The demo pane splits into a chat-style prompt panel at the left and explanatory copy at the right. On a phone the dock collapses and the window fills the width.",
+    "spacing": "The window has about 80px padding on the left and the headline sits roughly 90px below the logo. The setup card is padded about 16px with 26px between checklist rows. The demo frame is cut by the fold, inviting scroll.",
+    "typography": "A heavy rounded grotesque for the headline at weight 800 and a lighter sans for body copy at 16px/24px. Marker-style highlights (yellow behind key nouns, a blue wash behind 'context layer', a hand-drawn underline under 'agents') add emphasis without size changes.",
+    "color": "Saturated grass-green photographic background, pale sage window, orange primary buttons with a darker bottom edge, a magenta-purple demo frame, a blue highlight. Dark colour scheme request produced a visually identical page.",
+    "surfaces": "Buttons have a hard 3 to 4px darker bottom border that reads as a physical key; cards use a soft shadow; the window has a title strip with minimise and close glyphs. Page and dock sit on a photograph, not a flat fill.",
+    "icons": "Three-dimensional, rounded dock icons with text labels, plus thin outline icons inside the demo; the logo is a multi-colour hedgehog-bars mark."
+  },
+  "interaction": {
+    "observed": [
+      "A cookie notice is open by default and overlaps the demo window; it has a close button and an illustration",
+      "The demo prompt field shows a typing cursor after the sample question, so the demo animates",
+      "The first demo tab has an underline accent under its label"
+    ],
+    "notObserved": [
+      "Dock icon hover and open behaviour",
+      "Tab switching",
+      "The product itself",
+      "Pricing and docs pages"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the icon docks and taskbar menus disappear, the top bar keeps a logo-and-chevron menu, an orange Get started button and three icons, the window becomes a full-width page and the cookie notice covers the lower fifth of the screen, hiding the setup card's second button."
+  },
+  "accessibility": [
+    "Pale grey and tan text over the photographic background (dock labels) has uneven contrast; not measured",
+    "The cookie notice covers content on a phone and has a small close target",
+    "Emphasis by highlighter colour is decorative; the sentence meaning does not depend on it"
+  ],
+  "principles": [
+    "A strong, consistent metaphor (a desktop) can carry all navigation without a conventional menu",
+    "Make the primary action the only warm solid object and give it a physical bottom edge",
+    "Use hand-made marks (highlights, underlines) for emphasis instead of larger type",
+    "Show the product in motion through a live prompt demo rather than a static image"
+  ],
+  "implementation": [
+    "Primary button: warm fill, 1px border plus 3 to 4px darker bottom edge, 13 to 16px label",
+    "Emphasis mark: a translucent coloured block behind a phrase, applied to one or two phrases per paragraph",
+    "Tab strip: three equal tabs with an underline accent under the active label",
+    "Hide decorative dock links on phones and keep a single menu icon"
+  ],
+  "doNotCopy": [
+    "The desktop-operating-system staging for a serious or regulated product: it signals play, which is a deliberate brand position",
+    "A cookie notice that overlays primary content on first view",
+    "The photographic background, which costs legibility for dock labels",
+    "Any text or imagery from the notice, including the person pictured"
+  ],
+  "limitations": [
+    "Marketing page: the demo is promotional and does not prove behaviour of the real product",
+    "The cookie notice was present in every capture and hides part of the page",
+    "No interaction states beyond the default view were captured",
+    "Dark and light captures are identical because the page ignores the colour scheme request"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "PostHog, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

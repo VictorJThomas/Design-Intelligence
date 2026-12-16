@@ -1,0 +1,70 @@
+{
+  "name": "AiAssistant",
+  "id": "ai-assistant",
+  "pattern": "ai-assistant",
+  "purpose": "A non-modal side panel where an AI assistant answers from named sources and proposes changes that a person reviews, confirms and can undo. Presentational: the caller owns the model and every write.",
+  "import": "import { AiAssistant } from \"@di/patterns\"",
+  "useWhen": [
+    "An assistant works over the user's own records and may suggest changes to them",
+    "The person must stay in control of what is read and what is written"
+  ],
+  "avoidWhen": [
+    "Generic chat with no connection to the product's data",
+    "Actions that cannot be previewed or reversed: do not offer them to an assistant",
+    "As the only way to do something the interface should make plain"
+  ],
+  "directions": {
+    "quiet": "Default. Plain surfaces, hairline borders; the assistant is a tool, not a character.",
+    "editorial": "Answers read as prose; keep the source list as a quiet footnote beneath each answer.",
+    "fintech": "Show amounts and counts in the effect statement in tabular figures, and make Undo more prominent than elsewhere.",
+    "expressive": "Keep this panel restrained even here: trust depends on a calm, legible review surface."
+  },
+  "composition": [
+    "Panel title and a standing note that output is generated and can be wrong",
+    "Scope bar: what it can see, whether it can suggest changes, and a control to change both",
+    "Conversation log: user messages and assistant answers labelled Assistant and Generated",
+    "Per answer: sources as links, or a statement that there are none",
+    "Proposal card: before and after for every change, Approve, Edit, Discard",
+    "Confirmation dialog stating the exact effect before anything is written",
+    "Applied state with Undo; denied state with the missing permission",
+    "Composer with Send, replaced by Stop while a response runs"
+  ],
+  "components": [
+    "drawer",
+    "popover",
+    "checkbox",
+    "dialog",
+    "button",
+    "badge",
+    "textarea",
+    "field"
+  ],
+  "interaction": [
+    "Scope changes take effect for the next question and are visible at all times",
+    "Approve never writes: it opens a confirmation whose description is the exact effect, and only its confirm button calls onApprove",
+    "Edit hands control back to the caller; Discard removes the proposal",
+    "Applied proposals show Undo that reverts the whole change",
+    "Stop is available for the whole running state; a failed answer offers Retry and keeps the question",
+    "The panel is non-modal, so the page behind it stays usable"
+  ],
+  "responsive": "A 28rem panel on the right. Below 640px it becomes a bottom sheet with the same parts.",
+  "accessibility": [
+    "Assistant output is marked Generated in text on every answer",
+    "The conversation is a labelled log region; running state is announced as status",
+    "Diffs use del and ins elements plus 'Before' and 'After' text for screen readers, not colour",
+    "The confirmation is an alert dialog with focus starting on Cancel",
+    "Denied and failed states are explained in text and never rely on colour"
+  ],
+  "references": [
+    "raycast-store-attio",
+    "github-pull-diff"
+  ],
+  "ai": {
+    "scope": "A scope bar always shows which record types the assistant can read, lets the person switch each off, and says whether it may suggest changes at all.",
+    "provenance": "Every answer lists the records it used as links, or states that it used none. Everything it produces is labelled Generated, with no persona, avatar or sparkle.",
+    "review": "Proposed changes appear as an itemised before and after diff the person can approve, edit or discard before anything is written.",
+    "permissions": "A proposal the person is not allowed to apply is shown as not allowed with the missing role named, and offers no Approve button.",
+    "confirmation": "Approve opens a confirmation stating the exact effect (what changes, where, how many records, who is told). Only its confirm button writes, and applied changes offer Undo."
+  },
+  "example": "<AiAssistant open={open} onOpenChange={setOpen} scope={scope} messages={messages} running={running} onSend={ask} onStop={stop} onRetry={retry} onApprove={apply} onEdit={edit} onDiscard={discard} onUndo={undo} />"
+}

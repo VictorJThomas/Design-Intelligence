@@ -1,0 +1,118 @@
+{
+  "name": "Select",
+  "id": "select",
+  "status": "stable",
+  "summary": "Choose one value from a list. Radix Select with option descriptions and groups.",
+  "import": "import { Select } from \"@di/ui\"",
+  "useWhen": [
+    "Choosing one of roughly 4 to 15 known options"
+  ],
+  "avoidWhen": [
+    "Two to four options visible at once: use RadioGroup",
+    "Searching a long list: use a combobox"
+  ],
+  "props": [
+    {
+      "name": "placeholder",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Shown until a value is chosen."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "md",
+      "required": false,
+      "description": "Same heights as Input and Button."
+    },
+    {
+      "name": "value / defaultValue / onValueChange",
+      "type": "string / string / (value: string) => void",
+      "default": null,
+      "required": false,
+      "description": "Radix controlled and uncontrolled value."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Inside a Field this follows the Field error."
+    },
+    {
+      "name": "unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Trigger stays focusable; opening and changing are blocked."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "default": null,
+      "required": true,
+      "description": "SelectOption and SelectGroup elements."
+    }
+  ],
+  "variants": {
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ]
+  },
+  "states": {
+    "default": "Trigger matches Input; list is an elevated surface with overlay shadow.",
+    "hover": "Option highlight uses bg.hover.",
+    "active": "Highlighted option follows pointer and arrow keys.",
+    "focusVisible": "Shared focus-ring: 2px outline with a 2px gap.",
+    "selected": "Chosen option shows a check; the trigger shows its label.",
+    "disabled": "unavailableReason keeps the trigger focusable by cancelling pointer, click and key events (Radix only offers a fully disabled trigger, which cannot be focused or explain itself).",
+    "loading": "Not applicable: Load options before rendering, or show a Skeleton.",
+    "error": "input.border-invalid and aria-invalid; message through Field."
+  },
+  "keyboard": [
+    {
+      "keys": "Enter, Space, ArrowDown",
+      "action": "Open the list"
+    },
+    {
+      "keys": "ArrowUp, ArrowDown",
+      "action": "Move highlight"
+    },
+    {
+      "keys": "Enter",
+      "action": "Choose"
+    },
+    {
+      "keys": "Escape",
+      "action": "Close"
+    },
+    {
+      "keys": "Type",
+      "action": "Jump to a matching option"
+    }
+  ],
+  "aria": [
+    "Trigger role=combobox with aria-expanded",
+    "List role=listbox, options role=option named by label and described by description",
+    "Radix scrolls and traps nothing outside the list",
+    "aria-disabled and aria-description for unavailable"
+  ],
+  "responsive": "Trigger fills its container; the list is at least as wide as the trigger and limited to available height.",
+  "tokens": [
+    "input.bg",
+    "input.border",
+    "bg.surface-elevated",
+    "border.default",
+    "elevation.overlay",
+    "bg.hover"
+  ],
+  "patterns": [
+    "form",
+    "filters",
+    "settings"
+  ],
+  "example": "<Select aria-label=\"Plan\" placeholder=\"Choose a plan\"><SelectOption value=\"team\" label=\"Team\" description=\"Shared workspaces\" /></Select>"
+}

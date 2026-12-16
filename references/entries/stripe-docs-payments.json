@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "stripe-docs-payments",
+  "name": "Stripe Docs: Payments overview",
+  "source": "Stripe",
+  "url": "https://docs.stripe.com/payments",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Developer documentation for payments",
+  "directions": [
+    "fintech",
+    "quiet"
+  ],
+  "patterns": [
+    "documentation",
+    "sidebar-navigation",
+    "header-toolbar",
+    "search",
+    "landing-section"
+  ],
+  "tags": [
+    "docs-shell",
+    "three-zone-layout",
+    "product-tabs",
+    "section-nav",
+    "llm-actions",
+    "tab-underline"
+  ],
+  "summary": "Documentation landing page with a top bar holding search and Ask AI, a product tab row, a left section tree of about 280px, and a content column with a tabbed card list. Colour is limited to indigo for links and the active tab; headings are near-black navy.",
+  "captures": [
+    {
+      "path": "references/captures/stripe-docs-payments/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:48.228Z",
+      "sha256": "6210fb752db455a992ac63236d5f3376664c70e0b4f6931c73ba569898476f2d"
+    },
+    {
+      "path": "references/captures/stripe-docs-payments/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:23:56.957Z",
+      "sha256": "41f92647ae6aa090ece7fe181fe4d8744e51af076b8b373e219f463973050bd4"
+    },
+    {
+      "path": "references/captures/stripe-docs-payments/desktop-light-tab-subscriptions.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "tab-subscriptions",
+      "capturedAt": "2026-12-16T13:24:36.916Z",
+      "sha256": "c2a446581d2618e4ad51d47afeffe49ce084c60024bf248b6d8277bf62f45a08"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Ubuntu, sans-serif"
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(60, 66, 87)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "40px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(26, 31, 54)"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "24px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "32px"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "26px"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgb(60, 66, 87)"
+    },
+    {
+      "target": "nav a",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "nav a",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "nav a",
+      "property": "color",
+      "value": "rgb(80, 97, 122)"
+    },
+    {
+      "target": "nav a",
+      "property": "padding",
+      "value": "8px 12px"
+    },
+    {
+      "target": "nav a",
+      "property": "height",
+      "value": "36px"
+    },
+    {
+      "target": "nav a",
+      "property": "transition-duration",
+      "value": "0.1s"
+    }
+  ],
+  "visual": {
+    "composition": "Three zones: a two-row header (logo, centred search field with a slash shortcut and an Ask AI button, auth links on the right, then a row of product tabs), a fixed left tree about 280px wide, and a content column starting near x=328 that runs to about x=1377. The first content block is a title, a one-line lead, a row of small utility actions, then a Get started section with copy on the left and a screenshot of the hosted checkout on the right.",
+    "hierarchy": "Three heading steps: 32px bold page title, 24px regular lead sentence directly under it, then a 24px bold-looking section title. Links are the only coloured text (indigo), so the eye finds the entry points: Find your use case, tab labels and card titles. Body copy is a darker grey-navy and the sidebar section labels are small caps-like uppercase.",
+    "layout": "Sidebar rows have about a 32px pitch with a chevron for expandable items and a thin divider between the Online and In-person groups. Cards under Payment options sit in a three-column grid with about 20px gutters; cards are outlined with a title link and two lines of grey description. The tab row (Most popular, Online, In-person, Subscriptions, Invoicing) has an indigo 2px underline on the active tab and a full-width hairline beneath.",
+    "spacing": "Body is 14px in the chrome and 16px with a 26px line height in the article, a 1.6 ratio. Nav links are 36px high with 8px 12px padding, so touch rows are generous while the type stays small. Sections are separated by a hairline plus roughly 60px of space.",
+    "typography": "System font stack (Segoe or SF depending on platform) rather than a custom face. Page title 32px at weight 700 on 40px; section title 24px; lead and body 16px on 26px; nav 14px at weight 600 on 20px. Weight, not size, separates sidebar items from labels.",
+    "color": "Text is rgb(60,66,87) for body and rgb(26,31,54) for headings, both blue-tinted neutrals. The nav and utility icons use a slate rgb(80,97,122). Indigo marks the active top tab, the selected sidebar item (Overview), card titles and in-page links. The header background has a faint lavender tint against the white content area.",
+    "surfaces": "Mostly flat: 1px hairlines separate header, sidebar and sections. Cards have a 1px border and about 4px radius with no shadow. The checkout screenshot at right is clipped by the section divider instead of being framed.",
+    "icons": "Thin 14px outline icons for utilities (Ask about this page, Copy for LLM, View as Markdown) and chevrons on expandable sidebar rows. A small flag and a speech glyph sit at the bottom of the sidebar for region and language."
+  },
+  "interaction": {
+    "observed": [
+      "Clicking the Subscriptions tab turns that label indigo, moves the 2px underline to it, and replaces the two cards with three new ones (Create a subscription, Modify subscriptions, Set up recurring invoices) plus a Learn More link; the URL gains a query parameter so the tab state is shareable",
+      "Overview is highlighted in the sidebar with indigo bold text"
+    ],
+    "notObserved": [
+      "Search overlay and Ask AI panel: pressing Control+K did not change the page in the capture",
+      "In-page scrolling of the content column was not captured; a wheel scroll did not move the page",
+      "Sidebar expand and collapse, code samples and the language switcher were not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the header becomes a hamburger plus the section name on the left and Create account or Sign in links on the right, the sidebar disappears into that menu, the title keeps 32px and the lead wraps to two lines, the utility row is reduced to Copy for LLM and View as Markdown, and the tab row scrolls horizontally with Subscriptions cut off at the edge. Cards stack to one column."
+  },
+  "accessibility": [
+    "Indigo links are a lighter indigo (about rgb(99,91,255) in appearance) on white, and contrast was not measured; card descriptions are grey on white and also not measured",
+    "Tab state is carried by colour and an underline; the tab row needs role=tablist and aria-selected, which was not inspected",
+    "Nav text at 14px with a 36px row height gives reasonable targets"
+  ],
+  "principles": [
+    "Docs chrome should have a fixed three-zone structure so deep pages never move the reader: header tabs for product areas, tree for the section, content for the page",
+    "Reserve one hue for interactivity; headings and body stay blue-tinted neutrals so every coloured word is clickable",
+    "Put the router (Find your use case, Payment options tabs) at the top of an overview page, ahead of any prose",
+    "Offer machine-readable exits next to the title (Copy for LLM, View as Markdown) instead of burying them in a menu",
+    "Encode tab selection in the URL so a state can be linked"
+  ],
+  "implementation": [
+    "Body article 16px on 26px, nav 14px on 20px at weight 600, with 8px 12px padding for 36px rows",
+    "Active tab: 2px accent underline plus accent text; inactive tabs use a slate grey",
+    "Sidebar rows about 32px pitch, chevron for expandable, uppercase 12px to 13px labels for groups",
+    "On mobile, replace the tree with a hamburger and make the tab row horizontally scrollable"
+  ],
+  "doNotCopy": [
+    "Stripe's logo lock-up with the DOCS word mark",
+    "The exact product tab taxonomy and sidebar content",
+    "The checkout screenshot and its sample product"
+  ],
+  "limitations": [
+    "Documentation page, not product UI. It says nothing about transaction tables or status colours",
+    "No code sample or API reference page was captured, so Stripe's code display treatment is not covered",
+    "Search overlay did not open, so the search pattern is only evidenced by the field in the header",
+    "The page chrome is partly rendered by client scripts; layout values were read at 1440px only"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Stripe, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

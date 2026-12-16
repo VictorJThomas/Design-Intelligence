@@ -1,0 +1,126 @@
+{
+  "name": "Dialog",
+  "id": "dialog",
+  "status": "stable",
+  "summary": "A modal window for a focused task or decision, with a required title, optional description, scrolling body and footer. ConfirmDialog covers irreversible actions.",
+  "import": "import { Dialog, DialogTrigger, DialogContent, DialogBody, DialogFooter, ConfirmDialog } from \"@di/ui\"",
+  "useWhen": [
+    "A short task that must finish or be cancelled before returning to the page",
+    "ConfirmDialog: an irreversible action that needs one explicit confirmation"
+  ],
+  "avoidWhen": [
+    "The user should keep working in the page: use Drawer with modal={false}",
+    "Small inline forms or filters: use Popover",
+    "Messages that need no decision: use Toast"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "On DialogContent. Required: it is the accessible name."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "On DialogContent. Encouraged: it becomes the accessible description."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "default": "md",
+      "required": false,
+      "description": "On DialogContent. Maximum width 24, 32 or 44rem."
+    },
+    {
+      "name": "initialFocus",
+      "type": "RefObject<HTMLElement | null>",
+      "default": null,
+      "required": false,
+      "description": "On DialogContent. Element focused on open; default is the first focusable in body or footer."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | null",
+      "default": null,
+      "required": false,
+      "description": "On DialogContent and ConfirmDialog. Portal target for theme scope."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "default": null,
+      "required": true,
+      "description": "On ConfirmDialog. Names the action, for example \"Delete project\"."
+    },
+    {
+      "name": "pending",
+      "type": "boolean",
+      "default": "false",
+      "required": false,
+      "description": "On ConfirmDialog. Confirm shows progress; Escape and Cancel are blocked."
+    },
+    {
+      "name": "tone",
+      "type": "\"danger\" | \"default\"",
+      "default": "danger",
+      "required": false,
+      "description": "On ConfirmDialog. Colours the confirm button."
+    }
+  ],
+  "variants": {
+    "size": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "tone": [
+      "danger",
+      "default"
+    ]
+  },
+  "states": {
+    "default": "Closed until opened; opens centred over a scrim.",
+    "hover": "Close button and footer buttons follow their own hover states.",
+    "active": "Not applicable: the dialog surface is not pressed.",
+    "focusVisible": "Shared focus-ring on every control; focus is trapped inside.",
+    "selected": "Not applicable: a dialog has no selection.",
+    "disabled": "ConfirmDialog while pending: Cancel is unavailable with a reason.",
+    "loading": "ConfirmDialog pending: confirm button shows a spinner and aria-busy, and the dialog cannot be dismissed.",
+    "error": "Not applicable: show validation inside the body and failures in a Toast."
+  },
+  "keyboard": [
+    {
+      "keys": "Tab / Shift+Tab",
+      "action": "Cycle within the dialog"
+    },
+    {
+      "keys": "Escape",
+      "action": "Close and return focus to the opener (blocked while ConfirmDialog is pending)"
+    }
+  ],
+  "aria": [
+    "role=dialog, or alertdialog for ConfirmDialog",
+    "aria-labelledby from the title and aria-describedby from the description",
+    "Focus trapped, page content inert, focus returned on close",
+    "ConfirmDialog starts focus on Cancel"
+  ],
+  "responsive": "Width is viewport minus 2rem, capped by size. Height is capped at the viewport and the body scrolls.",
+  "tokens": [
+    "overlay.bg",
+    "overlay.scrim",
+    "border.subtle",
+    "radius.overlay",
+    "elevation.overlay",
+    "motion.base"
+  ],
+  "patterns": [
+    "form",
+    "review-approval",
+    "settings"
+  ],
+  "example": "<Dialog><DialogTrigger asChild><Button>Rename</Button></DialogTrigger><DialogContent title=\"Rename project\" description=\"Everyone sees the new name.\"><DialogBody>...</DialogBody><DialogFooter>...</DialogFooter></DialogContent></Dialog>"
+}

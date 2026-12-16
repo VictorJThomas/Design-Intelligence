@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "github-pull-diff",
+  "name": "GitHub pull request, files changed view",
+  "source": "GitHub",
+  "url": "https://github.com/facebook/react/pull/38666/files",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Code review",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "code-display",
+    "detail-panel",
+    "filters",
+    "header-toolbar",
+    "sidebar-navigation",
+    "review-approval"
+  ],
+  "tags": [
+    "unified-diff",
+    "file-tree",
+    "sticky-header",
+    "line-numbers",
+    "change-bars",
+    "dark"
+  ],
+  "summary": "Merged pull request files view: a 280px file tree with change-type icons beside a column of per-file diff cards. Each card has a collapsible header with a five-square change bar, and added and removed lines are full-width tinted rows with two line-number gutters.",
+  "captures": [
+    {
+      "path": "references/captures/github-pull-diff/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:53.216Z",
+      "sha256": "60c46a77ebace4d9008072b729573a8bbafa211547cacd145bbdbb9762f454b9"
+    },
+    {
+      "path": "references/captures/github-pull-diff/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:00.398Z",
+      "sha256": "1f1546e69cb2df0d19b730f86ed546b4a3322fe9a71bbd97b7f594591ee2a6e4"
+    },
+    {
+      "path": "references/captures/github-pull-diff/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:07.399Z",
+      "sha256": "3302f69836315b01be8f476401de896bfb6b00a32f23854ec5be0d201e56a3c5"
+    },
+    {
+      "path": "references/captures/github-pull-diff/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:14.250Z",
+      "sha256": "d5b4598dbe7379caf7c22242b0c4601cae58017aca4200410d3acb0295922e75"
+    },
+    {
+      "path": "references/captures/github-pull-diff/desktop-light-scrolled-mixed-hunks.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scrolled-mixed-hunks",
+      "capturedAt": "2026-12-16T13:27:45.042Z",
+      "sha256": "3105be13b1bd99fa8bb5e7cad1d677695d80d96b79780e420b96e7a66b9c55bb"
+    },
+    {
+      "path": "references/captures/github-pull-diff/desktop-light-file-filter-menu.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "file-filter-menu",
+      "capturedAt": "2026-12-16T13:28:36.364Z",
+      "sha256": "2d6fa136b3b775e43431db065b6afbda11b479c6478c540f79cb3ec79e01fe5c"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Diff line",
+      "property": "size",
+      "value": "20px high rows, 12px monospace, 20px line height"
+    },
+    {
+      "target": "Added line fill",
+      "property": "background-color",
+      "value": "rgb(218, 251, 225)"
+    },
+    {
+      "target": "Line text",
+      "property": "color",
+      "value": "rgb(31, 35, 40)"
+    },
+    {
+      "target": "Comment token text",
+      "property": "color",
+      "value": "rgb(89, 99, 110)"
+    },
+    {
+      "target": "Diff toolbar labels",
+      "property": "font",
+      "value": "12px, 18px line height, grey rgb(89,99,110)"
+    },
+    {
+      "target": "Diff table width",
+      "property": "size",
+      "value": "1062px row, 962px code cell at 1440px viewport"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "\"Mona Sans VF\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "21px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(31, 35, 40)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(255, 255, 255)"
+    },
+    {
+      "target": "body",
+      "property": "height",
+      "value": "4501px"
+    },
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "\"Mona Sans VF\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "40px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(31, 35, 40)"
+    },
+    {
+      "target": "h1",
+      "property": "height",
+      "value": "40px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-family",
+      "value": "\"Mona Sans VF\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans Backtick Fix\", \"Noto Sans\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    }
+  ],
+  "visual": {
+    "composition": "The PR header (title, state pill, branch chips, tab row with counts) takes the top 330px. The review area below is a two-column layout: a file-tree sidebar on the left and diff cards filling the rest. On scroll the header collapses into a slim bar holding the title, state pill and the diff toolbar, so the tree and toolbar stay reachable.",
+    "hierarchy": "The diff cards are the focus: a tinted full-width stripe per changed line is far stronger than any text. The Files changed tab is lifted with a border and white fill while sibling tabs are plain grey, so location in the PR is never in doubt.",
+    "layout": "Each file card has a header row with a collapse chevron, an expand-context control, a numeric change count, the five-square bar, the path in monospace and a copy button. Hunk headers are blue bands carrying the range text. Line number gutters are two columns (old, new) of about 50px each at the left.",
+    "spacing": "Code rows are exactly 20px high, so a 900px viewport shows about 22 lines after the header. File cards are separated by about 16px of page background and the toolbar row is 40px tall.",
+    "typography": "Code is 12px monospace on a 20px line height; the surrounding interface is 14px/21px Mona Sans with 12px grey toolbar labels. Added and removed intra-line changes get a stronger tint on the exact characters.",
+    "color": "Green tints for additions (rgb(218,251,225) in light) and red tints for removals, a pale blue band for hunk and expander rows, orange and green squares in the tree for modified and added. Dark mode swaps these for deep green and red fills with the same structure.",
+    "surfaces": "Cards are white with a 1px border and 6px radius, sit on the page background, and have no shadow. The tree has no card; it sits on the page and is separated by whitespace.",
+    "icons": "Tree icons are folders and files at 16px with a small square at the right edge showing change type (added, modified, renamed); the change bar uses five 8px squares coloured by share of additions and deletions."
+  },
+  "interaction": {
+    "observed": [
+      "The File filter button opens a panel of extension checkboxes with counts, an 'all types selected' status line, and two further checkboxes below a divider",
+      "On scroll the PR header condenses into a sticky bar and the diff toolbar and file tree stay in view",
+      "Context-expander rows between hunks show up and down arrows in a blue band"
+    ],
+    "notObserved": [
+      "Inline comment composer",
+      "Split diff view",
+      "Collapsing a file",
+      "Tree filter typing",
+      "Review submission"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the file tree is replaced by a Jump to dropdown, the tab row is cut off after Checks, the toolbar wraps onto two lines, and diff lines wrap inside a code cell instead of scrolling horizontally, so long lines become several rows."
+  },
+  "accessibility": [
+    "Added and removed lines are marked with +/- characters as well as tint, so colour is not the only carrier",
+    "Light-mode green and red tints are very pale; the text on them is dark and contrast is high, but the tint itself is only a weak signal",
+    "Hunk-range text in the blue band is small grey monospace and its contrast was not measured"
+  ],
+  "principles": [
+    "Use full-row tints and a +/- marker together for changes, and add a stronger tint on the changed characters",
+    "Pair a collapsible file tree with a toolbar that stays sticky so navigation survives long scrolls",
+    "Show change magnitude in a five-square bar beside each file name",
+    "Keep code rows to a fixed 20px height so position can be estimated from scroll distance"
+  ],
+  "implementation": [
+    "Diff row: 20px high, 12px monospace, two number gutters, full-width tinted cell",
+    "File card header: chevron, count, five-square bar, path, copy button, overflow menu",
+    "File tree: 32px rows with 16px indent steps and a change-type square at the right edge",
+    "On narrow screens replace the tree with a dropdown and wrap code instead of scrolling horizontally"
+  ],
+  "doNotCopy": [
+    "Wrapping code lines on mobile for tools where exact column alignment matters",
+    "The Octicon set and Mona Sans typeface, which are tied to the GitHub brand"
+  ],
+  "limitations": [
+    "A signed-out view of a merged six-file change; review, comment and approval UI is not shown",
+    "Pull request number and content refer to the capture date and may be altered later",
+    "The PR is smaller than a typical large review; behaviour on hundreds of files was not seen"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "GitHub, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

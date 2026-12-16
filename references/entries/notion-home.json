@@ -1,0 +1,245 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "notion-home",
+  "name": "Notion home page",
+  "source": "Notion Labs",
+  "url": "https://www.notion.com/",
+  "evidenceType": "production-marketing",
+  "productCategory": "Workspace, docs and AI agents",
+  "directions": [
+    "editorial",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "gallery",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "white",
+    "centered-hero",
+    "painterly-backdrop",
+    "floating-integration-icons",
+    "three-column-claims",
+    "logo-carousel",
+    "oversized-headline"
+  ],
+  "summary": "White page with a centred 80px grotesque headline, black and pale-grey pill CTAs, and a product window floating on a blurred painterly image. Sections alternate centred statements with three-column claim rows whose bold lead-ins are separated from grey copy by colour alone.",
+  "visual": {
+    "composition": "A thin grey announcement strip, a centred logo nav, then a centred 2-line headline, one sub line, and two pills. A 1252px image panel with about 20px radius follows, cut by the fold, holding a mock app window on a blurred green, red and white painted backdrop. Below the fold the same centred pattern repeats with different artwork.",
+    "hierarchy": "The 80px headline is the single loudest element; the black pill is the only solid black control. Sub copy at 18px and nav at 14px are far smaller, so there are three clear steps. Lower claim rows use 16px bold lead-ins above 18px grey text, which ranks them by colour more than by size.",
+    "layout": "Content container runs from x=94 to x=1346. The nav puts three items left, the cube logo dead centre and actions right. Section headlines are centred in the first two blocks, then left-aligned ('All your context, in one place.' starts at x=94), and the claim rows are three equal columns of about 400px.",
+    "spacing": "About 110px between nav and headline, 24px between headline and sub, and about 40px from sub to buttons, then about 55px to the image panel. Claim rows are separated from artwork by about 70px and from the next headline by about 150px. The gaps are large and regular, so each block reads as a slide.",
+    "typography": "A single custom grotesque for display and UI. H1 80px, weight 500, line-height 80px (1.0), default tracking in computed style but the face is drawn tight; h2 40px/48px at weight 750; h3 32px/40px at 700; paragraphs 18px on 28px (1.56) at rgba(0,0,0,0.9); nav 14px/420. Fractional weights (420, 750) show a variable font tuned in small steps.",
+    "color": "White page with near-black rgba(0,0,0,0.95) text, grey copy rgb(163,158,152) in secondary rows, warm grey fills for the secondary pill and the top strip. Colour comes only from imagery: blurred painted greens and a red patch behind the hero window, and brand-coloured integration tiles. No brand blue was visible.",
+    "surfaces": "Floating tiles for integrations have white fill, a soft shadow and about 12px radius; the app window is white with a title bar and traffic lights over the artwork. Buttons are full pills (9999px radius) at about 44px height. The image panel is a large rounded rectangle without border.",
+    "icons": "Integration logos in round or rounded-square tiles drift around the central product frame. Nav icons are a single filled user glyph and chevrons. Client carousel cards show tinted product screenshots with company names on coloured gradient backgrounds."
+  },
+  "interaction": {
+    "observed": [
+      "A pause control sits on the hero and on the integration animation, implying looping motion",
+      "The hero mock shows a text cursor after the placeholder, so the typing animation was caught mid-state",
+      "The nav pill Try Notion changes from grey fill to black fill after scroll (grey at the top, black at 1600px)"
+    ],
+    "notObserved": [
+      "Hover, focus and dropdown states were not captured",
+      "The carousel arrows, logo marquee motion and the animation sequences were not stepped through",
+      "Cookie or consent UI did not appear in the captures"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the announcement strip stacks onto three lines, the nav reduces to logo, Try Notion and a menu, the headline wraps to 3 lines at about 40px, buttons sit side by side at full width, and the hero image is cropped so the mock window bleeds off the right edge with the app dock partly visible."
+  },
+  "accessibility": [
+    "Grey copy rgb(163,158,152) on white is about 2.7:1, below 4.5:1 for 16-18px text; the claim descriptions in the scroll capture look this light and fail AA",
+    "Auto-playing hero and integration motion have visible pause buttons, which meets the pause requirement",
+    "Pill buttons carry sufficient contrast and are 44px tall, but the secondary pill is pale on white and relies on its fill only"
+  ],
+  "principles": [
+    "Use one oversized headline and two pills as the whole first screen, and let the image carry the rest",
+    "Place a believable app window on an abstract painted backdrop so product and art share one frame",
+    "Separate three-column claims by colour (dark lead-in, grey body), but keep body text above 4.5:1",
+    "Repeat one centred slide rhythm with about 150px gaps so the page reads as a deck"
+  ],
+  "implementation": [
+    "Hero type: 80px/80px/500 desktop, drop to about 40px on mobile with line-height 1.1",
+    "Pill buttons: 9999px radius, 44px height, black fill for primary, warm grey #F1F0EE-like fill for secondary",
+    "Image panel: max 1252px, 20px radius, window mock with 12px radius and traffic-light bar",
+    "Claim rows: 3 columns, 16px/600 lead-in above 18px/28px copy; set copy to at least rgb(115,115,115) on white for AA"
+  ],
+  "doNotCopy": [
+    "Grey 18px body copy at about 2.7:1 contrast: it is a legibility failure",
+    "The painted backdrop and integration-tile carousel, which are tied to Notion's connections story",
+    "Weights like 420 and 750 unless you also ship the matching variable font"
+  ],
+  "limitations": [
+    "Marketing page. The mock window is promotional rather than live product UI",
+    "The research report says Notion uses NotionInter with serif accents and an interactive blue #455dd3; the live measurements show a custom grotesque for display and NotionInter for body, and no serif or blue appeared in the captured frames",
+    "The page is animated; hero copy, tile motion and carousel states depend on timing and may differ from the frozen screenshots",
+    "Letter-spacing was reported as normal by the DOM; any optical tightness comes from the typeface itself"
+  ],
+  "confidence": "high",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/notion-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:34.982Z",
+      "sha256": "3ec564029a749a26eb6139f4759507f10e3f146b2f7eb9c8de8386342add5ce8"
+    },
+    {
+      "path": "references/captures/notion-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:38.891Z",
+      "sha256": "170b061a8d77e6de594bb854f9b950e0a107813aaa8836bdd9891daa8e5f4ba7"
+    },
+    {
+      "path": "references/captures/notion-home/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:26:46.337Z",
+      "sha256": "72d5f3ac5e017fd680d1e7afc5768d37f5896d78fd7b539667f29201b0507672"
+    },
+    {
+      "path": "references/captures/notion-home/desktop-light-scroll-1600.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1600",
+      "capturedAt": "2026-12-16T13:26:53.363Z",
+      "sha256": "5eeab4dbc5ee39fcfafcb5fb70a5470eac981a513b90e4b04061d891adabb009"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "NotionInter, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, \"Apple Color..."
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgba(0, 0, 0, 0.95)"
+    },
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "\"Die Grotesk\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, \"Apple Col..."
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "80px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "80px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "40px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "750"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "48px"
+    },
+    {
+      "target": "h3",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h3",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "18px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "28px"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgba(0, 0, 0, 0.898)"
+    },
+    {
+      "target": "nav a",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "nav a",
+      "property": "font-weight",
+      "value": "420"
+    },
+    {
+      "target": "a[href*=signup],a[href*=get-started]",
+      "property": "border-radius",
+      "value": "9999.01px"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Notion Labs",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

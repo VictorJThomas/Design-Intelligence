@@ -1,0 +1,9 @@
+{
+  "name": "di",
+  "version": "0.1.0",
+  "description": "Design Intelligence: consult a shared library of analysed references, design directions, component contracts and patterns while building UI in any project.",
+  "license": "MIT",
+  "author": {
+    "name": "Design Intelligence"
+  }
+}

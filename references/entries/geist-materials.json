@@ -1,0 +1,244 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "geist-materials",
+  "name": "Geist: Materials",
+  "source": "Vercel",
+  "url": "https://vercel.com/geist/materials",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Design system documentation",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "elevation-system",
+    "theming",
+    "documentation"
+  ],
+  "tags": [
+    "ring-shadow",
+    "no-border",
+    "elevation-by-role",
+    "radius-by-role",
+    "dual-scheme"
+  ],
+  "summary": "Eight surface presets that bundle radius, fill, edge and shadow by role: base, small, medium, large, tooltip, menu, modal, fullscreen. Edges are drawn with 1px shadow rings, not borders, and the ring colour flips between light and dark.",
+  "captures": [
+    {
+      "path": "references/captures/geist-materials/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:51.136Z",
+      "sha256": "4f73c3d5290dc559d1cd36df21c5f1ab307c3251dea94b4334e3c66887383b22"
+    },
+    {
+      "path": "references/captures/geist-materials/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:54.533Z",
+      "sha256": "d646aeb9b76ee97fd35fd85e495fb3c6d12224be7a4c8d7bee66bb910d7ba801"
+    },
+    {
+      "path": "references/captures/geist-materials/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:26:57.747Z",
+      "sha256": "a139ae8f823b29f55bca0e4f192e0126391cb350f16af2a248e3336b3cffee8f"
+    },
+    {
+      "path": "references/captures/geist-materials/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:27:01.701Z",
+      "sha256": "256131ff1520761a8ae0f5adb1ea2173203fda1bf61c7f55a915bf0992362af0"
+    },
+    {
+      "path": "references/captures/geist-materials/desktop-dark-scroll-1500.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-1500",
+      "capturedAt": "2026-12-16T13:27:24.423Z",
+      "sha256": "49c07cbbc30197f80097908a474af276e29b86029a17ff3a5c2b7e3390acdae4"
+    },
+    {
+      "path": "references/captures/geist-materials/desktop-light-scroll-2600.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-2600",
+      "capturedAt": "2026-12-16T13:27:30.157Z",
+      "sha256": "711f4dff1dbbffcebd849fb0db8776e312c2518fd190fa6660b30a7124e19c23"
+    }
+  ],
+  "measured": [
+    {
+      "target": ".material-base (light)",
+      "property": "box-shadow (live DOM)",
+      "value": "rgba(0,0,0,0.08) 0 0 0 1px, rgb(250,250,250) 0 0 0 1px"
+    },
+    {
+      "target": ".material-base (dark)",
+      "property": "box-shadow (live DOM)",
+      "value": "rgba(255,255,255,0.145) 0 0 0 1px, rgb(0,0,0) 0 0 0 1px"
+    },
+    {
+      "target": ".material-small (light)",
+      "property": "box-shadow (live DOM)",
+      "value": "ring + rgba(0,0,0,0.04) 0 2px 2px"
+    },
+    {
+      "target": ".material-small (dark)",
+      "property": "box-shadow (live DOM)",
+      "value": "ring + rgba(0,0,0,0.16) 0 1px 2px"
+    },
+    {
+      "target": ".material-medium (dark)",
+      "property": "box-shadow (live DOM)",
+      "value": "ring + rgba(0,0,0,0.32) 0 2px 2px + rgba(0,0,0,0.16) 0 8px 8px -8px"
+    },
+    {
+      "target": ".material-menu (light)",
+      "property": "box-shadow (live DOM)",
+      "value": "ring + 0 1px 1px at 0.02, 0 4px 8px -4px at 0.04, 0 16px 24px -8px at 0.06"
+    },
+    {
+      "target": ".material-modal (dark)",
+      "property": "box-shadow (live DOM)",
+      "value": "ring + 0 1px 1px at 0.02, 0 8px 16px -4px at 0.04, 0 24px 32px -8px at 0.06"
+    },
+    {
+      "target": ".material-base / small / tooltip",
+      "property": "border-radius (live DOM)",
+      "value": "6px"
+    },
+    {
+      "target": ".material-medium / large / menu / modal",
+      "property": "border-radius (live DOM)",
+      "value": "12px"
+    },
+    {
+      "target": ".material-fullscreen",
+      "property": "border-radius (live DOM)",
+      "value": "16px"
+    },
+    {
+      "target": ".material-* (light)",
+      "property": "background-color (live DOM)",
+      "value": "rgb(255, 255, 255)"
+    },
+    {
+      "target": ".material-* (dark)",
+      "property": "background-color (live DOM)",
+      "value": "rgb(10, 10, 10)"
+    },
+    {
+      "target": ".material-* (dark)",
+      "property": "border (live DOM)",
+      "value": "0px solid rgb(31, 31, 31)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(0, 0, 0)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "40px"
+    }
+  ],
+  "visual": {
+    "composition": "Same docs shell. The page title is Materials with a one-line promise (presets for radii, fills, strokes and shadows). A Surface section ('on the page') is one table of eight presets, then a Best Practices section with When to use, Behavior and Accessibility bullet lists.",
+    "hierarchy": "The table is the content: each row pairs a blank sample card, a monospace class name and a short usage line that states a radius. Best Practices below is plain 14px bullets with inline code chips naming the classes, much quieter than the table.",
+    "layout": "Sample cards are about 242 by 102px at the left of 121px-tall rows; class name at x=820; usage at x=1030. Rows are separated by hairlines. In the best-practice lists, subheads are 16px and bullets run the full 810px column.",
+    "spacing": "Rows repeat at a 121px pitch with about 10px between a card and its row's rules, so the empty sample cards line up as a vertical stack in which only the edge and shadow change from row to row.",
+    "typography": "Geist Sans, H1 40px at weight 600; table headers 14px at 500; class names in Geist Mono about 13px; usage 14px regular. Best-practice bullets are about 14px with 26px line pitch.",
+    "color": "Light: sample fills rgb(255,255,255) on a near-white page (about rgb(250,250,250)); dark: fill rgb(10,10,10) on black rgb(0,0,0). Nothing coloured. Separation between sample and page is only a one-step luminance change plus the 1px ring.",
+    "surfaces": "No CSS border is used (border width 0). The edge is a 1px box-shadow ring: rgba(0,0,0,0.08) with a 1px #fafafa halo in light, rgba(255,255,255,0.145) with a 1px black halo in dark. Shadow layers add up with elevation: small is one 1 to 2px layer, tooltip and menu add soft 4 to 24px layers with negative spread, modal and fullscreen add a 24px by 32px layer at 6% alpha. In dark the small and medium presets use heavier black alphas (0.16, 0.32) than light (0.04) because shadows lose contrast on dark.",
+    "icons": "Small help and Tailwind icons in table headers only."
+  },
+  "interaction": {
+    "observed": [
+      "Sidebar current item (Materials) is a filled rounded row",
+      "Table shows static presets; no interaction in the samples"
+    ],
+    "notObserved": [
+      "Hover, focus and any live demo of menu, modal or tooltip",
+      "Row for tooltip through fullscreen was read from the DOM, seen as pixels only for fullscreen"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the sample cards remain about 242px wide but the class name column is cut off at the right edge (material-b, material-s) and the usage column falls outside the viewport; the table has no mobile layout."
+  },
+  "accessibility": [
+    "The page says to keep roles on the wrapper (dialog or tooltip) because a material is only decoration",
+    "It says not to rely on shadow alone to show elevation and to pair it with a focus-visible ring on focusable children",
+    "It says to test both themes since dark shadow contrast is weaker; the dark presets here compensate with a brighter ring",
+    "Class names and radii are cut off on mobile, so the key information is inaccessible at 390px"
+  ],
+  "principles": [
+    "Name surface presets by role (tooltip, menu, modal), so type encodes elevation instead of developers hand-rolling shadows",
+    "Draw edges with a 1px shadow ring, so size and layout never shift when elevation changes",
+    "Radius follows elevation: 6px for resting and tiny, 12px for floating and dialogs, 16px for takeovers",
+    "In dark, raise elevation with a brighter ring and a slightly lighter fill, not with bigger shadows",
+    "Use the lowest elevation that still reads against the background; do not stack two materials on one element"
+  ],
+  "implementation": [
+    "Define eight classes that set radius, fill and box-shadow together; no per-component shadows",
+    "Light ring rgba(0,0,0,0.08) plus 1px page-colour halo; dark ring rgba(255,255,255,0.145) plus 1px black halo",
+    "Map z-index bands to presets so tooltip never sits visually below a base card",
+    "Verify each preset in both schemes in a visual test"
+  ],
+  "doNotCopy": [
+    "The 24px by 32px soft shadow on modals if you do not have a very light page; it is nearly invisible on dark anyway",
+    "Using box-shadow for the edge where Windows forced-colours mode strips shadows; add a transparent outline",
+    "Pure black dark pages: the ring only reads because the fill is rgb(10,10,10) against rgb(0,0,0)"
+  ],
+  "limitations": [
+    "Documentation of presets, not of their use in the Vercel dashboard",
+    "Shadow values were read from the live DOM in a browser pane (dark in the default pane, light under emulation) rather than the capture tool, which cannot read shadows from specimen nodes it was not asked to measure",
+    "The report's 6px base and tooltip, 12px menus and modals, 16px fullscreen are confirmed. The report does not state ring values",
+    "Forced-colours behaviour was not tested"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Vercel Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

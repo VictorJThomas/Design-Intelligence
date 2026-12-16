@@ -1,0 +1,89 @@
+{
+  "name": "Popover",
+  "id": "popover",
+  "status": "stable",
+  "summary": "A small floating panel anchored to a control, for short forms and filters.",
+  "import": "import { Popover, PopoverTrigger, PopoverContent, PopoverClose } from \"@di/ui\"",
+  "useWhen": [
+    "A few related fields or filters that apply in place",
+    "Small interactive content that should not block the page"
+  ],
+  "avoidWhen": [
+    "Text-only hints: use Tooltip",
+    "Lists of actions: use DropdownMenu",
+    "Long or multi-step tasks: use Dialog or Drawer"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "On PopoverContent. Visible heading and accessible name. Without it, pass aria-label."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "On PopoverContent. Required when there is no title."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "start",
+      "required": false,
+      "description": "On PopoverContent."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | null",
+      "default": null,
+      "required": false,
+      "description": "On PopoverContent. Portal target for theme scope."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "Closed until the trigger is activated.",
+    "hover": "Not applicable: the surface has no hover state; its controls do.",
+    "active": "Not applicable: the surface is not pressed.",
+    "focusVisible": "Focus moves into the panel; controls use the shared focus-ring.",
+    "selected": "Not applicable: a popover has no selection.",
+    "disabled": "Not applicable: an unavailable trigger should use Button unavailableReason.",
+    "loading": "Not applicable: show loading inside the content.",
+    "error": "Not applicable: show errors beside the field."
+  },
+  "keyboard": [
+    {
+      "keys": "Enter, Space",
+      "action": "Open from the trigger"
+    },
+    {
+      "keys": "Tab",
+      "action": "Move through the panel's controls"
+    },
+    {
+      "keys": "Escape",
+      "action": "Close and return focus to the trigger"
+    }
+  ],
+  "aria": [
+    "role=dialog named by title or aria-label",
+    "Trigger has aria-expanded and aria-controls",
+    "Focus returns to the trigger on close"
+  ],
+  "responsive": "Width 18rem, never wider than the viewport; collides with edges and scrolls past the available height.",
+  "tokens": [
+    "overlay.bg",
+    "border.subtle",
+    "radius.overlay",
+    "elevation.overlay",
+    "motion.base"
+  ],
+  "patterns": [
+    "filters",
+    "form"
+  ],
+  "example": "<Popover><PopoverTrigger asChild><Button>Filters</Button></PopoverTrigger><PopoverContent title=\"Filter results\">...</PopoverContent></Popover>"
+}

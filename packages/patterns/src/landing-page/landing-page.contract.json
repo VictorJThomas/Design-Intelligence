@@ -1,0 +1,53 @@
+{
+  "name": "LandingPage",
+  "id": "landing-page",
+  "pattern": "landing-section",
+  "purpose": "Composable marketing sections that take their voice from the active direction: header, hero, section, feature row, quote, call to action and footer, all with slots for real media.",
+  "import": "import { SiteHeader, Hero, Section, FeatureRow, Quote, CallToAction, SiteFooter } from \"@di/patterns\"",
+  "useWhen": [
+    "A product or publication needs a public page that must feel native to its editorial or expressive direction",
+    "The page can be given real photography, product capture or video"
+  ],
+  "avoidWhen": [
+    "Inside the signed-in product: use the app shell",
+    "Without real media or real words: placeholders make every direction look the same",
+    "Any claim of customers or logos you cannot name: leave it out"
+  ],
+  "directions": {
+    "editorial": "Serif display headings at a calm pace; give each feature room and let whitespace do the timing. Needs real writing and images.",
+    "expressive": "The same parts with the loud type scale and accent feature colour on the call to action; keep body text plain.",
+    "quiet": "Works, but prefer the product shell and documentation patterns; this direction is for products, not storytelling.",
+    "fintech": "Use sparingly: the sections are identical but the direction asks for evidence (numbers, dates) over atmosphere."
+  },
+  "composition": [
+    "SiteHeader: brand, main navigation, actions, and a drawer menu on small screens",
+    "Hero: one h1, one supporting sentence, up to two actions, optional wide media",
+    "Section: optional title and description on canvas, sunken or inverse surface",
+    "FeatureRow: text beside media, alternating with reverse; not a grid of equal cards",
+    "Quote: attributed words in the display face",
+    "CallToAction: feature colour surface with one main action",
+    "SiteFooter: brand, labelled link groups, legal line"
+  ],
+  "components": [
+    "button",
+    "drawer"
+  ],
+  "interaction": [
+    "Header links are plain anchors so your router or the browser handles them",
+    "The drawer menu appears below 768px and holds the same links and actions",
+    "No component animates on scroll, so reduced-motion needs no special handling"
+  ],
+  "responsive": "Side padding and section spacing come from the direction's gutter and section sizes. Feature rows stack below 768px with media after text; the footer groups wrap.",
+  "accessibility": [
+    "Header is a banner with a labelled nav; footer is contentinfo with labelled link groups",
+    "One h1 in the hero, h2 for sections and call to action, h3 for feature rows",
+    "Media slots are cropped but keep their own alt text: pass meaningful alt or empty alt for decoration",
+    "Quote is a figure with a figcaption",
+    "Interactive elements use the shared focus ring"
+  ],
+  "references": [
+    "stripe-press",
+    "anthropic-home"
+  ],
+  "example": "<><SiteHeader brand=\"Fernhill\" nav={nav} /><main><Hero title=\"Plan the garden you will keep\" media={<img alt=\"...\" src=\"...\" />} /><Section title=\"...\"><FeatureRow title=\"...\" description=\"...\" media={<img alt=\"...\" src=\"...\" />} /></Section></main><SiteFooter brand=\"Fernhill\" groups={groups} legal=\"...\" /></>"
+}

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "rootly-home",
+  "name": "Rootly home page",
+  "source": "Rootly",
+  "url": "https://rootly.com/",
+  "evidenceType": "production-marketing",
+  "productCategory": "Incident management and reliability platform",
+  "directions": [
+    "editorial",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "ai-assistant",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "painted-backdrop",
+    "product-collage",
+    "split-hero",
+    "lavender-tint",
+    "mono-annotation",
+    "highlighted-phrase",
+    "dark-footer",
+    "light"
+  ],
+  "summary": "Pale lavender page with a left two-line 66px headline and a right-side sub with two buttons, over a wide panel where three product windows float on a painted purple and orange sky. A later diagram section switches to a deep purple field with mono labels.",
+  "visual": {
+    "composition": "An orange announcement strip tops the page. Under the nav, the hero is a two-column split: a 2-line headline at left (x=146) and at right (x=814) a 2-line grey sub with a black pill and a grey pill. A 1148px-wide panel follows with a painted lilac sky, containing a terminal window, a chat window and a phone, partly cropped by the fold.",
+    "hierarchy": "The 66px headline is the loudest item and the black Book a demo pill is the only solid dark control above the fold. The sub at 15px grey is much quieter, and the painted panel is the next largest mass. In the second section a small purple eyebrow, a 44px headline and a right-hand paragraph with a purple-highlighted phrase repeat the same left-right split.",
+    "layout": "Container 146px to 1294px (1148px). Headline and copy sit on opposite columns with the sub baseline-aligned to the headline's first line. Logo walls are a 5-column grid with hairline cell borders. The Atlas diagram is a 1148px dark purple panel with two outlined boxes labelled Context in and Decisions out and a central node.",
+    "spacing": "About 130px between nav and headline and about 70px between headline block and the painted panel. A large gap of about 200px separates logo wall and the next section. Product windows overlap each other by about 40px with the phone standing out of the panel's lower edge, which creates depth with no shadow.",
+    "typography": "One geometric grotesque (PP Mori) for everything, with mono for diagram annotations and terminal text. H1 66px, weight 500, line-height 72px (1.09), tracking -1.32px (-0.02em); h2 44px/45px (1.02) at -0.44px; h3 32px/36px; paragraph 15px on 22.5px in grey rgb(101,100,110); nav 16px. Section headlines are set nearly solid (line-height 1.02) which makes two-line titles read as a block.",
+    "color": "Near-black text rgb(16,15,18) on white-to-lavender, secondary grey with a violet tint rgb(101,100,110). Brand violet rgb(109,85,189) is used for the eyebrow, link accents and inline highlight (white text on violet). The painted sky uses lilac, periwinkle and apricot; the announcement strip is saturated orange. Footer is near-black.",
+    "surfaces": "Light-on-light: white windows with 12px radius sit on the painted image with no heavy shadow. The painted hero panel has about 8px radius. Pills are 999px for primary and secondary buttons; small tool icons sit in translucent lilac squares of about 4px radius. A dot-matrix halftone pattern in the diagram panel and lavender gradient provides texture.",
+    "icons": "Square 32px outline icon tiles in the diagram with a 1px white border and square corners; vendor logos in grey at the same height in the logo wall. App glyphs (Claude, Slack, mobile) in translucent tiles over the painting."
+  },
+  "interaction": {
+    "observed": [
+      "Nav shows a Book a demo button with a D keyboard hint and Log in with an L hint, so shortcuts are surfaced on the buttons",
+      "The nav gains a primary Book a demo button once scrolled (absent at top)",
+      "A theme toggle (moon) sits in the nav",
+      "Mock UI shows a segmented AI SRE tab selected with an underline"
+    ],
+    "notObserved": [
+      "Hover and focus states, and keyboard shortcut behaviour, were not exercised",
+      "Animation of the mock terminal and phone investigation progress was not stepped through",
+      "The dark theme toggle was not tested"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the split collapses to one column: strip text wraps to two lines, nav becomes logo and menu icon, the headline wraps to 3 lines at about 42px, the sub and single Book a demo pill stack, and the painted panel is cropped to show the terminal only."
+  },
+  "accessibility": [
+    "Grey sub rgb(101,100,110) on white passes 4.5:1; the tiny mock UI text (about 9 to 11px) inside the hero panel is decorative and unreadable at 100%",
+    "White on violet inline highlight rgb(109,85,189) is about 5:1, acceptable at 16px",
+    "Keyboard hint badges on buttons duplicate accessible names and should be aria-hidden",
+    "Mono labels in the dark diagram are small (about 11px) against deep purple"
+  ],
+  "principles": [
+    "Split the hero with the headline left and the pitch plus actions right so the sub aligns to the headline's first line",
+    "Place real-looking product windows over a painted image and let them overlap and bleed out of the frame",
+    "Use one accent violet for eyebrow, highlight and link so hue means emphasis",
+    "Switch to a dark field with mono annotations to present a system diagram as a different register"
+  ],
+  "implementation": [
+    "Hero grid: 1148px container, headline column about 600px, copy column about 480px, align-items:start",
+    "Type: 66/72/-0.02em for h1; 44/45/-0.01em for h2; 15/22.5 for supporting copy",
+    "Product collage: absolutely positioned windows with 12px radius, 40px overlap, phone clipped by overflow on the panel",
+    "Inline highlight: background brand violet, white text, 2px radius, padding 0 4px, box-decoration-break: clone"
+  ],
+  "doNotCopy": [
+    "The painted lilac and apricot sky, which is the brand art signature and was commissioned for this product",
+    "Mock UI text at 9px: it is non-functional and would fail if used as real content",
+    "Orange full-width announcement strip above the nav on every page: it pushes the hero down 48px"
+  ],
+  "limitations": [
+    "Marketing page; the product windows are promotional images, not live app UI",
+    "The full-page capture shows a blank band of about 1,000px under the Atlas diagram, so lazy or scroll-triggered sections were not seen at all",
+    "Hover and animation were not captured",
+    "The report's remark that Rootly frames UI over a painted landscape matches the capture; no contradictions found with measured type"
+  ],
+  "confidence": "high",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/rootly-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:28:12.037Z",
+      "sha256": "ffcca48bfa06613224c9fc11a17e098e777db1e61c21d154a58366657cceb437"
+    },
+    {
+      "path": "references/captures/rootly-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:28:15.248Z",
+      "sha256": "97f10737dc86746a644ec94562111f6787697811911797911067de08d58fea36"
+    },
+    {
+      "path": "references/captures/rootly-home/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:28:21.970Z",
+      "sha256": "7098b4d6842a0cbc7f27b11e0d3e518684f83e1b11c5211840344b678a38ce94"
+    },
+    {
+      "path": "references/captures/rootly-home/desktop-light-scroll-1500.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1500",
+      "capturedAt": "2026-12-16T13:28:28.215Z",
+      "sha256": "7379e46a5313207737526a36a87c03a126a8b4a5e011a8b1194b2655c9657e02"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "\"PP Mori\", system-ui, -apple-system, sans-serif"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(16, 15, 18)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(255, 255, 255)"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "66px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "72px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-1.32px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "44px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "45px"
+    },
+    {
+      "target": "h2",
+      "property": "letter-spacing",
+      "value": "-0.44px"
+    },
+    {
+      "target": "h3",
+      "property": "font-size",
+      "value": "32px"
+    },
+    {
+      "target": "h3",
+      "property": "line-height",
+      "value": "36px"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "15px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "22.5px"
+    },
+    {
+      "target": "p",
+      "property": "color",
+      "value": "rgb(101, 100, 110)"
+    },
+    {
+      "target": "nav a",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "button",
+      "property": "border-radius",
+      "value": "999px"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Rootly",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

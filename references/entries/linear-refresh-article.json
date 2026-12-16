@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "linear-refresh-article",
+  "name": "Linear: a calmer interface for a product in motion",
+  "source": "Linear",
+  "url": "https://linear.app/now/behind-the-latest-design-refresh",
+  "captureDate": "2026-12-16",
+  "evidenceType": "publication",
+  "productCategory": "Issue tracking; first-party design write-up",
+  "directions": [
+    "quiet",
+    "editorial"
+  ],
+  "patterns": [
+    "article",
+    "sidebar-navigation",
+    "header-toolbar",
+    "theming"
+  ],
+  "tags": [
+    "primary-source",
+    "dark",
+    "attention-budget",
+    "borders-softened",
+    "feature-flagged-redesign",
+    "annotated-figures"
+  ],
+  "summary": "Linear's own March 2026 article explaining why it dimmed its sidebar, shrank tabs and icons and softened borders. The page is a near-black article with a wide annotated diagram and a narrow reading column.",
+  "captures": [
+    {
+      "path": "references/captures/linear-refresh-article/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:46.855Z",
+      "sha256": "6f9101d0d4300265cebc6813c69c4ec0f117b1a655c3f428335a5ba5763ede1a"
+    },
+    {
+      "path": "references/captures/linear-refresh-article/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:49.971Z",
+      "sha256": "56940b1f979a72114a1fff3f6125cac71f1c0a6941bc0a3b9322b290c484fa67"
+    },
+    {
+      "path": "references/captures/linear-refresh-article/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:53.130Z",
+      "sha256": "6f9101d0d4300265cebc6813c69c4ec0f117b1a655c3f428335a5ba5763ede1a"
+    },
+    {
+      "path": "references/captures/linear-refresh-article/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:22:56.138Z",
+      "sha256": "56940b1f979a72114a1fff3f6125cac71f1c0a6941bc0a3b9322b290c484fa67"
+    },
+    {
+      "path": "references/captures/linear-refresh-article/desktop-dark-scroll-1500.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "scroll-1500",
+      "capturedAt": "2026-12-16T13:23:12.932Z",
+      "sha256": "2e6f2143b126c2e3e4a91e94611f7e94f233e37393b2952f3808f0d706881cfe"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body (dark)",
+      "property": "background-color",
+      "value": "rgb(8, 9, 10)"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "rgb(247, 248, 248)"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-size",
+      "value": "48px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "font-weight",
+      "value": "590"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "line-height",
+      "value": "48px"
+    },
+    {
+      "target": "h1 (dark)",
+      "property": "letter-spacing",
+      "value": "-1.056px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "font-size",
+      "value": "17px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "line-height",
+      "value": "27.2px"
+    },
+    {
+      "target": "p (dark)",
+      "property": "color",
+      "value": "rgb(208, 214, 224)"
+    },
+    {
+      "target": "nav a (dark)",
+      "property": "height",
+      "value": "32px"
+    },
+    {
+      "target": "nav a (dark)",
+      "property": "border-radius",
+      "value": "6px"
+    }
+  ],
+  "visual": {
+    "composition": "Centred article on near-black. A breadcrumb (Now / From the team) sits above a single-line 48px title, a diagram panel about 976px wide with rounded corners fills the first viewport, and the byline sits under it. The reading column starts lower at x=408 and is only about 620px wide, so figures are wider than the prose around them.",
+    "hierarchy": "Three scales only: a 48px title, 17px body and bold in-flow subheads at body size. Principle headings are plain bold sentences, not larger type, so the eye follows the figures between paragraphs rather than a ladder of headings.",
+    "layout": "Header nav is a single row with the current section (Now) brighter than its siblings. The hero figure stacks four labelled layers (app, location bar, view bar, content) as outlined bands, each with its own small controls. Later figures set an old and a new sidebar side by side with leader lines pointing to the differences.",
+    "spacing": "Paragraphs have a 27px line height at 17px, about 1.6, with roughly 20px between paragraphs. About 55px separates a subhead from the previous block. Figures have around 50px of clear space above and below, which makes each one read as an exhibit.",
+    "typography": "Inter Variable. Title is 48px at weight 590 with -1.056px tracking (about -0.022em) and a 48px line height. Body is 17px at weight 400. Figure labels switch to a small all-caps monospace so annotations are clearly not product copy.",
+    "color": "Page is rgb(8,9,10) with body text at rgb(208,214,224), one step below the rgb(247,248,248) used for titles. The only hue is an indigo outline and icon tint inside the hero diagram. The old/new sidebar comparison relies on grey value alone: the new sidebar is visibly dimmer than the old one.",
+    "surfaces": "Figure panels are large-radius dark-grey rounded rectangles with a soft gradient. Diagram bands use 1px indigo outlines with tinted fills and rounded inner corners, which demonstrates the article's own point about softer, rounded structure.",
+    "icons": "In the hero diagram, icons are 24px or so outline glyphs inside circular and pill-shaped buttons separated by hairlines. The sidebar comparison shows the new icons smaller than the old ones, and the article states that icon sizes were reduced."
+  },
+  "interaction": {
+    "observed": [
+      "Current section in the top nav (Now) is brighter and heavier than the other nav links",
+      "Figures are static images or SVG with leader lines labelled in monospace caps"
+    ],
+    "notObserved": [
+      "A short video of the dev toolbar toggling the feature flag is embedded in the article and was not played",
+      "Hover, focus and scroll-linked behaviour of the figures were not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the nav collapses to Log in, Sign up and a menu icon. The title wraps to two centred lines, the hero figure is scaled down as a whole (its labels become unreadably small) and fades at the left edge, and body text runs edge to edge with 24px side padding."
+  },
+  "accessibility": [
+    "Body text rgb(208,214,224) on rgb(8,9,10) is well above 4.5:1. Figure labels in dark indigo on black look far lower than that and are not measured",
+    "The hero figure carries meaning (four layers of the header) in pixels, so it needs a text alternative; this was not checked in the DOM",
+    "Marketing and editorial pages ignore prefers-color-scheme: the light-scheme captures are identical to the dark ones"
+  ],
+  "principles": [
+    "Give each element an attention budget: navigation and chrome recede (the article says the sidebar went a few notches dimmer) so the working area wins",
+    "Structure should be felt more than seen: fewer, rounder and lower-contrast dividers instead of more lines",
+    "Shrink supporting chrome together: smaller icon-only tabs, smaller icons, no coloured backgrounds behind team icons",
+    "Move neutrals warmer but stop before they turn muddy; tune hue, chroma and lightness per token with a live tool and compare against the old version in one click behind a flag",
+    "Ship a redesign in increments behind feature flags while other teams keep building on the same components"
+  ],
+  "implementation": [
+    "Define a sidebar token set one to two luminance steps below the content surface and let the selected row carry the only strong fill",
+    "Audit separators: remove any line that duplicates a spacing gap, then soften and round the rest",
+    "Expose a dev-only toolbar that toggles the refresh flag and edits colour tokens in OKLCH-like hue, chroma and lightness controls; export tokens as JSON for Figma",
+    "For long-form pages use a 17px / 1.6 body in a column near 620px, with figures allowed to run wider than the text"
+  ],
+  "doNotCopy": [
+    "The dark-only editorial template: it suits a developer audience reading on desktops, and light-scheme readers get no alternative",
+    "Tiny monospace figure labels that become unreadable when the whole figure is scaled down on phones",
+    "The claim that nobody should notice the change: that only holds for a product users already know well"
+  ],
+  "limitations": [
+    "A publication about the design, not the product. What it says Linear did cannot be verified from this page alone",
+    "The research report cites a 72px headline at weight 510 and -1.584px tracking for Linear marketing. Live measurements on 2026-12-16 give a 48px title at weight 590 and -1.056px here, 40px at 590 on /docs and 48px at 510 on /changelog, so those audit figures are out of date or describe another page",
+    "The report says Linear transitions cluster near 100ms. Not measured on this article; the docs search button measured 0.16s",
+    "Only the first screen and one scrolled screen were captured; the embedded video and later figures were read from page text only"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool, analysed by Claude Code",
+    "method": "Headless Chromium, unauthenticated ordinary visit, computed styles read from the DOM; a few values read from the live DOM in a browser pane",
+    "rightsHolder": "Linear Orbit, Inc.",
+    "license": "All rights reserved; terms not reviewed",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

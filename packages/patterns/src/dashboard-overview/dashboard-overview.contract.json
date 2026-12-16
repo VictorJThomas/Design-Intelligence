@@ -1,0 +1,52 @@
+{
+  "name": "DashboardOverview",
+  "id": "dashboard-overview",
+  "pattern": "dashboard-overview",
+  "purpose": "The home view of a product: key figures, a trend and recent activity under one date range.",
+  "import": "import { DashboardOverview } from \"@di/patterns\"",
+  "useWhen": [
+    "People open the product to see how things are going",
+    "Several measures share a time frame"
+  ],
+  "avoidWhen": [
+    "Deep analysis: link to a dedicated report",
+    "A product with fewer than three useful figures"
+  ],
+  "directions": {
+    "quiet": "Panels on hairline cards, one range control, no decoration.",
+    "fintech": "Keep the dominant first figure and zero baselines.",
+    "editorial": "Fewer panels, more explanation under each title.",
+    "expressive": "Use the direction type for panel titles only; keep data panels neutral."
+  },
+  "composition": [
+    "Date range control above the panels",
+    "KPI strip",
+    "Trend chart (two thirds) beside recent activity (one third)",
+    "First-use state replacing the panels"
+  ],
+  "components": [
+    "select",
+    "button",
+    "empty-state",
+    "skeleton"
+  ],
+  "interaction": [
+    "One range applies to every panel",
+    "Each panel loads, fails and retries independently",
+    "A failed panel shows what failed and offers Try again while the rest keeps working",
+    "First use explains how data will arrive and offers one action"
+  ],
+  "responsive": "Panels stack in one column below 1024px; the date range stays above them.",
+  "accessibility": [
+    "One section landmark with a hidden heading to anchor panel headings",
+    "Retry buttons name their panel, for example Try again: Orders per day",
+    "Loading is announced once per panel",
+    "The date range is a labelled select"
+  ],
+  "references": [
+    "plausible-live-demo",
+    "grafana-play",
+    "stripe-home"
+  ],
+  "example": "<DashboardOverview title=\"Overview\" ranges={ranges} range={range} onRangeChange={setRange} kpis={kpis} trendTitle=\"Orders per day\" trend={trend} activity={activity} />"
+}

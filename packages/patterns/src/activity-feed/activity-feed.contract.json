@@ -1,0 +1,46 @@
+{
+  "name": "ActivityFeed",
+  "id": "activity-feed",
+  "pattern": "activity-feed",
+  "purpose": "A chronological list of who did what to which object, grouped by day.",
+  "import": "import { ActivityFeed } from \"@di/patterns\"",
+  "useWhen": [
+    "People need to catch up on what changed while they were away",
+    "An object has a history worth reading"
+  ],
+  "avoidWhen": [
+    "Alerts that need action: use notifications",
+    "Audit logs with filtering and export: use a data table"
+  ],
+  "directions": {
+    "quiet": "Neutral initials, plain sentence, quiet time stamps.",
+    "fintech": "Keep amounts inside the sentence detail in tabular figures.",
+    "editorial": "Longer detail lines suit comments and reviews.",
+    "expressive": "Keep avatars neutral; the sentence carries the content."
+  },
+  "composition": [
+    "Day headings: Today, Yesterday, then the date",
+    "Each event: initials, sentence (actor, verb, object), optional detail, relative time",
+    "Loading skeletons and an empty state"
+  ],
+  "components": [
+    "skeleton",
+    "empty-state"
+  ],
+  "interaction": [
+    "Relative time is a time element with the absolute date and time in its title and datetime",
+    "The object is a link when it has a destination"
+  ],
+  "responsive": "A single column that fills its container; the time stays on the right and the sentence wraps.",
+  "accessibility": [
+    "Real headings per day with configurable level",
+    "An ordered list per day",
+    "Time is machine readable through datetime",
+    "Loading is one status message, not one per skeleton"
+  ],
+  "references": [
+    "github-issues-list",
+    "mercury-demo"
+  ],
+  "example": "<ActivityFeed events={[{ id: \"1\", actor: \"Priya Nair\", verb: \"moved\", object: { label: \"Q3 launch plan\" }, at: \"2026-11-18T13:05:00\" }]} />"
+}

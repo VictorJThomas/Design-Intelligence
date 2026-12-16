@@ -1,0 +1,45 @@
+{
+  "name": "@di/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./generated/tokens.css",
+    "./tailwind.css": "./generated/tailwind.css",
+    "./fonts.css": "./src/fonts.css",
+    "./dtcg/*": "./generated/dtcg/*"
+  },
+  "files": ["dist", "generated", "src/fonts.css"],
+  "publishConfig": {
+    "exports": {
+      ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "./tokens.css": "./generated/tokens.css",
+      "./tailwind.css": "./generated/tailwind.css",
+      "./fonts.css": "./src/fonts.css",
+      "./dtcg/*": "./generated/dtcg/*"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.ts && tsc -p tsconfig.build.json",
+    "test": "node scripts/check.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.0",
+    "@types/node": "^26.6.12",
+    "culori": "^4.0.2",
+    "typescript": "^7.0.2"
+  }
+}

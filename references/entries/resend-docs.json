@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "resend-docs",
+  "name": "Resend documentation introduction",
+  "source": "Resend",
+  "url": "https://resend.com/docs/introduction",
+  "evidenceType": "production-docs",
+  "productCategory": "Developer documentation for an email API",
+  "directions": [
+    "quiet",
+    "editorial"
+  ],
+  "patterns": [
+    "documentation",
+    "sidebar-navigation",
+    "search",
+    "ai-assistant",
+    "article"
+  ],
+  "tags": [
+    "light",
+    "inset-content-panel",
+    "three-column-docs",
+    "on-this-page",
+    "ask-ai-composer",
+    "sans-only",
+    "theme-switch"
+  ],
+  "summary": "Light docs shell: a grey frame holds a left sidebar and a rounded white content sheet with a 576px reading column and an on-this-page rail. Unlike the black marketing site, it uses Inter only, with a docked Ask a question composer at the foot of the sheet.",
+  "visual": {
+    "composition": "The browser frame is light grey (about #F7F7F7). Inside it, a top bar holds the logo, three product tabs (Documentation, Guides, API Reference) and auth buttons. A left sidebar and a white content sheet with about 24px radius share the remaining width. The sheet has a centre reading column and a thin right rail.",
+    "hierarchy": "Title at 36px/40px, 600 weight, with a grey 18px summary line beneath it and a small breadcrumb above. Section headings come down to about 24px, then 16px body. Sidebar group labels (Get started, Learn, Resources) are bold 14px and items are regular 14px grey, so grouping is carried by weight.",
+    "layout": "Three zones: sidebar about 256px, content sheet from x=272 to x=1432, and inside it a 576px column with an on-this-page rail of about 150px on the right. The Quickstart cards are three equal tiles across the column, each about 180px wide, with a logo and two-line label.",
+    "spacing": "Sidebar items sit on a 33px pitch with 24-28px extra space between groups. In the column, paragraphs are separated by about 24px, list items by about 36px, and the h1 has about 40px above the first paragraph. The sheet has about 140px of inner left padding before the column begins.",
+    "typography": "Inter only. H1 36px/600, line-height 40px (1.11), letter-spacing -0.9px (-0.025em). Body 16px on 24px (1.5). Sidebar links 14px/20px in rgb(79,79,79); text in buttons 16px in rgb(111,111,111). Link text is black with a 1px underline, bold run-in labels introduce list items.",
+    "color": "Black text rgb(0,0,0), h1 rgb(22,22,22), sidebar grey rgb(79,79,79) on white and a pale grey selected row. The primary button is black with white text. No hue appears anywhere except language logos in the quickstart tiles.",
+    "surfaces": "Layered by neutral fills: grey frame, white sheet with large radius, 1px light borders on tiles and the composer, no visible shadows. The selected sidebar item is a filled grey pill. A pill-shaped segmented control for system, light and dark themes sits at the bottom of the sidebar.",
+    "icons": "Thin outline icons at about 16px: book, library and terminal glyphs in the top tabs, a sparkle for AI, small chevrons on expandable groups, and a copy-page split button next to the title."
+  },
+  "interaction": {
+    "observed": [
+      "Introduction is selected in the sidebar with a filled grey row and heavier weight",
+      "On this page rail marks Quickstart as current with a black left rule and black text",
+      "A split button beside the title offers copy page and a menu",
+      "A docked Ask a question composer overlaps the bottom of the sheet with a Ctrl+I shortcut hint and a disabled send button"
+    ],
+    "notObserved": [
+      "Search dialog, AI assistant responses and sidebar expansion were not opened",
+      "Code block styling and copy buttons on deeper pages were not captured",
+      "The full-page capture equals the viewport because the sheet scrolls internally, so long-page rhythm was not seen"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the sidebar is replaced by a hamburger with a breadcrumb (Get started > Introduction), the right rail disappears, search and AI move to icons in the header, and the content sheet is full width with about 16px margins. The composer docks to the bottom edge."
+  },
+  "accessibility": [
+    "Sidebar grey rgb(79,79,79) on white passes 4.5:1; the muted Ctrl+K and Ctrl+I hints look much lighter and were not measured",
+    "The selected sidebar state relies on a fill and weight; aria-current should confirm it",
+    "A docked composer that overlaps content hides the last cards at the bottom of the viewport; add bottom padding so content is not obscured",
+    "Link underlines are present, so links do not rely on colour"
+  ],
+  "principles": [
+    "Put the doc inside an inset rounded sheet so the sidebar and canvas read as chrome and the text as paper",
+    "Keep the reading column near 576px and hang the table of contents in the rail",
+    "Let weight, not size, separate sidebar groups from items",
+    "Dock the AI composer at the foot of the content instead of in a separate panel so it is reachable without losing the page"
+  ],
+  "implementation": [
+    "Docs shell: grey frame #F7F7F7, sheet white with 24px radius and 1px border",
+    "Column max-width 576px; body 16/24; h1 36/40 with -0.025em tracking",
+    "Sidebar: 14px, 33px row pitch, 24px group gaps, selected row fill with radius 8px",
+    "Add padding-bottom equal to composer height so docked UI never covers the final content"
+  ],
+  "doNotCopy": [
+    "The docked composer overlapping the first quickstart tiles at 900px height: here it hides content",
+    "Black body text with no grey ramp for long-form reading beyond reference pages",
+    "Resend's logo and language tile icons"
+  ],
+  "limitations": [
+    "Documentation site, one page only (Introduction); code blocks, tables and API reference layouts were not captured",
+    "The sheet scrolls internally, so the full-page capture is just the viewport",
+    "Rendered h2 size is estimated from pixels; the DOM probe hit a sidebar heading first",
+    "Report states Resend uses a serif plus sans pairing; the docs use Inter alone, so the serif is a marketing-site device"
+  ],
+  "confidence": "medium",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/resend-docs/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:54.816Z",
+      "sha256": "9238d7465f74e28ed360594209cad1102bde51271c5dc4318bb616195c2523e0"
+    },
+    {
+      "path": "references/captures/resend-docs/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:25:58.043Z",
+      "sha256": "b77de35611608c0fff51358c629be074a77a546999dd31570f4089b1ae9c9aa4"
+    },
+    {
+      "path": "references/captures/resend-docs/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:26:04.735Z",
+      "sha256": "9da99fdba2e9f932010179d1a4c0e2c8b32e023afeab60bd57460bc70247518c"
+    }
+  ],
+  "measured": [
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", system-ui, sans-serif, -apple-system..."
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "36px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "40px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-0.9px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(22, 22, 22)"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "h2",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "nav a",
+      "property": "font-size",
+      "value": "14px"
+    },
+    {
+      "target": "nav a",
+      "property": "color",
+      "value": "rgb(79, 79, 79)"
+    },
+    {
+      "target": "button",
+      "property": "color",
+      "value": "rgb(111, 111, 111)"
+    },
+    {
+      "target": "reading column",
+      "property": "width",
+      "value": "about 576px (x=412 to 988 in the 1440px capture), about 70 characters per line"
+    },
+    {
+      "target": "h2 'Quickstart' (rendered)",
+      "property": "font-size / weight",
+      "value": "about 24px / 600, judged from pixels; the first DOM h2 matched was a 16px sidebar group label"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Resend",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

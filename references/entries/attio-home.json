@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "attio-home",
+  "name": "Attio home page",
+  "source": "Attio",
+  "url": "https://attio.com/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "CRM with AI agents",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "hero",
+    "landing-section",
+    "app-shell",
+    "sidebar-navigation",
+    "ai-assistant"
+  ],
+  "tags": [
+    "centred-hero",
+    "tight-tracking",
+    "two-tone-headline",
+    "product-window-mockup",
+    "consent-banner",
+    "hairline-grid",
+    "logo-grid",
+    "sticky-section-nav"
+  ],
+  "summary": "Centred white hero with a 64px headline at -0.02em tracking, a grey two-line subhead and two compact buttons, over a pale blue wash and a macOS-style window mockup of the CRM. Later sections use a hairline grid and a left section index that dims inactive items.",
+  "captures": [
+    {
+      "path": "references/captures/attio-home/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:32:19.584Z",
+      "sha256": "865257751f93d79ec9c93745a18666bf2d4193f1940dfdcbd7aabaa0c78fe9f8"
+    },
+    {
+      "path": "references/captures/attio-home/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:32:25.124Z",
+      "sha256": "d87025ee8e01c7cb0d7d38ca1e7b6e1902507a98b7c757957effedfd534bdc21"
+    },
+    {
+      "path": "references/captures/attio-home/desktop-light-product-demo-scrolled-2.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "product-demo-scrolled-2",
+      "capturedAt": "2026-12-16T13:33:08.295Z",
+      "sha256": "75bbbc91c73a59d0f661f1166c6bbdf695f8af4015d7f1687da5ce013dde1717"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-family / size / weight",
+      "value": "interDisplay / 64px / 600"
+    },
+    {
+      "target": "h1",
+      "property": "line-height / letter-spacing",
+      "value": "60.8px (0.95) / -1.28px (-0.02em)"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(28, 29, 31)"
+    },
+    {
+      "target": "subhead",
+      "property": "size / weight / color",
+      "value": "16px on the measured element (looks about 18px in the capture), 500, rgb(113, 122, 136)"
+    },
+    {
+      "target": "Start for free button",
+      "property": "height / radius / fill",
+      "value": "36px / 10px / rgb(46, 50, 56)"
+    },
+    {
+      "target": "Start for free button",
+      "property": "font-size / weight",
+      "value": "14px / 500, tracking -0.07px"
+    },
+    {
+      "target": "nav link",
+      "property": "height / radius / size",
+      "value": "40px / 12px / 16px"
+    }
+  ],
+  "visual": {
+    "composition": "A black announcement bar (48px), a white nav (68px) with the logo, Platform and Resources menus, Developers, Customers and Pricing, then a centred hero: a small pill link with a gradient edge, the headline, a two-line grey subhead and two buttons. A product window mockup with traffic-light dots starts at about y=580 and crosses the fold; a pale blue to white wash sits behind it.",
+    "hierarchy": "The 64px headline at weight 600 and the dark filled Start for free button are the only heavy objects; Talk to sales is an outlined button of the same size. The grey subhead at about 18px and the 13px pill are subordinate. Further down, section headings split into a near-black first sentence and a grey remainder.",
+    "layout": "Centred column about 820px for hero copy. The window mockup is about 1080px wide, with a 250px sidebar (workspace switcher, Quick Actions with a command-K hint, Home) and a content area. Lower sections sit in a framed grid with 1px verticals at x=24 and x=1416, a left index at x=83 with five section names, and the content beginning at x=430.",
+    "spacing": "About 110px between nav and the pill, 40px between headline and subhead, 30px to buttons and 100px to the mockup. In the framed sections, 150px of padding separates a heading from the next block.",
+    "typography": "Inter, with interDisplay at 64px for the headline: weight 600, line height 0.95 and -1.28px tracking, so the headline is dense. Body and nav are Inter at 14px to 16px weight 500 with slightly negative tracking (-0.07px to -0.17px). Both text levels use medium weight, so hierarchy comes from colour: near-black rgb(28,29,31) vs slate rgb(113,122,136).",
+    "color": "Near-black and cool slate on white, with a pale periwinkle gradient behind the mockup and a blue tag (Platform) as the only chromatic label. Buttons are charcoal (rgb(46,50,56)), not black. The mockup includes tiny coloured status dots and a blue send arrow inside the interface, but the surrounding page is monochrome.",
+    "surfaces": "Hairline 1px borders define nav, buttons, grid cells and the mockup; the window has a light grey chrome, 16px radius and no strong shadow. Buttons have 10px radius, not pills. The consent card is white with a soft shadow, 16px radius and two buttons (Continue dark, Reject outlined).",
+    "icons": "Thin 14px outline icons in the mockup sidebar, small chevrons on menus, a gradient-edged pill, and logo marks for customers shown in a bordered grid with tiny diagonal arrows on linked cells."
+  },
+  "interaction": {
+    "observed": [
+      "On load a cookie card at lower left offers Continue and Reject; clicking Reject removes it and the later captures show no banner",
+      "In the lower framed section, the section index on the left shows Build pipeline in black with a blue 2px marker and the other four items in pale grey",
+      "The product mockup shows an AI thinking state in the empty main area; the sidebar highlights Home with a grey fill",
+      "A frame scrolled to about 600px showed only a blue gradient: content in that scroll band was not rendered when captured"
+    ],
+    "notObserved": [
+      "The product mockup content did not finish rendering in any captured frame, so the CRM table UI itself was not seen",
+      "Menu opening, hover states and the section index switching were not captured",
+      "Keyboard behaviour was not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the announcement bar stays, the nav reduces to the logo and a hamburger, the headline wraps to two lines at about 40px, the subhead to three lines, and the two buttons stay side by side. The mockup is cropped at the left and right edges and shows a Good morning greeting with an Ask anything field. The cookie card covers the lower third until dismissed."
+  },
+  "accessibility": [
+    "Slate subhead rgb(113,122,136) on white is about 4.4:1, just under AA for normal-size text; recheck at the real rendered size",
+    "Dimmed index items in the lower section are very light grey on near-white and look below 3:1; not measured",
+    "A modal-like cookie card over the product mockup appears with no scrim; focus handling was not checked"
+  ],
+  "principles": [
+    "A two-level reading hierarchy can be built with colour alone: near-black lead sentence, slate follow-on, both at the same weight",
+    "Tight tracking at -0.02em and a 0.95 line height gives a dense display headline without a second typeface",
+    "Use charcoal rather than pure black for primary buttons so they sit comfortably beside outlined ones of the same size",
+    "Place a product window in the hero and let it cross the fold"
+  ],
+  "implementation": [
+    "Display headline 64px, weight 600, line-height 0.95, letter-spacing -0.02em",
+    "Buttons 36px high, 10px radius, 14px medium text; primary fill about #2e3238, secondary 1px border",
+    "A left section index with a 2px accent marker on the active item and the others at about 40 percent opacity",
+    "Offer Continue and Reject as equal-size buttons in the consent card"
+  ],
+  "doNotCopy": [
+    "The AI-revenue claim and agent wording",
+    "Dependence on scroll-pinned sections that rendered blank in capture: content must exist without animation",
+    "The logo grid of named customers and the cookie copy"
+  ],
+  "limitations": [
+    "Marketing page. The CRM mockup did not render beyond its sidebar in any capture, so nothing is known from first-hand evidence about Attio record tables, inline editing or AI confirmation prompts; the report's claims about those come from the Raycast extension and are unverified here",
+    "A scrolled capture produced a blank gradient and was discarded",
+    "The report describes Attio as charcoal, gunmetal and ocean blue: the live page measured charcoal rgb(46,50,56) buttons and a mostly white and slate palette, with blue only on a small tag",
+    "Contrast values for the subhead are calculated from the measured colour, not measured on screen",
+    "Only desktop top, one scrolled frame and mobile top were captured"
+  ],
+  "confidence": "low",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Attio Ltd.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

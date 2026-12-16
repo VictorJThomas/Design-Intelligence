@@ -1,0 +1,90 @@
+{
+  "name": "Checkbox",
+  "id": "checkbox",
+  "status": "stable",
+  "summary": "Checked, unchecked or indeterminate choice, with an optional label and description making the whole row clickable.",
+  "import": "import { Checkbox } from \"@di/ui\"",
+  "useWhen": [
+    "Independent yes/no choices, or selecting several items",
+    "Select-all with indeterminate"
+  ],
+  "avoidWhen": [
+    "A setting that applies immediately: use Switch",
+    "One choice among several: use RadioGroup"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Visible label; the whole row toggles. Without it pass aria-label."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "Secondary text linked with aria-describedby."
+    },
+    {
+      "name": "checked / defaultChecked",
+      "type": "boolean | \"indeterminate\"",
+      "default": null,
+      "required": false,
+      "description": "Radix controlled and uncontrolled state."
+    },
+    {
+      "name": "onCheckedChange",
+      "type": "(checked: boolean | \"indeterminate\") => void",
+      "default": null,
+      "required": false,
+      "description": "Called on change."
+    },
+    {
+      "name": "unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Blocks toggling, stays focusable, announces why."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "20px box with mark radius, input.border border.",
+    "hover": "Not applicable: The border is already the strongest border step; the row cursor shows it is clickable.",
+    "active": "Not applicable: Toggle is immediate.",
+    "focusVisible": "Shared focus-ring: 2px outline with a 2px gap.",
+    "selected": "Checked and indeterminate fill with accent and show a check or a dash.",
+    "disabled": "unavailableReason: control at 55% opacity, label muted but readable, aria-disabled, focusable, reason exposed as description and tooltip.",
+    "loading": "Not applicable: Use Switch with pending for saving settings.",
+    "error": "Not applicable: Validate the group in a Field or form message; a single box has no invalid state."
+  },
+  "keyboard": [
+    {
+      "keys": "Space",
+      "action": "Toggle"
+    }
+  ],
+  "aria": [
+    "Radix button role=checkbox with aria-checked true, false or mixed",
+    "Name from the label text only (aria-labelledby); description separate",
+    "aria-disabled instead of disabled"
+  ],
+  "responsive": "Row wraps text; the box is 20px with a 24px hit area.",
+  "tokens": [
+    "input.bg",
+    "input.border",
+    "accent.interactive",
+    "accent.on-interactive",
+    "radius.mark",
+    "focus.ring"
+  ],
+  "patterns": [
+    "form",
+    "settings",
+    "data-table",
+    "filters"
+  ],
+  "example": "<Checkbox label=\"Email me\" description=\"Weekly digest only\" />"
+}

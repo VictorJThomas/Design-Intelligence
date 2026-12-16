@@ -1,0 +1,83 @@
+{
+  "name": "Textarea",
+  "id": "textarea",
+  "status": "stable",
+  "summary": "Multi-line text that grows with its content between a minimum and maximum row count.",
+  "import": "import { Textarea } from \"@di/ui\"",
+  "useWhen": [
+    "Comments, descriptions and messages of unknown length"
+  ],
+  "avoidWhen": [
+    "One-line values: use Input"
+  ],
+  "props": [
+    {
+      "name": "minRows",
+      "type": "number",
+      "default": "3",
+      "required": false,
+      "description": "Height when empty."
+    },
+    {
+      "name": "maxRows",
+      "type": "number",
+      "default": "12",
+      "required": false,
+      "description": "Growth stops here and the field scrolls."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": null,
+      "required": false,
+      "description": "Inside a Field this follows the Field error."
+    },
+    {
+      "name": "unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "Read-only, focusable, announces why."
+    }
+  ],
+  "variants": {},
+  "states": {
+    "default": "input.bg fill, input.border border, item radius (pill radii break multi-line fields).",
+    "hover": "Not applicable: The border is already the strongest border step; no further step exists.",
+    "active": "Not applicable: Typing is the active state.",
+    "focusVisible": "Shared focus-ring: 2px outline with a 2px gap.",
+    "selected": "Not applicable: Text selection is native.",
+    "disabled": "unavailableReason: read-only, sunken surface with readable text, aria-disabled, reason referenced by aria-describedby.",
+    "loading": "Not applicable: Show async state around the field.",
+    "error": "input.border-invalid border and aria-invalid; pair with Field for message text."
+  },
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "New line"
+    },
+    {
+      "keys": "Tab",
+      "action": "Moves focus out"
+    }
+  ],
+  "aria": [
+    "Native textarea",
+    "Auto-grow uses CSS field-sizing: content; browsers without it keep the rows attribute and scroll",
+    "aria-describedby merged as for Input"
+  ],
+  "responsive": "Fills its container; height is driven by content.",
+  "tokens": [
+    "input.bg",
+    "input.border",
+    "input.border-invalid",
+    "radius.item",
+    "focus.ring"
+  ],
+  "patterns": [
+    "form",
+    "ai-assistant",
+    "settings"
+  ],
+  "example": "<Field label=\"Notes\"><Textarea minRows={3} maxRows={10} /></Field>"
+}

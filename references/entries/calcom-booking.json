@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "calcom-booking",
+  "name": "Cal.com public booking page",
+  "source": "Cal.com",
+  "url": "https://cal.com/bailey/fundraising",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-app",
+  "productCategory": "Scheduling and booking",
+  "directions": [
+    "quiet",
+    "editorial"
+  ],
+  "patterns": [
+    "booking",
+    "form",
+    "detail-panel",
+    "header-toolbar"
+  ],
+  "tags": [
+    "month-grid",
+    "time-slot-list",
+    "three-column-card",
+    "event-type-list",
+    "skeleton-loading",
+    "layout-switcher"
+  ],
+  "summary": "Public scheduling pages: a profile page with a banner and a list of event types, and an event page with three zones in one card (event info, month grid, time slots). Choosing a day adds the slot column without moving the calendar.",
+  "captures": [
+    {
+      "path": "references/captures/calcom-booking/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:32:08.685Z",
+      "sha256": "2b6358bb782f95dfd060e39fdfec64fcde264c50ef1afe1a33844d91f76849ab"
+    },
+    {
+      "path": "references/captures/calcom-booking/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:32:14.600Z",
+      "sha256": "5426f0fe9afff9958c6cddd1298e8d41b4783820eb41799952e4344fdeeebb61"
+    },
+    {
+      "path": "references/captures/calcom-booking/desktop-light-booking-calendar.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "booking-calendar",
+      "capturedAt": "2026-12-16T13:33:05.321Z",
+      "sha256": "e1ada77705e0e9a95a35b437dd46e8687d3adaca36faa61fb83137d9e81fb29a"
+    },
+    {
+      "path": "references/captures/calcom-booking/mobile-light-booking-calendar.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "booking-calendar",
+      "capturedAt": "2026-12-16T13:33:14.582Z",
+      "sha256": "c76071f34a61481c503069f2eba6bbf78b9a2b2b054c0da1b597f3982d29c721"
+    },
+    {
+      "path": "references/captures/calcom-booking/desktop-light-day-selected.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "day-selected",
+      "capturedAt": "2026-12-16T13:33:28.638Z",
+      "sha256": "3ec4f9d9d25d71e9b3721da8bc7678f9b79390e5ff6ea1b1a493260e55d10fd6"
+    },
+    {
+      "path": "references/captures/calcom-booking/mobile-light-day-selected.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "day-selected",
+      "capturedAt": "2026-12-16T13:33:38.991Z",
+      "sha256": "b03dcd363b72ac23ba8e653dc5c9196a298f9d14441d9855982527d588f334cd"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Event page card",
+      "property": "size",
+      "value": "about 1040 x 490px at 1440px, centred, with 1px border"
+    },
+    {
+      "target": "Selected day cell",
+      "property": "size",
+      "value": "about 59 x 59px, near-black fill, white numeral, small dot underneath"
+    },
+    {
+      "target": "Available day cell",
+      "property": "fill",
+      "value": "light grey fill, black numeral; unavailable days have no fill and grey numerals"
+    },
+    {
+      "target": "Time slot button",
+      "property": "size",
+      "value": "about 239 x 37px with 46px pitch, 1px border, 6px radius"
+    },
+    {
+      "target": "Profile event row",
+      "property": "size",
+      "value": "about 121px tall with 1px dividers"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "Inter, \"Inter Fallback\", ui-sans-serif, system-ui, sans-serif"
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body",
+      "property": "line-height",
+      "value": "24px"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(0, 0, 0)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "lab(98.26 0 0)"
+    },
+    {
+      "target": "body",
+      "property": "height",
+      "value": "819.25px"
+    },
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "fontHeading, \"fontHeading Fallback\", ui-sans-serif, system-ui, sans-serif"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "20px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "700"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "25px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(7, 10, 13)"
+    },
+    {
+      "target": "h1",
+      "property": "height",
+      "value": "25px"
+    }
+  ],
+  "visual": {
+    "composition": "Event info, month grid and slot list share one rounded card on a pale grey page. The left 280px carries a cropped banner, host name, event title, description and four facts; the middle 480px is the calendar; the right 280px appears when a date is chosen. The card sits about 205px below the top edge.",
+    "hierarchy": "Availability reads through fill: available days are grey tiles with black numerals, unavailable days are bare grey numbers, and the selected day inverts to a near-black tile. Slot buttons are all one weight, so time is chosen by reading, not by emphasis.",
+    "layout": "Weekday labels are 12px uppercase with wide tracking above a 7-column grid of roughly 63px pitch. The slot column is a single scrolling list of full-width buttons clipped at the card bottom. At 390px the three zones stack: the calendar comes first and the slot list follows under it.",
+    "spacing": "Day cells are about 59px square with 4px gaps, so each is a comfortable touch target; slot buttons are about 37px tall on a 46px pitch, giving 9px between them. The profile page has about 32px between the header card and the event list.",
+    "typography": "A neutral sans at 14 to 16px, with the event title around 20px at weight 600 and the host name in lighter grey above it. Month and year share a line, with the year in lighter weight, which separates the two without a second size.",
+    "color": "Greyscale only: off-white page, white card, grey tiles and a near-black selected state. The only colour is in the host banner, the meeting-service logo and the small calendar glyphs on days that are loading or unavailable.",
+    "surfaces": "A 1px hairline border and about 12px radius on the card, no shadow, with the banner cropped at the card's top corner. Slot buttons have a 1px border and a faint inner shadow that reads as a physical key.",
+    "icons": "Thin outline icons for confirmation, duration and timezone, each as 16px beside the text; a small calendar glyph marks days that have no slots. Three icons at the top right switch between month, week and column layouts."
+  },
+  "interaction": {
+    "observed": [
+      "The first capture of the event page is a skeleton grid of grey tiles with no numerals, so loading is shown by reserving the final layout",
+      "Selecting the first available day (the page picked today) added the right-hand slot column and updated the URL with the date",
+      "The selected day gets an inverted fill and a dot marker while other available days keep a light grey fill",
+      "A small month badge appears above the first of the next month inside the grid"
+    ],
+    "notObserved": [
+      "Choosing a time slot",
+      "The confirmation form",
+      "Timezone change",
+      "Month navigation",
+      "Week and column layouts",
+      "Error and no-availability states"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the profile header scales to the card width, duration and extra-length chips collapse to a plus-one chip, and the event page stacks calendar above slot list, with slot buttons full width at about 41px tall."
+  },
+  "accessibility": [
+    "Unavailable days use grey numerals with no fill; the difference from available days is mainly fill and could be hard for some users",
+    "The selected day is marked by inversion and a dot, not by colour alone",
+    "Slot buttons are plain bordered buttons with text times, which suits screen readers"
+  ],
+  "principles": [
+    "Reserve the final layout with a skeleton so the calendar does not jump when availability arrives",
+    "Show availability as fill, not as colour: tile means choosable, bare numeral means not",
+    "Reveal the time column only after a date is chosen, but keep the calendar position fixed",
+    "Put every event fact (confirmation, duration, service, timezone) in one icon-plus-text list at the left"
+  ],
+  "implementation": [
+    "Day cell: about 59px square, 4px gap, grey tile for available, inverted fill for selected",
+    "Slot list: full-width 37px buttons, 46px pitch, scrollable inside a card of fixed height",
+    "Stack to a single column under about 700px with the slot list after the calendar",
+    "Weekday header: 12px uppercase with wide letter spacing"
+  ],
+  "doNotCopy": [
+    "The host-branded banner crop and photo placement",
+    "Clipping the slot list at the card bottom without a visible scroll hint"
+  ],
+  "limitations": [
+    "Stopped before any booking: no time was chosen and no form was submitted or opened",
+    "Sizes marked 'about' come from screenshots, not from the DOM",
+    "Availability shown depends on the host's real calendar and will differ by capture date"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "Cal.com, Inc.",
+    "license": "Product code is open source (AGPL-3.0 with commercial parts); visual design and captures are all rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

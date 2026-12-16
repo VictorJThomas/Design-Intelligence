@@ -1,0 +1,31 @@
+{
+  "id": "editorial",
+  "name": "Editorial & Premium",
+  "philosophy": "The page is paced like a publication: one strong idea per screen, set in type that has a voice, with empty space used as timing. A serif speaks for the author and a plain sans handles everything operational, so a reader always knows which is which. What this gives up: density and speed. It asks for attention and needs real writing and real images; with filler it falls apart faster than any other direction.",
+  "useCases": ["Publications, essays, reports and case studies", "Brand and launch pages for considered products", "Hospitality, culture, research and premium services"],
+  "notFor": ["Operational tools, dashboards and long forms", "Products without original writing or imagery"],
+  "references": ["anthropic-home", "anthropic-article", "stripe-press", "resend-home", "ai-in-design-report", "pudding-home", "notion-home", "rootly-home", "arc-home"],
+  "typography": {
+    "sans": "Instrument Sans Variable", "display": "Newsreader Variable, with its optical size axis", "mono": "Geist Mono Variable",
+    "rules": ["Display is serif, light (380 to 420) and tight, with line height near 1.0. Size and space give emphasis, not weight.", "Body is 18px at 1.65 in a 60 to 70 character column.", "Use italic for voice within a headline, once. Never use letter-spaced capitals as a label above a heading.", "Buttons, forms, navigation and captions are always sans."]
+  },
+  "color": {
+    "neutral": "Warm paper, barely tinted", "accent": "Plum, for links and one feature surface",
+    "rules": ["Let the artwork carry colour. The interface stays ink on paper.", "Use brand.feature for at most one full-width band per page."]
+  },
+  "surface": {
+    "radius": "3px, close to square", "elevation": "None in the page. Rules and space separate sections.",
+    "rules": ["Separate with a hairline rule or a change in column, not with cards.", "Images meet the grid edge or bleed off the page. They do not float in rounded boxes."]
+  },
+  "density": "Loose. 144px between sections on desktop and 46px rows.",
+  "motion": { "fast": "120ms", "base": "200ms", "rules": ["Motion may reveal or connect content once. It never delays reading.", "Do not hijack scrolling."] },
+  "adaptation": {
+    "button": "Often a text link with an arrow. Reserve the filled button for one conversion point.",
+    "table": "Comfortable density with horizontal rules only.",
+    "tabs": "Prefer a table of contents. Tabs hide text from readers who skim.",
+    "badge": "Rare. Write the category as plain text.",
+    "dialog": "Avoid. Link to a page."
+  },
+  "recommendedPatterns": ["article", "hero", "landing-section", "gallery", "footer"],
+  "antiPatterns": ["Serif type on inputs, buttons or data", "Cream background, terracotta accent and a serif headline as a ready-made recipe", "Centred everything: asymmetry needs a strong left edge", "Full-width body text", "Stock photography"]
+}

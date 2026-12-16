@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "stripe-checkout-demo",
+  "name": "Stripe Checkout demo (hosted payment page)",
+  "source": "Stripe",
+  "url": "https://checkout.stripe.dev/",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-marketing",
+  "productCategory": "Hosted checkout demo and configurator",
+  "directions": [
+    "fintech"
+  ],
+  "patterns": [
+    "checkout",
+    "form",
+    "settings",
+    "detail-panel",
+    "multi-step-form"
+  ],
+  "tags": [
+    "order-summary",
+    "adaptive-pricing",
+    "currency-toggle",
+    "tabular-nums",
+    "discount-line",
+    "configurator",
+    "wallet-buttons"
+  ],
+  "summary": "Public demo of the hosted checkout beside a feature-toggle panel. The order summary shows a currency choice with the exchange rate, line item, subtotal, a coded discount, pending tax and a bold total, all in one right-aligned column of tabular figures.",
+  "captures": [
+    {
+      "path": "references/captures/stripe-checkout-demo/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:47.134Z",
+      "sha256": "0af194eaed3289d37d1d1cff16c4b6a4f3368d421922e74b8882763acdfd71c4"
+    },
+    {
+      "path": "references/captures/stripe-checkout-demo/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:24:51.774Z",
+      "sha256": "2aab6870cb60f790cbab865a04c45b38ec6acbfb0a086cb91558a544c1cbd2f8"
+    },
+    {
+      "path": "references/captures/stripe-checkout-demo/desktop-light-view-demo.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "view-demo",
+      "capturedAt": "2026-12-16T13:25:25.368Z",
+      "sha256": "92c8b6feeffe37a74346acabcf3b008d72e66b2984699c06d30db0e41c18be54"
+    },
+    {
+      "path": "references/captures/stripe-checkout-demo/mobile-light-view-demo.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "view-demo",
+      "capturedAt": "2026-12-16T13:25:34.972Z",
+      "sha256": "6ba05ff6a21e63d14e3560beb14f07fee6f9d10a341c1585b79e2d2b5b63ccc5"
+    }
+  ],
+  "measured": [
+    {
+      "target": "order summary amounts (iframe)",
+      "property": "font-variant-numeric",
+      "value": "tabular-nums"
+    },
+    {
+      "target": "line item and subtotal amounts",
+      "property": "font-size / font-weight",
+      "value": "14px / 500 and 600"
+    },
+    {
+      "target": "line item and subtotal amounts",
+      "property": "color",
+      "value": "rgba(26, 26, 26, 0.9)"
+    },
+    {
+      "target": "discount amount (-DOP 204.17)",
+      "property": "font-weight / color",
+      "value": "400 / rgba(26, 26, 26, 0.6)"
+    },
+    {
+      "target": "discount amount",
+      "property": "text-align",
+      "value": "end"
+    },
+    {
+      "target": "Total due amount",
+      "property": "font-size / font-weight",
+      "value": "16px / 600"
+    },
+    {
+      "target": "currency toggle options (DOP 1,837.52 and $28.80)",
+      "property": "font-size / font-weight",
+      "value": "16px / 500, text-align center"
+    },
+    {
+      "target": "currency toggle options",
+      "property": "font-variant-numeric",
+      "value": "normal"
+    },
+    {
+      "target": "demo launcher View demo button",
+      "property": "size",
+      "value": "about 200 x 40px, indigo fill"
+    }
+  ],
+  "visual": {
+    "composition": "The entry screen is a white modal centred on a dotted grey backdrop with two selectable cards (Full page, Elements) and a View demo button. The demo screen is a two-pane tool: a 365px feature panel on the left with Features and Style tabs and a stack of toggles, and a browser-chrome frame on the right that holds the live checkout. A device switch (desktop, phone) and a country selector sit under the frame.",
+    "hierarchy": "Inside the checkout, the order of weight is: currency choice (boxed, selected option has a dark 1px border), the Total due row (16px, weight 600), then line items. The page title and product name are quiet grey. The wallet button is a full-width black block at the bottom, the heaviest object, so payment is the end point of the scan.",
+    "layout": "The checkout column is about 380px wide and centred in the frame, with labels left and amounts flush right at the same edge. Rows: product name with price, subtotal, discount chip with its amount on the right, tax, a hairline, total. A Hide control collapses the summary on narrow widths.",
+    "spacing": "Summary rows are about 40px apart with the hairline above Total due separating line items from the sum. The discount chip (a grey tag icon plus SAVE10) has its 10 percent off note under it in small grey, so the rule and its effect are paired.",
+    "typography": "System sans stack. Amounts in the summary are 14px at weight 500 to 600; the total steps up to 16px at 600. The discount amount is weight 400 at 60 percent opacity, so a deduction reads lighter than a charge. Amounts use tabular-nums; the two currency options are centred at weight 500 without tabular figures.",
+    "color": "Almost entirely near-black text with opacity steps (0.9 for values, 0.6 for secondary). There is no green for the discount and no red anywhere: the deduction is shown by a minus sign and lighter weight. Indigo appears only in the demo's own chrome (View demo, Start building).",
+    "surfaces": "The configurator is a white card with a soft shadow over a dotted grey ground; the checkout sits in a frame with a browser top bar and three coloured dots. The selected currency option and the entry card use a 1px to 2px border instead of fill. Wallet blocks are black with 8px radius.",
+    "icons": "Flags in the currency toggle and country selector, a tag glyph on the discount chip, an info circle next to Tax, and brand marks for Apple Pay and Link. Toggle switches in the panel are blue when on."
+  },
+  "interaction": {
+    "observed": [
+      "The entry modal marks Full page as selected with a 2px indigo border; clicking View demo navigates to a separate /checkout route that loads the checkout",
+      "In the checkout: a currency toggle with the first option selected (DOP) and a stated rate line (1 USD = 63.8028 DOP); a collapsible summary with a Hide button; a promo code already applied; tax shown as an instruction instead of a number until an address is entered",
+      "The feature panel shows toggle states (one-time payment, promotion codes, tax calculation and shipping address on; recurring payment off)"
+    ],
+    "notObserved": [
+      "No field was filled and nothing was submitted",
+      "Toggling features, the Style tab, hover and focus states, validation errors and the payment confirmation were not captured",
+      "The checkout loaded after a long wait; the first capture through the button click showed an empty frame while it loaded"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the entry modal becomes a bottom sheet with stacked cards. The demo header collapses to Prebuilt form with a dropdown, the configurator moves to a bottom tab bar (Features, Style, country), and the checkout fills the width with the same row structure: currency toggle in two equal boxes, then summary, with the wallet button appearing as the first payment control under Hide."
+  },
+  "accessibility": [
+    "Secondary values at 60 percent opacity on white are around 5:1 for the dark text, but the 10 percent off note is smaller and lighter and was not measured",
+    "Selected currency is shown by border weight only; a real implementation needs aria-pressed or a radio group",
+    "The checkout is an iframe, so its DOM cannot be styled or audited from the host page"
+  ],
+  "principles": [
+    "Show how the total is built: line item, subtotal, named discount, tax status, total, all in one aligned column so the sum can be verified by eye",
+    "Pair a discount with its rule (code chip plus percentage) and render it lighter than charges instead of green",
+    "When a number cannot be computed yet, say what is needed (enter address to calculate) in place of showing zero",
+    "Give currency conversion its own explicit step: both amounts as selectable options and the rate as a plain line under them",
+    "Make the final total the only 16px 600 figure in the summary"
+  ],
+  "implementation": [
+    "Right-align all amounts to the same edge and apply tabular-nums; use weight 500 to 600 for charges, 400 with 0.6 opacity for deductions",
+    "Render Total due one step larger and heavier than the lines above, separated by a 1px rule",
+    "Put the rate under the currency toggle, in 12px to 13px secondary text",
+    "Provide a Hide control for the summary on narrow screens instead of removing it"
+  ],
+  "doNotCopy": [
+    "Stripe-hosted layout, wallet buttons and Link branding",
+    "The sample product and its imagery",
+    "Using only opacity to separate a discount from charges without a minus sign or a label: here the minus sign and chip do that work"
+  ],
+  "limitations": [
+    "Demo page configured by Stripe with fictional data. It shows the checkout design but not real orders, failures or error handling",
+    "Measurements were read from the embedded checkout iframe at 1440px; the iframe may render differently in a customer's own integration with different style settings",
+    "Values are in DOP because the demo adapted currency to the visitor's region; the exchange rate is live and will differ on other dates",
+    "The research report claims about Stripe status colour do not apply here: no green or red was present in this flow",
+    "Cookie and consent were not an issue; no interaction beyond the View demo navigation was made"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Stripe, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

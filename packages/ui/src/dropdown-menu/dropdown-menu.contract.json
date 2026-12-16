@@ -1,0 +1,118 @@
+{
+  "name": "DropdownMenu",
+  "id": "dropdown-menu",
+  "status": "stable",
+  "summary": "A menu of actions opened from a button. Items can carry icons, shortcut hints, a danger tone, checkboxes, radios and submenus.",
+  "import": "import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from \"@di/ui\"",
+  "useWhen": [
+    "Several secondary actions for one object (row actions, an overflow menu)",
+    "A choice from a small set that does not need to stay visible"
+  ],
+  "avoidWhen": [
+    "Choosing a value in a form: use Select",
+    "Navigating between views: use Tabs",
+    "One primary action: use Button"
+  ],
+  "props": [
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "default": null,
+      "required": false,
+      "description": "On DropdownMenuItem. Leading 16px icon; hidden from assistive technology."
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "On DropdownMenuItem. Display hint such as \"Ctrl+R\". Does not bind the key."
+    },
+    {
+      "name": "tone",
+      "type": "\"default\" | \"danger\"",
+      "default": "default",
+      "required": false,
+      "description": "On DropdownMenuItem. danger marks destructive actions."
+    },
+    {
+      "name": "unavailableReason",
+      "type": "string",
+      "default": null,
+      "required": false,
+      "description": "On DropdownMenuItem. Keeps the item focusable, shows and announces why, and blocks selection. There is no plain disabled prop."
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | null",
+      "default": null,
+      "required": false,
+      "description": "On DropdownMenuContent and SubContent. Portal target for theme scope."
+    }
+  ],
+  "variants": {
+    "tone": [
+      "default",
+      "danger"
+    ]
+  },
+  "states": {
+    "default": "Closed until the trigger is activated.",
+    "hover": "Row takes bg-hover and text-primary.",
+    "active": "Selecting runs the action and closes the menu.",
+    "focusVisible": "Highlighted row has bg-hover plus an inset focus ring, so colour is not the only cue.",
+    "selected": "Checkbox and radio items show a check or dot and expose aria-checked.",
+    "disabled": "unavailableReason: muted text, aria-disabled, focusable, reason shown under the label and set as description.",
+    "loading": "Not applicable: items run actions; show progress in the surface that started them.",
+    "error": "Not applicable: report failures in a Toast."
+  },
+  "keyboard": [
+    {
+      "keys": "Enter, Space, ArrowDown",
+      "action": "Open from the trigger, focus first item"
+    },
+    {
+      "keys": "ArrowUp, ArrowDown, Home, End",
+      "action": "Move between items"
+    },
+    {
+      "keys": "Type a letter",
+      "action": "Jump to the next item starting with it"
+    },
+    {
+      "keys": "ArrowRight, ArrowLeft",
+      "action": "Open or close a submenu"
+    },
+    {
+      "keys": "Enter, Space",
+      "action": "Select"
+    },
+    {
+      "keys": "Escape",
+      "action": "Close and return focus to the trigger"
+    }
+  ],
+  "aria": [
+    "role=menu with menuitem, menuitemcheckbox and menuitemradio",
+    "aria-disabled and aria-describedby on unavailable items",
+    "Focus returns to the trigger on close"
+  ],
+  "responsive": "Content collides with the viewport edge and is capped to the available height with scrolling.",
+  "tokens": [
+    "overlay.bg",
+    "border.subtle",
+    "bg.hover",
+    "text.primary",
+    "status.danger-text",
+    "radius.overlay",
+    "radius.item",
+    "elevation.overlay",
+    "motion.base"
+  ],
+  "patterns": [
+    "data-table",
+    "header-toolbar",
+    "detail-panel"
+  ],
+  "example": "<DropdownMenu><DropdownMenuTrigger asChild><Button>Actions</Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuItem icon={<Pencil />} shortcut=\"Ctrl+R\">Rename</DropdownMenuItem><DropdownMenuItem tone=\"danger\">Delete</DropdownMenuItem></DropdownMenuContent></DropdownMenu>"
+}

@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "pkg-go-dev-package",
+  "name": "Go package page (replacement for npm package page)",
+  "source": "pkg.go.dev",
+  "url": "https://pkg.go.dev/github.com/spf13/cobra",
+  "captureDate": "2026-12-16",
+  "evidenceType": "production-docs",
+  "productCategory": "Package registry and API documentation",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "documentation",
+    "detail-panel",
+    "search",
+    "sidebar-navigation",
+    "code-display",
+    "header-toolbar"
+  ],
+  "tags": [
+    "package-metadata-strip",
+    "trust-checklist",
+    "jump-to-dialog",
+    "sticky-outline",
+    "dark",
+    "replacement-for-npm"
+  ],
+  "summary": "Package page with a metadata strip (version, date, licence, import counts), a grey details band of four health checks, then a left outline with a Jump to field beside README and API documentation sections. Pressing f opens a symbol jump dialog.",
+  "captures": [
+    {
+      "path": "references/captures/pkg-go-dev-package/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:19:00.301Z",
+      "sha256": "004205a83ef95e0e69b07d103b4518f195e0643a6cf284d67d0ce45d2312c96a"
+    },
+    {
+      "path": "references/captures/pkg-go-dev-package/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:19:04.242Z",
+      "sha256": "5ff189e367684e44c7e14b28ab23c4a1c5de00e1bdc0ee6219ba8222a39381c3"
+    },
+    {
+      "path": "references/captures/pkg-go-dev-package/desktop-dark-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:19:08.036Z",
+      "sha256": "097b3793c3db09ccdd7ff61e4d67cc557ffdaa8d4e53a4dffaf92f079e235987"
+    },
+    {
+      "path": "references/captures/pkg-go-dev-package/mobile-dark-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "dark",
+      "state": "default",
+      "capturedAt": "2026-12-16T17:19:11.835Z",
+      "sha256": "2f784be04831b2684b189c418d8a3edc94c326d11796a07f40a5c2f4d82884da"
+    },
+    {
+      "path": "references/captures/pkg-go-dev-package/desktop-light-jump-to-open.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "jump-to-open",
+      "capturedAt": "2026-12-16T17:19:23.550Z",
+      "sha256": "92fb67d13fbfbb133ea64301a8b4fec240ed04b7b62b25c44eb32e95799bcb2b"
+    }
+  ],
+  "measured": [
+    {
+      "target": "Top bar",
+      "property": "size",
+      "value": "about 56px high, teal background, search field plus five menu items"
+    },
+    {
+      "target": "Outline item (README)",
+      "property": "size",
+      "value": "about 40px high with grey fill when active"
+    },
+    {
+      "target": "Outline sub-item pitch",
+      "property": "size",
+      "value": "about 32px"
+    },
+    {
+      "target": "Jump dialog",
+      "property": "size",
+      "value": "about 480px wide, list rows about 29px apart"
+    },
+    {
+      "target": "body",
+      "property": "font-family",
+      "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "body",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body",
+      "property": "color",
+      "value": "rgb(32, 34, 36)"
+    },
+    {
+      "target": "body",
+      "property": "background-color",
+      "value": "rgb(255, 255, 255)"
+    },
+    {
+      "target": "body",
+      "property": "height",
+      "value": "36322.5px"
+    },
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "24px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "600"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "30px"
+    },
+    {
+      "target": "h1",
+      "property": "color",
+      "value": "rgb(32, 34, 36)"
+    },
+    {
+      "target": "h1",
+      "property": "height",
+      "value": "30px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-family",
+      "value": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\""
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-size",
+      "value": "16px"
+    },
+    {
+      "target": "body (dark)",
+      "property": "font-weight",
+      "value": "400"
+    },
+    {
+      "target": "body (dark)",
+      "property": "color",
+      "value": "rgb(240, 241, 242)"
+    }
+  ],
+  "visual": {
+    "composition": "A full-width teal bar holds logo, a search field, and menus; below it come breadcrumb, the package name with two outline chips, a metadata row, a grey details band and then a two-column body of a 280px outline and a reading column with big section headings and a rule under each.",
+    "hierarchy": "The package name at about 24px weight 500 is the largest text above the fold; the Latest badge is the only filled chip. Section headings (README, Documentation) are about 22px with an icon and a hairline underneath, so the page reads as two stacked documents.",
+    "layout": "Metadata runs as one row of label-value pairs separated by vertical bars, then the details band uses a label column and a row of four check items. The outline stays at the left as a sticky list with a Jump to field on top; on phones it becomes a select box.",
+    "spacing": "Outline items sit on a 32px pitch and top-level entries are about 40px tall. The details band is about 120px tall with three label rows 35px apart. The cookie bar fixes at the bottom edge and takes about 70px.",
+    "typography": "System sans at 14 to 16px; the package name and section titles at 22 to 24px; links are teal and underlines are not used. Code identifiers in the jump list use the same sans, with the kind (function, constant) as a plain suffix.",
+    "color": "Teal brand for the bar, links and the primary buttons, with pale grey details band and white page. In dark mode the page becomes dark grey with brighter blue links and the band darkens to mid grey, so the dark theme is a real, supported scheme here.",
+    "surfaces": "No shadows on the page; the band is distinguished by a grey fill and a hairline top and bottom. The dialog uses a white card with a modest shadow and a blue focus border on its input.",
+    "icons": "Teal check-circle icons mark the four package checks, each followed by a question-mark circle that explains it; README and Documentation headings carry small outline glyphs."
+  },
+  "interaction": {
+    "observed": [
+      "Pressing f opens a Jump to dialog with a focused input, a list of every exported symbol with its kind, and a Close button",
+      "The first row of the list is highlighted with a solid teal fill and white text, showing the keyboard-selected item",
+      "The page behind is dimmed rather than blurred"
+    ],
+    "notObserved": [
+      "Typing in the dialog and filtering",
+      "Expanding the Concepts outline group",
+      "Tooltip text behind the question-mark icons",
+      "Switching the rendered-for platform"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the top bar keeps the logo and two icons, the metadata strip wraps onto four lines, the details checks reflow into two columns then one, the outline is replaced by a README select box, and the cookie bar stacks its text above a single button."
+  },
+  "accessibility": [
+    "Teal links on white were not measured; the lighter teal on the dark theme looks sufficient but was not measured either",
+    "The f shortcut is shown in the Jump to field as a keycap hint",
+    "Each check has an adjacent explanatory control, so the meaning of a green tick is available without guessing"
+  ],
+  "principles": [
+    "Put the facts that decide whether to use a package (version, date, licence, imports) in one strip at the top",
+    "Show trust signals as a short checklist of named checks rather than a single score",
+    "Give a long reference page a sticky outline with a type-ahead jump for symbols",
+    "Support a single-letter shortcut to the jump dialog and show it in the field"
+  ],
+  "implementation": [
+    "Metadata strip: label-value pairs separated by 1px bars, wrap on narrow screens",
+    "Outline: 32px pitch, active top-level item with grey fill, small caret for expandable groups",
+    "Jump dialog: focused input, scrolling list, first row selected, Close button",
+    "Provide a true dark theme that swaps the band to a mid-grey"
+  ],
+  "doNotCopy": [
+    "Teal bar plus Go logo and gopher mascot, which are Go project identity",
+    "Cookie bar fixed over the reading area on first load"
+  ],
+  "limitations": [
+    "Substitute entry: the requested npm package page showed a bot check (HTTP 403, title 'Just a moment...') on both desktop and mobile, so it was not worked around and no npm capture exists",
+    "Pages about a Go module differ from npm pages in metadata and structure, so this does not show npm-specific UI such as install tabs, download charts or dependency lists",
+    "Only the top of the page and one dialog were captured; the API reference body was not"
+  ],
+  "confidence": "high",
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated visit, computed styles and element boxes read from the DOM",
+    "rightsHolder": "Google LLC and the Go project contributors",
+    "license": "All rights reserved for site design; Go site content has its own licence terms and was not checked",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}

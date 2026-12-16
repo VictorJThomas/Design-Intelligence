@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "ai-in-design-report",
+  "name": "AI in Design Report 2026 (live site)",
+  "source": "Designer Fund / Foundation Capital",
+  "url": "https://stateofaidesign.com/",
+  "evidenceType": "publication",
+  "productCategory": "Research report microsite (design and AI survey)",
+  "directions": [
+    "editorial",
+    "expressive"
+  ],
+  "patterns": [
+    "hero",
+    "article",
+    "landing-section",
+    "gallery",
+    "footer",
+    "typography-system"
+  ],
+  "tags": [
+    "scroll-hero",
+    "black-title-block",
+    "labelled-image-collage",
+    "mono-eyebrows",
+    "chapter-color-blocks",
+    "tight-tracking",
+    "oversized-wordmark-footer",
+    "hairline-rules",
+    "split-quote"
+  ],
+  "summary": "Report microsite opened by a black title block on a collage of photographic flower renders and labelled image tiles; the block grows from a square to a wide banner as the page scrolls. Chapters follow as flat colour blocks (white, sage, orange) with a narrow text column and mono eyebrows over hairline rules.",
+  "visual": {
+    "composition": "The top screen is a full-bleed collage: an inverted-colour photograph of flowers in lilac, coral and grey, overlaid with rectangular crops that carry small mono labels naming professions (Head of Design, Brand Designer, Founder and so on). A black rectangle with the white 'Ai in Design 2026' title sits dead centre, with 2026 pushed to its bottom-right corner.",
+    "hierarchy": "The black title block is the only solid-black mass over a busy image, so it wins by contrast. After the hero the hierarchy is carried by one scale step: 50px statement lines, then 40px chapter titles, then 16px body, with mono uppercase eyebrows (about 11-12px) acting as section labels above hairline rules.",
+    "layout": "Mostly a two-column grid with the left half of the page empty: partners row and statement hug the left margin at x=16, while chapter bodies start at the page midpoint x=603 in a 454px column. The quote band splits the page 587px black with portrait and 838px sage with the quote. A seven-column logo row uses 200px cells.",
+    "spacing": "Spacing is extreme and uneven by design: about 250px between the statement headline and the next content, another gap of about 700px of white after the statement, and about 150px between chapter body and the contents list in the orange chapter. The empty space is the pacing device, though in the capture it also contains unrevealed content.",
+    "typography": "A single grotesque in Medium and Regular. Display lines are set solid (line-height equals font-size, 1.0) at -0.04em tracking: 120px/114px/-7.2px for the h1 wordmark, 80px/76px/-4.8px for h2 and 50px/50px/-2px for statements. Body is 16px on 22.4px at -0.01em. Labels use a monospace in uppercase with wide tracking.",
+    "color": "Hero imagery is posterised lilac (#CDABFE region), coral-orange and desaturated grey-green; black title block. Chapters use flat colour fields: white, sage (about #D2DBD2) and a saturated orange (about #FF7043). Text is pure black everywhere, rules are 1px black. Closing section is black with a white wordmark and an orange submit button.",
+    "surfaces": "Almost no surface effects: colour fields have square corners, tiles have 1px white keylines, the quote portrait is an unframed crop. There are no shadows or radii. Video case-study cards use a 3px lilac underline under each image.",
+    "icons": "Few: a play button over the video poster, an arrow in the black CTA bar, a quote mark glyph. Partner marks are black monochrome logos in a row."
+  },
+  "interaction": {
+    "observed": [
+      "Across the 0px and 3600px scroll captures the hero title block morphs from a tall square to a wide banner and the collage changes from grey to lilac and coral, meaning the hero is scroll- or time-driven",
+      "A black full-width bar with an arrow acts as the chapter link ('Read the Tools Chapter')",
+      "Footer counters read 0, 0+, 0+, so they count up on view"
+    ],
+    "notObserved": [
+      "The scroll mechanism (pinned section, wheel hijack or timer) was not identified, since wheel input moved the page in the capture tool only partly",
+      "Video playback, chapter pages and the email form were not used",
+      "Hover states were not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390px the black block stays a near-square at about 358px with title top-left and 2026 bottom-right, and the collage is rearranged into tall coloured crops around it. Desktop mono labels are not visible at that size."
+  },
+  "accessibility": [
+    "Black on orange (about #FF7043) is about 7:1, fine; black on lilac and sage is high contrast",
+    "-0.04em tracking on 50px and larger is acceptable, but the same tight setting on 16px body (-0.01em) is mild; sub-16px mono labels at 11-12px are small",
+    "Scroll-driven transformation of the hero and empty scroll runs need a reduced-motion fallback and a reachable content order",
+    "Large unrevealed white gaps (around 700px) look broken when JavaScript or animation is delayed"
+  ],
+  "principles": [
+    "Set display type solid (line-height 1.0) with -0.04em tracking so a headline becomes a block that can be cropped and stacked",
+    "Use a hard black rectangle as the title plate over a busy photographic field",
+    "Give every chapter its own flat colour field and keep the narrow 454px text column in the same place",
+    "Use mono uppercase eyebrows above hairline rules as navigational labels, so editorial structure survives without bold type"
+  ],
+  "implementation": [
+    "Display: 120/114/-0.06em, 80/76/-0.06em, 50/50/-0.04em; weight 500 only",
+    "Chapter body: 16px/1.4, max-width 454px, starting at 50% of the viewport",
+    "Eyebrow: mono 11-12px uppercase, 0.05em tracking, 1px black rule above",
+    "Colour fields: solid #FFFFFF, #D2DBD2 and #FF7043 chapter backgrounds with black text only"
+  ],
+  "doNotCopy": [
+    "Empty gaps of 700px or more without a loading or scroll cue: users will think the page is broken",
+    "Scroll-driven title morph in a context where users must find information quickly",
+    "The flower-render collage and profession labels: they are the report's identity and contain real photography"
+  ],
+  "limitations": [
+    "Publication site: a promotional report and survey summary, not product UI",
+    "The report text describes the site as unifying editorial charts, chapters and motion and gives a score of 7.4/10; no charts were seen in the captured page (only chapters, video case studies, counters and a collage) and the score was not verified; the awwwards page was used only to find the live address",
+    "Scroll-driven hero state differs between captures (default screenshot shows a square block, the 3600px capture a banner) so it is time or scroll dependent",
+    "The full-page capture includes about 1,700px of blank bands where content was unrevealed; chapter detail below the orange section was not inspected",
+    "The mono label face and uppercase transform are judged from pixels; the DOM probe did not return them"
+  ],
+  "confidence": "medium",
+  "captureDate": "2026-12-16",
+  "captures": [
+    {
+      "path": "references/captures/ai-in-design-report/desktop-light-default.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:11.767Z",
+      "sha256": "fdc5e028850994252c404d44e024476253a6ab041a311a2adcdabb6a30efbe27"
+    },
+    {
+      "path": "references/captures/ai-in-design-report/mobile-light-default.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-16T13:29:15.188Z",
+      "sha256": "767f475a2badcd864b28b603b563b5021f8892633bf6d6c21fc6660ddb553d42"
+    },
+    {
+      "path": "references/captures/ai-in-design-report/desktop-light-full.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": true,
+      "colorScheme": "light",
+      "state": "full",
+      "capturedAt": "2026-12-16T13:29:22.276Z",
+      "sha256": "36e8d575961dcb0c206cfc1d1dd30fa050b05e874a987a932bab913c22e59fa5"
+    },
+    {
+      "path": "references/captures/ai-in-design-report/desktop-light-scroll-1800.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-1800",
+      "capturedAt": "2026-12-16T13:29:28.374Z",
+      "sha256": "dbe3da7f0e0fea7695df9cd049e3aa77a5009d53e3c99601eeffee4ab0cadbe6"
+    },
+    {
+      "path": "references/captures/ai-in-design-report/desktop-light-scroll-3600.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-3600",
+      "capturedAt": "2026-12-16T13:29:43.211Z",
+      "sha256": "557a03a996d79e466323dafe06c0ef2e0027fbbcf4ff50edb4816177cb567825"
+    },
+    {
+      "path": "references/captures/ai-in-design-report/desktop-light-scroll-6000.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "scroll-6000",
+      "capturedAt": "2026-12-16T13:29:49.639Z",
+      "sha256": "49058a29935f5ebe71d3d21cde8041578d45684d2eabfb5bbf265ec95d9200f3"
+    }
+  ],
+  "measured": [
+    {
+      "target": "h1",
+      "property": "font-family",
+      "value": "\"Beausite Classic Medium\", \"Beausite Classic Medium Placeholder\", sans-serif"
+    },
+    {
+      "target": "h1",
+      "property": "font-size",
+      "value": "120px"
+    },
+    {
+      "target": "h1",
+      "property": "font-weight",
+      "value": "500"
+    },
+    {
+      "target": "h1",
+      "property": "line-height",
+      "value": "114px"
+    },
+    {
+      "target": "h1",
+      "property": "letter-spacing",
+      "value": "-7.2px"
+    },
+    {
+      "target": "h2",
+      "property": "font-size",
+      "value": "80px"
+    },
+    {
+      "target": "h2",
+      "property": "line-height",
+      "value": "76px"
+    },
+    {
+      "target": "h2",
+      "property": "letter-spacing",
+      "value": "-4.8px"
+    },
+    {
+      "target": "h3",
+      "property": "font-size",
+      "value": "26px"
+    },
+    {
+      "target": "h3",
+      "property": "line-height",
+      "value": "36.4px"
+    },
+    {
+      "target": "h3",
+      "property": "letter-spacing",
+      "value": "-1.04px"
+    },
+    {
+      "target": "p",
+      "property": "font-size",
+      "value": "18px"
+    },
+    {
+      "target": "p",
+      "property": "line-height",
+      "value": "18px"
+    },
+    {
+      "target": "p",
+      "property": "letter-spacing",
+      "value": "-0.54px"
+    },
+    {
+      "target": "chapter statement h1 'In 2025, designers...'",
+      "property": "font-size / line-height / tracking",
+      "value": "50px / 50px (1.0) / -2px (-0.04em), weight 500, measure about 806px"
+    },
+    {
+      "target": "pull quote h4",
+      "property": "font-size / line-height / tracking",
+      "value": "50px / 50px / -2px, weight 500, in an 790px sage panel"
+    },
+    {
+      "target": "chapter title 'The great toolstack shakeup'",
+      "property": "font-size / line-height / tracking",
+      "value": "40px / 44px / -1.6px (-0.04em), weight 500"
+    },
+    {
+      "target": "chapter body p",
+      "property": "font-size / line-height / tracking / width",
+      "value": "16px / 22.4px (1.4) / -0.16px / 454px (about 55 characters per line)"
+    }
+  ],
+  "provenance": {
+    "capturedBy": "reference-capture tool",
+    "method": "Headless Chromium, unauthenticated, computed styles read from the DOM",
+    "rightsHolder": "Designer Fund / Foundation Capital",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "reviewed",
+    "reviewedBy": "orchestrator",
+    "notes": "Summary compared with the first capture. Measurements not repeated."
+  }
+}
