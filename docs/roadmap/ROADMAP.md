@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 Foundation | Architecture, schemas, decisions, workspace | Done |
 | 2 Knowledge | Research import, 69 sourced entries, errata on the original report | Done |
-| 3 References | Capture tool, 45 analysed references | Done, see task 4 for review depth |
+| 3 References | Capture tool, 45 analysed references | Done, see "Re-measure reference entries" in TASKS.md for review depth |
 | 4 Directions and tokens | Four directions, three token layers, contrast checks | Done |
 | 5 Components | 21 components with contracts, stories and tests | Done |
 | 6 Patterns | 14 patterns | Done |
