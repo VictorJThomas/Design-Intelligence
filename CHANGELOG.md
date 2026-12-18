@@ -12,3 +12,4 @@ Before 1.0.0, a minor version may break things and says so here. Renaming or rem
 - 21 components and 14 patterns, each with a machine-readable contract.
 - 45 analysed references and 69 knowledge entries.
 - The `di` query tool, the Claude Code plugin and the studio.
+- The `prototype` skill: up to three takes on a new component or pattern to choose from, run automatically by the create skills.

@@ -8,12 +8,13 @@ argument-hint: "<component and purpose>"
 
 1. Read the project's `DESIGN.md`.
 2. Look for an existing answer: the project's own components, then `di component`. Extending or composing beats creating. If one fits, use it and stop here.
-3. `di search <what it does> --type reference --direction <id>`, then `di show` the best one or two.
-4. `di direction <id>` for adaptation rules and `di tokens` for utilities.
-5. Write the contract first: purpose, when not to use it, props, states, keyboard, ARIA. In the library this is `<id>.contract.json`; elsewhere keep it in the component's doc comment.
-6. Implement on existing primitives. Cover default, hover, active, focus-visible, selected, unavailable with a reason, loading and error, or note why one does not apply.
-7. Test behaviour by role and keyboard. Add a story or example in the project's format.
-8. Verify: type check, tests, `di lint <path>`, then look at it rendered at 390 and 1440 px, light and dark.
-9. Report what was reused, what deviates from the direction and why, and what is unresolved.
+3. For a new component, run the prototype skill and wait for the user's choice. Skip this for a change to an existing component, when a take is already chosen, or when the user says to skip it.
+4. `di search <what it does> --type reference --direction <id>`, then `di show` the best one or two.
+5. `di direction <id>` for adaptation rules and `di tokens` for utilities.
+6. Write the contract first: purpose, when not to use it, props, states, keyboard, ARIA. In the library this is `<id>.contract.json`; elsewhere keep it in the component's doc comment.
+7. Implement on existing primitives. Cover default, hover, active, focus-visible, selected, unavailable with a reason, loading and error, or note why one does not apply.
+8. Test behaviour by role and keyboard. Add a story or example in the project's format.
+9. Verify: type check, tests, `di lint <path>`, then look at it rendered at 390 and 1440 px, light and dark.
+10. Report what was reused, what deviates from the direction and why, and what is unresolved.
 
 In the library, also export it from `packages/ui/src/index.ts` and run `pnpm content:build && pnpm lint:contracts`.

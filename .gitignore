@@ -13,3 +13,5 @@ references/captures/
 knowledge/research/private/
 tooling/visual-qa/.output/
 release/
+# Throwaway takes from the prototype skill
+apps/storybook/prototypes/
