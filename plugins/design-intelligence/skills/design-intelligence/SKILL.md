@@ -11,6 +11,7 @@ description: Looks up analysed references, design directions, component contract
 2. `di recommend <task in a few words> --direction <id>`
 3. `di show <id>` for the pattern, and for the one or two references you will rely on.
 4. `di component <id>` for each component you use, and `di tokens` for the utility names.
+5. When the work arranges several regions or items, `di show layout-rules` before the first layout CSS.
 
 Other design skills may add craft advice. In a project that uses `@di/*`, the component contracts and DESIGN.md decide.
 

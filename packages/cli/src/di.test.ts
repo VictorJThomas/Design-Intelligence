@@ -36,6 +36,20 @@ test("recommend returns patterns, components, references and rules", () => {
   assert.ok(r.components.includes("table"));
 });
 
+test("recommend keeps layout entries out of knowledge and lists them separately", () => {
+  const r = json("recommend", "dashboard with sidebar and metric cards");
+  const isLayout = (i: { meta: string }) => /^layout(-pattern)?,/.test(i.meta);
+  assert.equal(r.knowledge.length, 5);
+  assert.ok(!r.knowledge.some(isLayout));
+  assert.ok(r.layout.length >= 1 && r.layout.length <= 3);
+  assert.ok(r.layout.every(isLayout));
+  assert.ok(!r.layout.some((i: { id: string }) => i.id === "layout-rules"));
+  for (const key of ["direction", "patterns", "components", "references"]) assert.ok(key in r, key);
+  const text = di("recommend", "dashboard with sidebar and metric cards").stdout;
+  assert.match(text, /## Rules and knowledge[\s\S]*## Layout\n/);
+  assert.match(text, /Before writing layout code: di show layout-rules\.$/m);
+});
+
 test("an unknown direction or command fails with the valid options", () => {
   assert.match(di("recommend", "table", "--direction", "brutalist").stderr, /Available: .*quiet/);
   assert.equal(di("nonsense").status, 1);

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-panel</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--pad:1rem;--list-w:16rem;--insp-w:18rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.btn{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:0 .875rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.muted{color:var(--muted)}.wrap-any{overflow-wrap:anywhere}
+
+/* --- the pattern: three panes, one at a time below 768 --- */
+.mp{display:grid;grid-template-columns:minmax(0,1fr)}
+.pane{min-inline-size:0;background:var(--surface);border:1px solid var(--line)}
+.mp[data-pane=list] .detail,.mp[data-pane=list] .insp,.mp[data-pane=detail] .list{display:none}
+@media (min-width:768px){
+  .mp{block-size:100dvh;grid-template-columns:var(--list-w) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"list detail" "list insp"}
+  .mp[data-pane] .pane{display:block}
+  .list{grid-area:list}.detail{grid-area:detail}.insp{grid-area:insp;max-block-size:12rem}
+  .list,.detail,.insp{overflow:auto}
+  .back{display:none}
+}
+@media (min-width:1280px){
+  .mp{grid-template-columns:var(--list-w) minmax(0,1fr) var(--insp-w);grid-template-rows:minmax(0,1fr);grid-template-areas:"list detail insp"}
+  .insp{max-block-size:none}
+}
+@media (min-width:768px) and (max-height:37.5rem){.mp{block-size:auto}.list,.detail,.insp{overflow:visible;max-block-size:none}}
+
+/* --- pane content --- */
+.pane>h2,.pane>header{padding:var(--pad);border-block-end:1px solid var(--line)}
+.pane>header{display:flex;align-items:center;gap:.75rem}
+.pane h2{font-size:.9375rem}
+.items button{display:grid;gap:.125rem;inline-size:100%;padding:.625rem var(--pad);border:0;border-block-end:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.items button[aria-current=true]{background:var(--sunken)}
+.items strong{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.body{padding:var(--pad);display:grid;gap:.75rem}
+.msg{padding:.75rem;border:1px solid var(--line);border-radius:var(--radius)}
+dl{display:grid;gap:.75rem;padding:var(--pad)}dt{font-size:.8125rem;color:var(--muted)}dd{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="mp" id="mp" data-pane="list">
+  <nav class="pane list" aria-label="Conversations" tabindex="0">
+    <h2>Conversations</h2>
+    <ul class="items" id="items"></ul>
+  </nav>
+  <main class="pane detail" aria-label="Conversation" tabindex="0">
+    <header><button class="btn back" type="button" id="back">← Conversations</button><h2 class="wrap-any" id="title">Refund for order #48213 was issued twice after the bank reversed the first attempt</h2></header>
+    <div class="body">
+      <p class="muted">Opened by Priya Raman · 3 messages</p>
+      <div class="msg"><p><strong>Priya Raman</strong></p><p>Hi, I was refunded twice for the same order. The bank statement shows two credits on the same day, one marked reversal. Reference: <span class="wrap-any">refund_re_3PqL2eAbCdEfGhIjKlMnOpQrStUvWxYz0123456789_attempt_2</span>.</p></div>
+      <div class="msg"><p><strong>Support</strong></p><p>Thanks for the detail. The first refund was reversed by the issuing bank and our system retried it. We are checking whether both settled.</p></div>
+      <div class="msg"><p><strong>Priya Raman</strong></p><p>Both settled on my side. Please advise whether I should return the extra amount.</p></div>
+      <div class="msg"><p><strong>Support</strong></p><p>Do not return anything yet. We will reconcile with the acquirer and reply within one business day with the exact steps, if any are needed.</p></div>
+      <div class="msg"><p><strong>Priya Raman</strong></p><p>Understood, thank you. I will wait for your message.</p></div>
+      <div class="msg"><p><strong>Support</strong></p><p>Noted. We have flagged the order and will update this thread.</p></div>
+      <div class="msg"><p><strong>Priya Raman</strong></p><p>Any update? The second credit is still on my statement and I would like to close this before month end.</p></div>
+      <div class="msg"><p><strong>Support</strong></p><p>The acquirer confirmed both credits settled. We are creating a debit adjustment of the duplicate amount, which will appear as a separate line labelled with the original refund reference. You do not need to do anything.</p></div>
+      <div class="msg"><p><strong>Priya Raman</strong></p><p>Great, thanks for the clear explanation.</p></div>
+      <div class="msg"><p><strong>Support</strong></p><p>Adjustment issued. Closing this conversation; reply to reopen it.</p></div>
+    </div>
+  </main>
+  <aside class="pane insp" aria-label="Conversation details" tabindex="0">
+    <h2>Details</h2>
+    <dl>
+      <div><dt>Status</dt><dd>Waiting on us</dd></div>
+      <div><dt>Assignee</dt><dd>—</dd></div>
+      <div><dt>Order</dt><dd>#48213</dd></div>
+      <div><dt>Payment</dt><dd>pi_3PqL2eAbCdEfGhIjKlMnOpQrStUvWxYz0123456789</dd></div>
+    </dl>
+  </aside>
+</div>
+<script>
+const subjects=[["Refund for order #48213 was issued twice after the bank reversed the first attempt","Priya Raman","2 h"],["Cannot update billing address","Jonas Weber","3 h"],["API key rotation question","","5 h"],["Invoice PDF is missing VAT number","Ines Costa","6 h"],["Payout delayed again","Maya Okafor","1 d"],["Webhook retries stopped","Li Wei","1 d"],["Dispute evidence upload fails on Safari","Tomás Ruiz","1 d"],["Change account owner","Amara N.","2 d"],["Statement descriptor too long","Hugo Martin","2 d"],["Test mode charges visible in live","Sofia Rossi","2 d"],["Request: export all payouts as CSV","Daniel K.","3 d"],["Two-factor reset","Nora Berg","3 d"],["Tax settings for Switzerland","Luca Ferri","4 d"],["Currency conversion fee unclear","Eva Novak","4 d"],["Chargeback outside window","Omar Haddad","5 d"],["Team seats limit","Yuki Tanaka","5 d"],["Card reader not pairing","Ben Carter","6 d"],["Sandbox reset","Ana Lima","6 d"]];
+const items=document.getElementById("items");
+items.innerHTML=subjects.map(([s,n,t],i)=>`<li><button type="button" aria-current="${i===0}"><strong>${s}</strong><span class="muted">${n||"Unknown sender"} · ${t}</span></button></li>`).join("");
+const mp=document.getElementById("mp");
+items.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;items.querySelectorAll("button").forEach(x=>x.setAttribute("aria-current",x===b));mp.dataset.pane="detail";document.getElementById("title").focus?.()});
+document.getElementById("back").addEventListener("click",()=>{mp.dataset.pane="list"});
+
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s),vis=e=>R(e).width>0&&getComputedStyle(e).display!=="none";
+window.checks=(w)=>{
+  const out=[],list=$(".list"),detail=$(".detail"),insp=$(".insp"),mp=$("#mp");
+  const panes=[list,detail,insp].filter(vis);
+  const cols=new Set(panes.map(p=>Math.round(R(p).left))).size;
+  const want=w>=1280?3:w>=768?2:1;
+  out.push({name:"visible columns: 1 below 768, 2 to 1279, 3 from 1280",pass:cols===want,detail:`${cols} at ${w}`});
+  out.push({name:"DOM order is list, detail, inspector",pass:!!(list.compareDocumentPosition(detail)&4)&&!!(detail.compareDocumentPosition(insp)&4)});
+  if(w<768){
+    out.push({name:"below 768 only the list shows first",pass:vis(list)&&!vis(detail)&&!vis(insp)});
+    $("#items button:nth-child(1)").click();
+    out.push({name:"choosing an item shows the detail (and inspector under it), hides the list",pass:!vis(list)&&vis(detail)&&vis(insp)&&R(insp).top>=R(detail).bottom-1&&vis($("#back"))});
+    $("#back").click();
+    out.push({name:"back control returns to the list",pass:vis(list)&&!vis(detail)});
+  } else {
+    out.push({name:"each pane fits the viewport and scrolls on its own",pass:[list,detail].every(p=>R(p).bottom<=innerHeight+1&&p.scrollHeight>p.clientHeight&&getComputedStyle(p).overflowY=="auto")&&R(insp).bottom<=innerHeight+1&&document.documentElement.scrollHeight<=innerHeight+1,detail:[list,detail,insp].map(p=>`${Math.round(R(p).height)}/${p.scrollHeight}`).join(" ")});
+    out.push({name:"scrolling panes are focusable and named",pass:[list,detail,insp].every(p=>p.tabIndex===0&&p.getAttribute("aria-label"))});
+    out.push({name:w>=1280?"inspector sits beside the detail":"inspector sits under the detail",pass:w>=1280?R(insp).left>=R(detail).right-1&&Math.abs(R(insp).top-R(detail).top)<=1:R(insp).top>=R(detail).bottom-1&&Math.abs(R(insp).left-R(detail).left)<=1});
+    out.push({name:"list is 16rem; inspector 18rem from 1280",pass:Math.abs(R(list).width-256)<=1&&(w<1280||Math.abs(R(insp).width-288)<=1)});
+    out.push({name:"back control is hidden when the list is visible",pass:!vis($("#back"))});
+  }
+  out.push({name:"long title and unbroken ids stay inside the detail and inspector",pass:[detail,insp].every(p=>vis(p)?p.scrollWidth<=p.clientWidth+1:true)});
+  return out;
+};
+</script>
+</body>
+</html>

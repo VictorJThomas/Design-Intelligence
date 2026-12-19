@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full bleed</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--gutter:1.25rem;--measure:40rem;--band:#e5e7eb;--scrim:#111827;--scrim-ink:#f9fafb}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff;--band:#262626}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p,figure{margin:0}
+.wrap-any{overflow-wrap:anywhere}
+
+/* --- the pattern: a three-track page; bands take the full span --- */
+.page{display:grid;grid-template-columns:[full-start] minmax(var(--gutter),1fr) [content-start] minmax(0,var(--measure)) [content-end] minmax(var(--gutter),1fr) [full-end];row-gap:1.25rem}
+.page>*{grid-column:content}
+.page>.bleed{grid-column:full}
+.band{display:grid;grid-template-columns:subgrid;row-gap:1rem;padding-block:2.5rem;background:var(--band)}
+.band>*{grid-column:content}
+
+/* demo */
+.page>h1{margin-block-start:2.5rem;font-size:clamp(1.75rem,1.2rem + 2vw,2.75rem);line-height:1.1;overflow-wrap:anywhere}
+.hero{position:relative;display:grid;min-block-size:22rem;background:linear-gradient(120deg,#334155,#64748b 55%,#94a3b8)}
+.hero figcaption{align-self:end;justify-self:start;max-inline-size:min(34rem,100%);padding:.75rem var(--gutter);background:var(--scrim);color:var(--scrim-ink);font-size:.9375rem}
+.hero svg{position:absolute;inset:0;inline-size:100%;block-size:100%}
+.page>:last-child{margin-block-end:3rem}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Notes from the night shift: forty hours inside a regional_clearing_house_operations_center</h1>
+  <p>The first thing you notice is that nobody is in a hurry. Payments arrive in waves, the screens stay green, and the work is mostly waiting for the one that is not.</p>
+  <figure class="bleed hero">
+    <svg role="img" aria-label="Abstract grey landscape standing in for a wide photograph of the operations floor" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 30 L20 18 L40 26 L65 10 L100 28 L100 40 L0 40Z" fill="#0f172a" opacity=".35"/></svg>
+    <figcaption>The operations floor at 03:00. Photograph: Mara Ellison.</figcaption>
+  </figure>
+  <p>By 03:00 the floor holds six people and one very large kettle. Each of them owns a queue, and each queue has a name that only makes sense to the person who owns it.</p>
+  <section class="bleed band" aria-labelledby="b1">
+    <h2 id="b1">What the night shift actually does</h2>
+    <p>Mostly it watches for the exception: the transfer that is neither accepted nor rejected, the file that arrives complete but short by one record, the counterparty whose system answers in the wrong order.</p>
+    <p>Reference batch: <span class="wrap-any">CLR-2026-09-30-0300-EUR-SEPA-INST-RETRY-QUEUE-OVERFLOW-0001</span></p>
+  </section>
+  <p>The handover note at 06:00 is one page. It is the only document anyone reads end to end.</p>
+  <figure class="bleed hero" style="min-block-size:14rem">
+    <svg role="img" aria-label="Flat grey band standing in for a second photograph, without a caption" viewBox="0 0 100 40" preserveAspectRatio="none"><rect width="100" height="40" fill="#1f2937" opacity=".25"/></svg>
+  </figure>
+  <p>Last paragraph, back in the column.</p>
+</main>
+<script>
+const R=e=>e.getBoundingClientRect(),$$=s=>[...document.querySelectorAll(s)];
+const parse=c=>c.match(/[\d.]+/g).slice(0,3).map(Number);
+const lum=c=>{const [r,g,b]=parse(c).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+window.checks=(w)=>{
+  const out=[],cw=document.documentElement.clientWidth,bleeds=$$(".bleed"),text=$$(".page>p,.page>h1,.band>*");
+  out.push({name:"every bleed element touches both viewport edges",pass:bleeds.every(b=>Math.abs(R(b).left)<=.5&&Math.abs(R(b).right-cw)<=.5),detail:bleeds.map(b=>`${R(b).left}..${R(b).right}`).join(" ")+` of ${cw}`});
+  const lefts=new Set(text.map(e=>Math.round(R(e).left)));
+  out.push({name:"text inside bands and outside shares one left edge",pass:lefts.size===1,detail:[...lefts].join(",")});
+  const probe=document.createElement("p");probe.style.cssText="position:absolute;visibility:hidden;margin:0;inline-size:40rem";document.body.append(probe);const m=R(probe).width;probe.remove();
+  out.push({name:"text never exceeds the 40rem measure, even at 1920",pass:text.every(e=>R(e).width<=m+1),detail:`${Math.max(...text.map(e=>R(e).width))} vs ${m}`});
+  out.push({name:"text keeps at least the gutter (20px) from the edge",pass:text.every(e=>R(e).left>=19.5&&R(e).right<=cw-19.5)});
+  const cap=document.querySelector(".hero figcaption"),hero=cap.closest(".hero");
+  const bg=getComputedStyle(cap).backgroundColor,fg=getComputedStyle(cap).color,[a,b]=[lum(bg),lum(fg)].sort((x,y)=>y-x),ratio=(a+.05)/(b+.05);
+  out.push({name:"text on the image sits on an opaque panel with contrast >= 4.5:1",pass:ratio>=4.5&&!/rgba\(.*,\s*0?\.\d+\)/.test(bg),detail:ratio.toFixed(1)});
+  out.push({name:"image has a text alternative",pass:$$(".hero svg").every(s=>s.getAttribute("role")==="img"&&s.getAttribute("aria-label").length>10)});
+  out.push({name:"caption stays inside the image",pass:R(cap).right<=R(hero).right+.5&&R(cap).bottom<=R(hero).bottom+.5&&cap.scrollWidth<=cap.clientWidth+1});
+  out.push({name:"band children come back to the content column (subgrid)",pass:R($$(".band>p")[0]).left===R($$(".page>p")[0]).left});
+  out.push({name:"unbroken reference wraps inside the column",pass:(e=>e.scrollWidth<=e.clientWidth+1&&R(e).right<=cw-19)(document.querySelector(".band .wrap-any"))});
+  return out;
+};
+</script>
+</body>
+</html>

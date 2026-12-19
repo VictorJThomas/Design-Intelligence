@@ -56,7 +56,7 @@ export function ReferencesPage() {
                   <img src={captureUrl(r.captures[0].path)} alt="" loading="lazy" className="mb-3 aspect-[16/10] w-full rounded-card border border-subtle object-cover object-top" />
                 )}
                 <span className="block text-title group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{r.name}</span>
-                <span className={`line-clamp-2 text-secondary ${showCaptures ? "mt-1" : ""}`}>{r.summary}</span>
+                <span className={`line-clamp-2 self-start text-secondary ${showCaptures ? "mt-1" : ""}`}>{r.summary}</span>
                 <span className={showCaptures ? "mt-2 block" : "md:justify-self-end"}><Badge tone={EVIDENCE[r.evidenceType].tone}>{EVIDENCE[r.evidenceType].label}</Badge></span>
               </Link>
             </li>

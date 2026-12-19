@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-form-grouped</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#a1a1a8;--accent:#1f4fd8;--on-accent:#fff;--danger:#b3261e;--ctl:2.5rem}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#6b6b73;--accent:#8fb0ff;--on-accent:#10151f;--danger:#ff9a90}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+.page{padding:1rem;max-inline-size:60rem;margin-inline:auto}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 1rem;overflow-wrap:anywhere}
+
+/* Structure */
+.form{container:form / inline-size}
+.form form{display:grid;gap:1.5rem}
+fieldset{border:0;margin:0;padding:0;min-inline-size:0}
+legend{font-weight:600;padding:0;margin-block-end:.75rem;overflow-wrap:anywhere}
+.fields{display:grid;grid-template-columns:minmax(0,1fr);column-gap:1rem;row-gap:1rem}
+.field{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;min-inline-size:0}
+.field > label{display:block;align-self:end;font-weight:500;margin-block-end:.25rem;overflow-wrap:anywhere}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:.875rem}
+.field input,.field select{inline-size:100%;min-inline-size:0;block-size:var(--ctl);font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding-inline:.75rem}
+.msg{margin-block-start:.25rem;font-size:.875rem;color:var(--danger);overflow-wrap:anywhere}
+.msg:empty{margin:0}
+.field[data-invalid] input{border-color:var(--danger);border-width:2px}
+@container form (inline-size >= 40rem){
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.wide{grid-column:1 / -1}
+}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{min-block-size:var(--ctl);padding-inline:1rem;font:inherit;font-weight:600;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.summary{border:2px solid var(--danger);border-radius:6px;padding:.75rem 1rem}
+.summary h2{font-size:1rem;margin:0 0 .5rem}
+.summary ul{margin:0;padding-inline-start:1.25rem}
+.summary a{color:inherit;overflow-wrap:anywhere}
+.check{display:flex;gap:.5rem;align-items:flex-start}
+.check input{inline-size:1.25rem;block-size:1.25rem;margin-block-start:.2rem;flex:none}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Create a billing account</h1>
+<div class="form">
+<form novalidate aria-labelledby="t">
+  <div class="summary" role="alert" id="summary" tabindex="-1">
+    <h2 id="t">2 problems to fix</h2>
+    <ul>
+      <li><a href="#email">Email: enter an address like name@example.com</a></li>
+      <li><a href="#card">Name on card: this field is required</a></li>
+    </ul>
+  </div>
+
+  <fieldset>
+    <legend>Account</legend>
+    <div class="fields">
+      <div class="field wide" data-invalid>
+        <label for="email">Email address <span class="hint">We send receipts here.</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-invalid="true" aria-describedby="email-m" value="finance-operations-department.accounts-payable@subsidiary-holdings-international.example.com">
+        <div class="msg" id="email-m">Enter an address like name@example.com. This one has no top-level domain we accept.</div>
+      </div>
+      <div class="field">
+        <label for="first">First name</label>
+        <input id="first" name="first" autocomplete="given-name" value="Maria">
+        <div class="msg" id="first-m"></div>
+      </div>
+      <div class="field">
+        <label for="last">Last name or family name, as it appears on your passport <span class="hint">Include every part.</span></label>
+        <input id="last" name="last" autocomplete="family-name" value="Fernández de la Vega y Ortiz">
+        <div class="msg" id="last-m"></div>
+      </div>
+      <div class="wide" style="grid-column:1/-1"><label class="check"><input type="checkbox" id="biz" checked aria-controls="company"> I am buying for a company</label></div>
+      <div class="field wide" id="company">
+        <label for="co">Company name</label>
+        <input id="co" name="co" autocomplete="organization" value="Wolfeschlegelsteinhausenbergerdorff Logistics GmbH">
+        <div class="msg" id="co-m"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Billing address</legend>
+    <div class="fields">
+      <div class="field wide">
+        <label for="street">Street address</label>
+        <input id="street" name="street" autocomplete="street-address" value="Calle del Doctor Fleming 14, 3.º B">
+        <div class="msg" id="street-m"></div>
+      </div>
+      <div class="field">
+        <label for="city">City</label>
+        <input id="city" name="city" autocomplete="address-level2" value="Santiago de Compostela">
+        <div class="msg" id="city-m"></div>
+      </div>
+      <div class="field">
+        <label for="zip">Postal code</label>
+        <input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" value="15701">
+        <div class="msg" id="zip-m"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Payment</legend>
+    <div class="fields">
+      <div class="field wide" data-invalid>
+        <label for="card">Name on card</label>
+        <input id="card" name="card" autocomplete="cc-name" aria-invalid="true" aria-describedby="card-m">
+        <div class="msg" id="card-m">This field is required.</div>
+      </div>
+      <div class="field">
+        <label for="num">Card number</label>
+        <input id="num" name="num" autocomplete="cc-number" inputmode="numeric" value="4242 4242 4242 4242">
+        <div class="msg" id="num-m"></div>
+      </div>
+      <div class="field">
+        <label for="exp">Expiry <span class="hint">MM / YY</span></label>
+        <input id="exp" name="exp" autocomplete="cc-exp" value="09 / 29">
+        <div class="msg" id="exp-m"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button class="btn primary" type="submit">Create account and pay $1,240.00</button>
+    <button class="btn" type="button">Save draft</button>
+  </div>
+</form>
+</div>
+</main>
+<script>
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+document.getElementById('biz').addEventListener('change',e=>{document.getElementById('company').hidden=!e.target.checked});
+window.checks=(width)=>{
+  const out=[];const form=document.querySelector('.form');const fw=R(form).width;
+  // 1 columns follow the container
+  const cols=getComputedStyle(q('.fields')[0]).gridTemplateColumns.split(' ').length;
+  const want=fw>=640?2:1;
+  out.push({name:'columns follow container width',pass:cols===want,detail:`container ${Math.round(fw)}px, ${cols} columns, want ${want}`});
+  // 2 aligned control tops within a visual row, and aligned edges per column
+  let bad=[];
+  for(const g of q('.fields')){
+    const fs=q('.field',g).filter(f=>!f.hidden);
+    const rows=new Map();
+    for(const f of fs){const k=Math.round(R(f).top);(rows.get(k)||rows.set(k,[]).get(k)).push(f)}
+    for(const [,r] of rows){const tops=r.map(f=>Math.round(R(f.querySelector('input')).top));if(Math.max(...tops)-Math.min(...tops)>1)bad.push(r.map(f=>f.querySelector('input').id).join('+'))}
+    const lefts=new Set(fs.map(f=>Math.round(R(f.querySelector('input')).left)));
+    if(lefts.size>cols)bad.push('edges '+[...lefts]);
+  }
+  out.push({name:'control tops and left edges align',pass:!bad.length,detail:bad.join('; ')});
+  // 3 label adjacent to its own field
+  bad=[];
+  for(const f of q('.field')){if(f.hidden)continue;const l=f.querySelector('label'),i=f.querySelector('input');const rg=document.createRange();rg.selectNodeContents(l);const d=R(i).top-rg.getBoundingClientRect().bottom;
+    const m=f.nextElementSibling;let next=Infinity;if(m&&m.querySelector&&m.querySelector('label'))next=R(m.querySelector('label')).top-R(i).bottom;
+    if(d<0||d>8||(next<Infinity&&next>0&&d>=next))bad.push(i.id+' '+Math.round(d))}
+  out.push({name:'label sits directly above its control',pass:!bad.length,detail:bad.join('; ')});
+  // 4 error text is next to its field and linked
+  bad=[];
+  for(const i of q('input[aria-invalid=true]')){const m=document.getElementById(i.getAttribute('aria-describedby'));if(!m||!m.textContent.trim()||R(m).top<R(i).bottom-1||R(m).top-R(i).bottom>12)bad.push(i.id)}
+  out.push({name:'errors are linked and directly below',pass:!bad.length&&q('input[aria-invalid=true]').length>0,detail:bad.join(',')});
+  // 5 no clipped text, no overflow past the form
+  bad=q('label,legend,.msg,.btn,input').filter(e=>(e.tagName!=='INPUT'&&e.scrollWidth>e.clientWidth+1)||R(e).right>R(form).right+1).map(e=>e.id||e.className||e.tagName);
+  out.push({name:'nothing clipped or past the form edge',pass:!bad.length,detail:bad.join(',')});
+  // 6 targets
+  bad=q('input,button,select').filter(e=>e.type!=='checkbox'&&(R(e).height<24||R(e).width<24)).map(e=>e.id||e.textContent);
+  out.push({name:'targets at least 24px',pass:!bad.length,detail:bad.join(',')});
+  // 7 DOM order: summary, then fieldsets, actions last
+  const order=q('.summary,fieldset,.actions').map(e=>R(e).top);
+  out.push({name:'visual order equals source order',pass:order.every((v,i)=>!i||v>=order[i-1]),detail:order.join(',')});
+  // 8 text at 200%
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,b:q('input,.btn,label').filter(e=>R(e).right>R(form).right+1||R(e).left<R(form).left-1).length}));
+  out.push({name:'text at 200% does not overflow',pass:o.s<=o.c&&!o.b,detail:`scroll ${o.s}/${o.c}, outside ${o.b}`});
+  return out;
+};
+</script>
+</body>
+</html>

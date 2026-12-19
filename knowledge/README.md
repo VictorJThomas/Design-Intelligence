@@ -7,6 +7,7 @@ Structured, traceable design knowledge for designers and coding agents. Every fi
 - `principles/` - product principles (horizon recommendation), each with testable rules.
 - `trends/` - one file per trend, with horizon (observed, emerging, forecast) and stance.
 - `ux-patterns/`, `accessibility/`, `typography/`, `agentic-ux/` - applied guidance by topic.
+- `layout-composition/` - how interfaces are composed: guidance by topic (kind `layout`), a pattern catalog (kind `layout-pattern`, with a `layout` metadata object), case studies, and runnable `examples/*.html` checked by `pnpm layout:check`. Ids, files and rules are fixed in `docs/layout-composition/BRIEF.md`.
 - `product-case-studies/` - critical summaries of products. Figures may be superseded by first-hand entries in `references/entries/`.
 
 ## Frontmatter
@@ -18,10 +19,12 @@ Structured, traceable design knowledge for designers and coding agents. Every fi
   "updated": "YYYY-MM-DD" }
 ---
 ```
-Allowed values live in the schema. Read `research/taxonomy.md` before choosing horizon, stance or confidence.
+Kind `layout-pattern` also needs a `layout` object (category, models, responsive, references, library, example); no other kind may have one. Allowed values live in the schema. Read `research/taxonomy.md` before choosing horizon, stance or confidence.
 
 ## Body shape
 120-350 words: `## Claim`, `## Evidence`, `## Apply`, `## Limits`. Evidence names sources and what they say. Apply is imperative and testable with numbers. Limits says what is unknown and when the claim fails.
+
+Kinds `layout` (500-1,400 words: Claim, Concepts, Evidence, Examples, Mistakes, Apply, Limits) and `layout-pattern` (250-600 words plus code, eleven fixed headings) have longer bodies. `pnpm content:build` checks the headings are present and in order. Shapes, the evidence rules and the file list: `docs/layout-composition/BRIEF.md`.
 
 ## Adding a file
 1. Pick the folder by `kind`; name the file in kebab-case (numeric prefix only for ordered sets).

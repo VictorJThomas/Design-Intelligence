@@ -7,6 +7,7 @@ import { Facts, Page, Prose, TextLink } from "../parts/bits.tsx";
 const TITLES: Record<KnowledgeMeta["kind"], string> = {
   principle: "Principles", "ux-pattern": "UX patterns", accessibility: "Accessibility", typography: "Typography", "agentic-ux": "AI interaction",
   trend: "Trends", "case-study": "Case studies", "research-source": "Research sources",
+  layout: "Layout and composition", "layout-pattern": "Layout patterns",
 };
 const ORDER = KnowledgeKind.options.toSorted((a, b) => Object.keys(TITLES).indexOf(a) - Object.keys(TITLES).indexOf(b));
 const STANCE_TONE = { adopt: "success", "adopt-selectively": "info", experiment: "warning", avoid: "danger", "n/a": "neutral" } as const;
@@ -44,7 +45,7 @@ export default function KnowledgePage() {
               <li key={k.id} className="border-t border-subtle">
                 <Link to={`/knowledge/${k.id}`} className="focus-ring group grid gap-x-8 gap-y-1 rounded-item py-3 md:grid-cols-[18rem_1fr_auto]">
                   <span className="font-medium group-hover:underline">{k.title}</span>
-                  <span className="line-clamp-2 text-secondary">{k.summary}</span>
+                  <span className="line-clamp-2 self-start text-secondary">{k.summary}</span>
                   <span className="md:w-32 md:text-right">{k.stance !== "n/a" && <Badge tone={STANCE_TONE[k.stance]}>{humanize(k.stance)}</Badge>}</span>
                 </Link>
               </li>

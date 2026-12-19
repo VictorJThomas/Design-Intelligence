@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-overlap-layer</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#8a8a92;--accent:#1f4fd8;--on-accent:#fff;--ok:#0b6b3a;--scrim:rgb(0 0 0 / .72)}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#6b6b73;--accent:#8fb0ff;--on-accent:#10151f;--ok:#7be0a8}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+.page{padding:1rem;max-inline-size:56rem;margin-inline:auto;display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+h1{font-size:1.5rem;line-height:1.2;margin:0}
+h2{font-size:1rem;color:var(--muted);margin:0 0 .5rem}
+
+/* Structure A: caption over an image. Grid stacking, so the box grows with the caption. */
+.stack{display:grid;isolation:isolate;border-radius:10px;overflow:hidden;min-inline-size:0}
+.stack > *{grid-area:1 / 1}
+.stack > .pic{inline-size:100%;min-block-size:12rem;block-size:100%;object-fit:cover;display:block}
+.stack > .cap{align-self:end;padding:.75rem 1rem;background:var(--scrim);color:#fff;overflow-wrap:anywhere}
+.cap h3{margin:0;font-size:1.0625rem;line-height:1.3}
+.cap p{margin:.25rem 0 0;font-size:.875rem}
+
+/* Structure B: corner badge on a fixed-size box. Absolute, logical offsets. */
+.has-badge{position:relative;display:inline-block;inline-size:3rem;block-size:3rem;flex:none}
+.has-badge > .av{display:grid;place-items:center;inline-size:100%;block-size:100%;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-weight:700}
+.badge{position:absolute;inset-block-start:-.25rem;inset-inline-end:-.25rem;min-inline-size:1.25rem;block-size:1.25rem;padding-inline:.3rem;display:grid;place-items:center;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:.75rem;font-weight:700;line-height:1;border:2px solid var(--bg);white-space:nowrap}
+.status{position:absolute;inset-block-end:0;inset-inline-end:0;inline-size:.875rem;block-size:.875rem;border-radius:50%;background:var(--ok);border:2px solid var(--bg)}
+.row{display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap}
+.who{min-inline-size:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Overlap and layers</h1>
+
+<section aria-labelledby="a"><h2 id="a">Caption over an image</h2>
+<figure class="stack" style="margin:0" data-stack>
+  <img class="pic" alt="Abstract hills in two greens" width="960" height="400" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='400'%3E%3Crect width='960' height='400' fill='%23ffffff'/%3E%3Cpath d='M0 320 L260 120 L460 260 L700 80 L960 300 L960 400 L0 400Z' fill='%2378b096'/%3E%3C/svg%3E">
+  <figcaption class="cap"><h3>How a regional logistics group with forty-two subsidiaries consolidated its treasury operations in one quarter</h3><p>Photo: ledger_reconciliation_exceptions_batch_20261103_wolfeschlegelsteinhausenbergerdorff</p></figcaption>
+</figure>
+<figure class="stack" style="margin:.75rem 0 0" data-stack>
+  <img class="pic" alt="Plain pale background" width="960" height="400" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='400'%3E%3Crect width='960' height='400' fill='%23ffffff'/%3E%3C/svg%3E">
+  <figcaption class="cap"><h3>Short caption</h3></figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="b"><h2 id="b">Badges on a fixed-size box</h2>
+<div class="row">
+  <span class="has-badge" data-badge><span class="av" aria-hidden="true">MF</span><span class="badge" aria-label="3 unread">3</span></span>
+  <span class="has-badge" data-badge><span class="av" aria-hidden="true">WL</span><span class="badge" aria-label="more than 99 unread">99+</span><span class="status" role="img" aria-label="Online"></span></span>
+  <span class="has-badge" data-badge><span class="av" aria-hidden="true">KM</span></span>
+  <span class="who">Badges never change the size of the avatar. The count text is announced by its label.</span>
+</div>
+</section>
+</main>
+<script>
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+const lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const rgba=s=>{const m=s.match(/[\d.]+/g).map(Number);return {c:m.slice(0,3),a:m.length>3?m[3]:1}};
+window.checks=(width)=>{
+  const out=[];
+  // 1 caption box grows with its caption and stays inside the media box
+  let bad=q('[data-stack]').filter(s=>{const c=s.querySelector('.cap'),p=s.querySelector('.pic');return R(c).top<R(s).top-0.5||R(c).bottom>R(s).bottom+0.5||R(c).right>R(s).right+0.5||R(s).height<R(c).height||R(p).height<R(c).height-0.5}).length;
+  out.push({name:'caption stays inside the media box, which grows to fit it',pass:!bad});
+  // 2 caption sits at the bottom edge of the image box
+  bad=q('[data-stack]').filter(s=>Math.abs(R(s.querySelector('.cap')).bottom-R(s).bottom)>1).length;
+  out.push({name:'caption is pinned to the bottom edge',pass:!bad});
+  // 3 text contrast against worst-case background (white pixel under the scrim)
+  const sc=rgba(getComputedStyle(document.querySelector('.cap')).backgroundColor);
+  const worst=sc.c.map(v=>v*sc.a+255*(1-sc.a));
+  const txt=rgba(getComputedStyle(document.querySelector('.cap')).color).c;
+  const ratio=cr(txt,worst);
+  out.push({name:'caption text contrast at least 4.5:1 over a white image',pass:ratio>=4.5,detail:ratio.toFixed(2)});
+  // 4 no text clipped
+  bad=q('.cap h3,.cap p').filter(e=>e.scrollWidth>e.clientWidth+1).length;
+  out.push({name:'caption text not clipped',pass:!bad});
+  // 5 badge overlaps the corner of its box and never resizes it
+  bad=q('[data-badge]').filter(b=>{const r=R(b);return Math.round(r.width)!==48||Math.round(r.height)!==48}).length;
+  out.push({name:'badges do not change the 48px box',pass:!bad});
+  bad=q('.badge').filter(b=>{const o=R(b),h=R(b.parentElement);const cx=o.left+o.width/2,cy=o.top+o.height/2;return !(cy<h.top+h.height*0.25&&cx>h.left+h.width*0.6)||document.elementFromPoint(cx,cy)!==b}).length;
+  out.push({name:'badge sits at the top inline-end corner and is on top',pass:!bad});
+  // 6 longest badge text fits its pill
+  bad=q('.badge').filter(b=>b.scrollWidth>b.clientWidth+1).length;
+  out.push({name:'badge text fits the pill (99+)',pass:!bad});
+  // 7 badge stays inside the viewport (no page overflow)
+  bad=q('.badge,.status').filter(b=>R(b).right>innerWidth||R(b).left<0).length;
+  out.push({name:'badges stay inside the viewport',pass:!bad});
+  // 8 contrast of badge text
+  const bb=getComputedStyle(document.querySelector('.badge'));
+  const br=cr(rgba(bb.color).c,rgba(bb.backgroundColor).c);
+  out.push({name:'badge text contrast at least 4.5:1',pass:br>=4.5,detail:br.toFixed(2)});
+  // 9 stacking is contained
+  out.push({name:'layers are isolated in their own stacking context',pass:q('[data-stack]').every(s=>getComputedStyle(s).isolation==='isolate')});
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,k:q('[data-stack]').every(s=>R(s.querySelector('.cap')).bottom<=R(s).bottom+0.5&&R(s.querySelector('.cap')).top>=R(s).top-0.5)}));
+  out.push({name:'text at 200%: caption still inside, no overflow',pass:o.s<=o.c&&o.k,detail:`${o.s}/${o.c}`});
+  return out;
+};
+</script>
+</body>
+</html>

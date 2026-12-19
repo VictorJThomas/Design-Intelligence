@@ -97,7 +97,18 @@ export const Horizon = z.enum(["observed", "emerging", "forecast", "gap", "recom
 
 export const KnowledgeKind = z.enum([
   "research-source", "principle", "trend", "case-study", "ux-pattern", "accessibility", "typography", "agentic-ux",
+  "layout", "layout-pattern",
 ]);
+
+/** Extra metadata for kind layout-pattern. See docs/layout-composition/BRIEF.md. */
+export const LayoutMeta = z.object({
+  category: z.enum(["page", "section", "collection", "form", "component", "overlay"]),
+  models: z.array(z.enum(["grid", "flex", "flow", "positioning", "multicol", "container-query"])).min(1),
+  responsive: z.array(z.enum(["reflow", "stack", "wrap", "collapse", "scroll", "hide", "relocate"])),
+  references: z.array(id),
+  library: z.array(id),
+  example: z.string().nullable(),
+});
 
 /** Frontmatter for every file in knowledge/. JSON-in-frontmatter keeps parsing dependency-free. */
 export const KnowledgeMeta = z.object({
@@ -112,6 +123,7 @@ export const KnowledgeMeta = z.object({
   confidence: z.enum(["high", "medium", "low"]),
   sources: z.array(z.object({ label: z.string(), url: z.string(), tier: z.enum(["primary", "secondary", "internal"]) })).min(1),
   updated: isoDate,
+  layout: LayoutMeta.optional(),
 });
 export type KnowledgeMeta = z.infer<typeof KnowledgeMeta>;
 

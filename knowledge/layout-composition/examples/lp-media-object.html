@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-media-object</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#a1a1a8;--accent:#1f4fd8;--on-accent:#fff;--chip:#dfe3f3;--on-chip:#1d2a5c}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#4a4a52;--accent:#8fb0ff;--on-accent:#10151f;--chip:#2c3558;--on-chip:#dfe6ff}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+.page{padding:1rem;max-inline-size:64rem;margin-inline:auto;display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+h1{font-size:1.5rem;line-height:1.2;margin:0}
+h2.sec{font-size:1rem;margin:0 0 .5rem;color:var(--muted)}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin:0;padding:0;list-style:none}
+.wrap{container:mo / inline-size}
+.narrow{container:mo / inline-size;max-inline-size:18rem}
+
+/* Structure */
+.mo{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.mo > .media{flex:none;inline-size:2.5rem;block-size:2.5rem;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--on-chip);font-weight:700;font-size:.875rem;object-fit:cover}
+.mo > .text{flex:1;min-inline-size:0}
+.mo .name{margin:0;font-weight:600;overflow-wrap:anywhere}
+.mo .sub{margin:0;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+.mo > .act{flex:none;min-block-size:2.25rem;min-inline-size:2.25rem;padding-inline:.75rem;font:inherit;font-weight:600;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+/* large variant: thumbnail beside an excerpt, stacked when the container is narrow */
+.mo.lg > .media{inline-size:7rem;block-size:auto;aspect-ratio:4/3;border-radius:6px}
+@container mo (inline-size < 22rem){
+  .mo.lg{flex-direction:column}
+  .mo.lg > .media{inline-size:100%}
+  .mo.lg > .text{inline-size:100%}
+  .mo:not(.lg){flex-wrap:wrap}
+  .mo:not(.lg) > .text{flex-basis:calc(100% - 3.25rem)}
+  .mo:not(.lg) > .act{margin-inline-start:3.25rem}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Media objects</h1>
+
+<section class="wrap"><h2 class="sec">People: avatar, name, detail, optional action</h2>
+<ul class="list">
+  <li class="mo" data-kind="avatar"><span class="media" aria-hidden="true">MF</span><div class="text"><p class="name">Maria Fernández</p><p class="sub">Finance lead</p></div><button class="act" type="button">Follow</button></li>
+  <li class="mo" data-kind="avatar"><span class="media" aria-hidden="true">WL</span><div class="text"><p class="name">Wolfeschlegelsteinhausenbergerdorff-Montgomery, Alexandrina Josephine Catherine</p><p class="sub">ledger_reconciliation_exceptions_batch_20261103@holdings.example</p></div><button class="act" type="button">Follow</button></li>
+  <li class="mo" data-kind="avatar"><img class="media" alt="" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%2378b096'/%3E%3C/svg%3E"><div class="text"><p class="name">Kofi Mensah</p></div></li>
+</ul></section>
+
+<section class="wrap"><h2 class="sec">Narrow container (18rem), as in a sidebar</h2>
+<div class="narrow"><ul class="list">
+  <li class="mo" data-kind="avatar"><span class="media" aria-hidden="true">WL</span><div class="text"><p class="name">Wolfeschlegelsteinhausenbergerdorff-Montgomery</p><p class="sub">Treasury</p></div><button class="act" type="button">Follow</button></li>
+</ul></div></section>
+
+<section class="wrap"><h2 class="sec">Article teaser: thumbnail and excerpt</h2>
+<ul class="list">
+  <li class="mo lg" data-kind="thumb"><img class="media" alt="" width="280" height="210" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='210'%3E%3Crect width='280' height='210' fill='%23d9c9b0'/%3E%3Ccircle cx='140' cy='105' r='60' fill='%23c2a77c'/%3E%3C/svg%3E"><div class="text"><p class="name">How a regional logistics group consolidated six banking portals into one treasury workflow</p><p class="sub">Case study · 14 min · the full cut-over plan, week by week, with the reconciliation numbers before and after.</p></div></li>
+</ul></section>
+</main>
+<script>
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+window.checks=(width)=>{
+  const out=[];const mos=q('.mo');
+  let bad=mos.filter(m=>{const e=m.querySelector('.media'),r=R(e);const a=r.width/r.height;const want=m.classList.contains('lg')?4/3:1;return Math.abs(a-want)>0.02}).map(m=>m.dataset.kind);
+  out.push({name:'media keeps its aspect ratio next to long text',pass:!bad.length,detail:bad.join(',')});
+  const small=q('.mo:not(.lg) > .media').map(e=>Math.round(R(e).width));
+  out.push({name:'avatars keep their 40px size',pass:small.every(w=>w===40),detail:small.join(',')});
+  bad=mos.filter(m=>{const t=m.querySelector('.text');return t.scrollWidth>t.clientWidth+1||R(t).right>R(m).right+0.5}).length;
+  out.push({name:'text column does not overflow its row',pass:!bad});
+  bad=mos.filter(m=>{const e=m.querySelector('.media'),n=m.querySelector('.name');const stacked=R(n).top>=R(e).bottom-1&&m.classList.contains('lg')||R(n).top>=R(e).bottom-1;return !stacked&&Math.abs(R(e).top-R(m.querySelector('.text')).top)>1}).length;
+  out.push({name:'media top aligns with the first text line',pass:!bad});
+  const mins=mos.filter(m=>!m.classList.contains('lg')).map(m=>{const e=R(m.querySelector('.media')),t=R(m.querySelector('.text'));return Math.abs(t.top-e.top)<2?t.width:Infinity});
+  out.push({name:'text column at least 8rem when beside the media',pass:mins.every(w=>w>=128),detail:mins.map(Math.round).join(',')});
+  bad=q('.act').filter(b=>R(b).height<24||R(b).width<24||R(b).right>R(b.closest('.mo')).right+0.5).length;
+  out.push({name:'action inside the row, target at least 24px',pass:!bad});
+  out.push({name:'missing sub line or action leaves no empty gap',pass:(()=>{const m=q('.mo')[2];return R(m.querySelector('.text')).right>=R(m).right-14})()});
+  const lg=q('.mo.lg')[0];
+  out.push({name:'large variant stacks media above text in a narrow container',pass:R(lg.parentElement.closest('.wrap')).width<352?R(lg.querySelector('.text')).top>=R(lg.querySelector('.media')).bottom-1:R(lg.querySelector('.text')).left>=R(lg.querySelector('.media')).right-1,detail:Math.round(R(lg.closest('.wrap')).width)+'px'});
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth}));
+  out.push({name:'text at 200% does not overflow',pass:o.s<=o.c,detail:`${o.s}/${o.c}`});
+  return out;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page header</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--gap:1.5rem;--gutter:1rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p,ol{margin:0}ol{padding:0;list-style:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:0 .875rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;white-space:nowrap}
+.btn--primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.muted{color:var(--muted)}
+.wrap-any{overflow-wrap:anywhere}
+
+/* the demo page owns the spacing between blocks; the header owns none */
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);max-inline-size:76rem;margin-inline:auto;padding:var(--gutter)}
+.sample{padding:var(--gutter);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+
+/* --- the pattern --- */
+.ph{container:ph/inline-size}
+.ph-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.75rem 1.5rem}
+.ph-main{flex:1 1 22rem;min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.375rem}
+.ph-crumbs{display:flex;gap:.375rem;min-inline-size:0;font-size:.8125rem;color:var(--muted)}
+.ph-crumbs li{display:none;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-crumbs .crumb-parent{display:block;flex:0 1 auto}
+@container ph (min-width:40rem){
+  .ph-crumbs li{display:block;flex:0 1 auto}
+  .ph-crumbs li+li::before{content:"/";margin-inline-end:.375rem}
+  .ph-crumbs li[aria-current]{flex-shrink:10000;min-inline-size:0}
+  .ph-crumbs .back{display:none}
+}
+.ph-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem}
+.ph-title h1{font-size:1.5rem;line-height:1.25;overflow-wrap:anywhere}
+.ph-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-inline-start:auto}
+.badge{padding:.0625rem .5rem;border:1px solid var(--line);border-radius:999px;font-size:.8125rem;white-space:nowrap}
+@container ph (max-width:40rem){.ph-actions{margin-inline-start:0;inline-size:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="sample" aria-label="Typical">
+    <header class="ph" id="h1">
+      <div class="ph-grid">
+        <div class="ph-main">
+          <nav aria-label="Breadcrumb"><ol class="ph-crumbs"><li><a href="#">Payments</a></li><li class="crumb-parent"><a href="#"><span class="back" aria-hidden="true">← </span>Payouts</a></li></ol></nav>
+          <div class="ph-title"><h1>Payout settings</h1><span class="badge">Live</span></div>
+          <p class="muted">Where and when we send your balance.</p>
+        </div>
+        <div class="ph-actions"><button class="btn" type="button">Export</button><button class="btn btn--primary" type="button">Edit schedule</button></div>
+      </div>
+    </header>
+  </section>
+  <section class="sample" aria-label="Hard content">
+    <header class="ph" id="h2">
+      <div class="ph-grid">
+        <div class="ph-main">
+          <nav aria-label="Breadcrumb"><ol class="ph-crumbs"><li><a href="#">Payments</a></li><li class="crumb-parent"><a href="#"><span class="back" aria-hidden="true">← </span>Reconciliation runs for the EMEA entities</a></li><li aria-current="page">ledger_export_2026-09-30T23:59:59Z_acme_emea_consolidated_final_v2.csv</li></ol></nav>
+          <div class="ph-title"><h1>Run ledger_export_2026-09-30T23:59:59Z_acme_emea_consolidated_final_v2.csv: Q3 close for all EMEA entities</h1><span class="badge">Needs review</span></div>
+          <p class="muted">Started by Maya Okafor, 2 hours ago.</p>
+        </div>
+        <div class="ph-actions"><button class="btn" type="button">Download</button><button class="btn" type="button">Share</button><button class="btn" type="button" aria-label="More actions">⋯</button><button class="btn btn--primary" type="button">Approve all matches</button></div>
+      </div>
+    </header>
+  </section>
+  <section class="sample" aria-label="Minimal">
+    <header class="ph" id="h3">
+      <div class="ph-grid">
+        <div class="ph-main"><div class="ph-title"><h1>Notifications</h1></div></div>
+      </div>
+    </header>
+  </section>
+</div>
+<script>
+const R=e=>e.getBoundingClientRect(),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],hs=$$(".ph");
+  const shownLis=$$(".ph-crumbs li").filter(l=>getComputedStyle(l).display!=="none");
+  out.push({name:"crumb CSS is applied: min width 0, current crumb shrinks 10000, ancestors 1",pass:shownLis.length>0&&shownLis.every(l=>getComputedStyle(l).minWidth==="0px"&&getComputedStyle(l).flexShrink===(l.hasAttribute("aria-current")&&w>=640?"10000":"1")),detail:shownLis.map(l=>getComputedStyle(l).minWidth+"/"+getComputedStyle(l).flexShrink).join(" ")});
+  out.push({name:"headers are not clipped: titles and crumbs stay in the header",pass:hs.every(h=>$$(".ph h1,.ph .badge").filter(e=>h.contains(e)).every(e=>R(e).right<=R(h).right+.5&&e.scrollWidth<=e.clientWidth+1)),detail:hs.map(h=>Math.round(R(h).width)).join(",")});
+  out.push({name:"the header owns no outer margin (parent spaces it)",pass:hs.every(h=>{const c=getComputedStyle(h);return c.marginTop==="0px"&&c.marginBottom==="0px"})});
+  out.push({name:"each header has exactly one h1 before its actions in the DOM",pass:hs.every(h=>h.querySelectorAll("h1").length===1&&(!h.querySelector(".ph-actions")||!!(h.querySelector("h1").compareDocumentPosition(h.querySelector(".ph-actions"))&4)))});
+  const full=document.querySelector("#h2"),acts=full.querySelector(".ph-actions"),main=full.querySelector(".ph-main"),cw=R(full).width;
+  const wrapped=R(acts).top>=R(main).bottom-1;
+  out.push({name:cw>640?"actions end at the header right edge (same row or wrapped)":"in a narrow header actions wrap below and start at the left edge",pass:cw>640?Math.abs(R(acts).right-R(full).right)<=1:wrapped&&Math.abs(R(acts).left-R(full).left)<=1,detail:`header ${Math.round(cw)} wrapped ${wrapped}`});
+  out.push({name:"every action is at least 36px tall and inside the header",pass:$$(".ph .btn").every(b=>R(b).height>=36&&R(b).right<=R(b.closest(".ph")).right+.5)});
+  const cr=full.querySelector(".ph-crumbs");
+  out.push({name:"breadcrumb truncates on one line instead of wrapping",pass:R(cr).height<=24&&R(cr).right<=R(full).right+.5,detail:`${R(cr).height}`});
+  const links=$$(".ph-crumbs a"),badLinks=links.filter(a=>getComputedStyle(a).display!=="none"&&getComputedStyle(a.closest("li")).display!=="none"&&Math.min(R(a).right,R(a.closest("li")).right)-Math.max(R(a).left,R(a.closest("li")).left)<24);
+  out.push({name:"every visible breadcrumb link is at least 24px wide (no invisible focusable links)",pass:!badLinks.length,detail:badLinks.map(a=>a.textContent.slice(0,12)+":"+Math.round(R(a.closest("li")).width)).join("|")});
+  const shown=h=>[...h.querySelectorAll(".ph-crumbs li")].filter(l=>getComputedStyle(l).display!=="none");
+  const nar=R(full).width<640,cur=$$(".ph-crumbs li[aria-current]");
+  out.push({name:nar?"narrow: each header shows only its immediate parent crumb":"wide: every crumb shows, the current page is plain text with aria-current",pass:nar?[hs[0],full].every(h=>shown(h).length===1&&shown(h)[0].classList.contains("crumb-parent")):[hs[0],full].every(h=>shown(h).length===h.querySelectorAll(".ph-crumbs li").length)&&cur.every(l=>!l.querySelector("a")),detail:"header "+Math.round(R(full).width)});
+  const min=hs[2];
+  out.push({name:"header with no actions and no description keeps its title and height",pass:R(min).height>0&&R(min.querySelector("h1")).width>0});
+  return out;
+};
+</script>
+</body>
+</html>

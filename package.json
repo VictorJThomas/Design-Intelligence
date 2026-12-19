@@ -12,6 +12,7 @@
     "tokens:build": "node packages/tokens/scripts/build.ts",
     "tokens:check": "node packages/tokens/scripts/check.ts",
     "refs:capture": "node tooling/reference-capture/capture.ts",
+    "layout:check": "node tooling/layout-lab/check.ts",
     "content:build": "node packages/schema/scripts/build-manifest.ts",
     "content:check": "node packages/schema/scripts/build-manifest.ts --check",
     "typecheck": "pnpm -r typecheck",

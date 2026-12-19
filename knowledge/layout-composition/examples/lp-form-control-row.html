@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-form-control-row</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#8a8a92;--accent:#1f4fd8;--on-accent:#fff;--danger:#b3261e;--ctl:2.5rem}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#6b6b73;--accent:#8fb0ff;--on-accent:#10151f;--danger:#ff9a90}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+.page{padding:1rem;max-inline-size:56rem;margin-inline:auto;display:grid;gap:2rem}
+h1{font-size:1.5rem;line-height:1.2;margin:0}
+section{min-inline-size:0}
+h2{font-size:1rem;margin:0 0 .5rem;color:var(--muted);font-weight:600}
+
+/* Structure */
+.group{display:grid;gap:.25rem;min-inline-size:0}
+.group > label,.group > legend{font-weight:500;overflow-wrap:anywhere;padding:0}
+fieldset.group{border:0;margin:0;padding:0}
+.hint{color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.row > .grow{flex:1 1 14rem;min-inline-size:0}
+.row > .fixed{flex:none}
+.row > .unit{flex:0 1 9rem;min-inline-size:0}
+.row :is(input,select,button){block-size:var(--ctl);font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding-inline:.75rem;min-inline-size:0}
+.row input,.row select{inline-size:100%}
+.row button{font-weight:600;white-space:nowrap}
+.row .primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.msg{color:var(--danger);font-size:.875rem;overflow-wrap:anywhere}
+[aria-invalid=true]{border-color:var(--danger)!important;border-width:2px!important}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Control rows</h1>
+
+<section aria-labelledby="h-a">
+<h2 id="h-a">Input and action, with an error</h2>
+<div class="group" data-row>
+  <label for="em">Work email for the quarterly newsletter and product announcements</label>
+  <div class="row">
+    <div class="grow"><input id="em" type="email" autocomplete="email" aria-invalid="true" aria-describedby="em-m" value="finance-operations.accounts-payable@subsidiary-holdings-international.example"></div>
+    <button class="fixed primary" type="button">Subscribe</button>
+  </div>
+  <div class="msg" id="em-m">Enter an address like name@example.com.</div>
+</div>
+</section>
+
+<section aria-labelledby="h-b">
+<h2 id="h-b">Amount with currency, hint, no error</h2>
+<fieldset class="group" data-row>
+  <legend>Amount to send</legend>
+  <div class="row">
+    <div class="grow"><input id="amt" inputmode="decimal" aria-label="Amount" aria-describedby="amt-h" value="1,240.00"></div>
+    <div class="unit"><select id="cur" aria-label="Currency"><option>USD, United States dollar</option><option>XOF, West African CFA franc</option></select></div>
+  </div>
+  <div class="hint" id="amt-h">Fee: $3.20. Arrives in about 2 hours.</div>
+</fieldset>
+</section>
+
+<section aria-labelledby="h-c">
+<h2 id="h-c">Search with two buttons, no hint</h2>
+<div class="group" data-row>
+  <label for="s">Search</label>
+  <div class="row">
+    <div class="grow"><input id="s" type="search" value="invoices overdue more than ninety days for Wolfeschlegelsteinhausenbergerdorff"></div>
+    <button class="fixed" type="button">Clear</button>
+    <button class="fixed primary" type="button">Search</button>
+  </div>
+</div>
+</section>
+</main>
+<script>
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+window.checks=(width)=>{
+  const out=[];const groups=q('[data-row]');
+  // equal control height and shared top edge per line
+  let bad=[];
+  for(const g of groups){const ctl=q('input,select,button',g);const lines=new Map();
+    for(const c of ctl){const k=Math.round(R(c).top);(lines.get(k)||lines.set(k,[]).get(k)).push(c)}
+    for(const [,l] of lines){const hs=l.map(c=>Math.round(R(c).height));if(Math.max(...hs)-Math.min(...hs)>1)bad.push(l.map(c=>c.id||c.textContent).join('+'))}}
+  out.push({name:'controls on one line share top and height',pass:!bad.length,detail:bad.join('; ')});
+  // text baseline of input text vs button text on same line (via centre of control box)
+  bad=[];
+  for(const g of groups){const ctl=q('input,select,button',g);const lines=new Map();
+    for(const c of ctl){const k=Math.round(R(c).top);(lines.get(k)||lines.set(k,[]).get(k)).push(c)}
+    for(const [,l] of lines){const mids=l.map(c=>Math.round(R(c).top+R(c).height/2));if(Math.max(...mids)-Math.min(...mids)>1)bad.push('mid')}}
+  out.push({name:'vertical centres aligned',pass:!bad.length});
+  // label/legend directly above the row, message directly below
+  bad=[];
+  for(const g of groups){const lab=g.querySelector(':scope > label, :scope > legend'),row=g.querySelector('.row');const d=R(row).top-R(lab).bottom;if(d<0||d>10)bad.push((lab.textContent.slice(0,12))+' '+Math.round(d))}
+  out.push({name:'label adjacent to the row',pass:!bad.length,detail:bad.join('; ')});
+  bad=q('.msg,.hint').filter(m=>{const row=m.parentElement.querySelector('.row');const d=R(m).top-R(row).bottom;return d<0||d>10}).map(m=>m.id);
+  out.push({name:'message adjacent below the row',pass:!bad.length,detail:bad.join(',')});
+  // wrap: the first item of each line starts at the row start edge, no control past the edge
+  bad=[];
+  for(const r of q('.row')){const rr=R(r);for(const c of q('input,select,button',r)){if(R(c).right>rr.right+1||R(c).left<rr.left-1)bad.push(c.id||c.textContent)}
+    const lefts=[...new Set(q(':scope > *',r).map(e=>Math.round(R(e).left)))];}
+  out.push({name:'controls stay inside the row',pass:!bad.length,detail:bad.join(',')});
+  // buttons never squeezed: width >= text width
+  bad=q('button').filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.textContent);
+  out.push({name:'button labels not clipped',pass:!bad.length,detail:bad.join(',')});
+  // input at least 10rem wide or on its own line
+  bad=q('.grow input').filter(i=>R(i).width<150).map(i=>i.id);
+  out.push({name:'text input wide enough (>=150px)',pass:!bad.length,detail:bad.join(',')});
+  bad=q('input,select,button').filter(e=>R(e).height<24||R(e).width<24).map(e=>e.id||e.textContent);
+  out.push({name:'targets at least 24px',pass:!bad.length,detail:bad.join(',')});
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth}));
+  out.push({name:'text at 200% does not overflow',pass:o.s<=o.c,detail:`${o.s}/${o.c}`});
+  return out;
+};
+</script>
+</body>
+</html>

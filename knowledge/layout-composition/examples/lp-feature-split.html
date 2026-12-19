@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature split</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.75rem;--gutter:1.25rem;--gap:2rem;--section:3rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p,ul,figure{margin:0}ul{padding:0;list-style:none}
+.wrap-any{overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+
+/* --- the pattern: rows of text + media; the row decides by its container --- */
+.features{container:features/inline-size;display:grid;gap:var(--section);max-inline-size:76rem;margin-inline:auto;padding:var(--section) var(--gutter)}
+.feature{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-items:center}
+.feature-copy{display:grid;gap:.75rem;min-inline-size:0;max-inline-size:34rem}
+.feature-media{min-inline-size:0}
+.feature-media>*{display:block;inline-size:100%;aspect-ratio:4/3;border-radius:var(--radius);object-fit:cover}
+@container features (min-width:46rem){
+  .feature{grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem;grid-template-areas:"copy media"}
+  .feature-copy{grid-area:copy}
+  .feature-media{grid-area:media}
+  .feature:nth-of-type(even){grid-template-areas:"media copy"}
+  .feature.feature--text{grid-template-columns:minmax(0,34rem);grid-template-areas:"copy"}
+}
+
+/* demo */
+.features>h1{font-size:1.75rem}
+.feature h3{font-size:1.5rem;line-height:1.2;overflow-wrap:anywhere}
+.feature ul{display:grid;gap:.375rem;padding-inline-start:1.1rem;list-style:disc}
+.art{background:linear-gradient(135deg,#9ca3af,#4b5563);display:grid;place-items:center;color:#fff;font-weight:600}
+.art.b{background:linear-gradient(135deg,#a1a1aa,#3f3f46)}
+.art.c{background:linear-gradient(135deg,#94a3b8,#334155)}
+</style>
+</head>
+<body>
+<main class="features">
+  <h1>Three ways the product saves a close</h1>
+  <section class="feature" aria-labelledby="f1">
+    <div class="feature-copy">
+      <h3 id="f1">Automatic matching across currencies</h3>
+      <p class="muted">Payouts, bank lines and ledger entries are matched on amount, date window and reference, in the currency each one settled in.</p>
+      <ul><li>Tolerance rules per bank</li><li>Fees split out before matching</li><li>Every match explains itself</li></ul>
+    </div>
+    <div class="feature-media"><div class="art" role="img" aria-label="Illustration: two columns of lines joined by matching links">Matching</div></div>
+  </section>
+  <section class="feature" aria-labelledby="f2">
+    <div class="feature-copy">
+      <h3 id="f2">Exceptions_go_to_a_person_with_the_evidence_already_attached_to_the_queue_item</h3>
+      <p class="muted">Whatever does not match lands in one queue.</p>
+    </div>
+    <div class="feature-media"><div class="art b" role="img" aria-label="Illustration: a queue of three items, one expanded">Queue</div></div>
+  </section>
+  <section class="feature feature--text" aria-labelledby="f3">
+    <div class="feature-copy">
+      <h3 id="f3">An audit trail that writes itself</h3>
+      <p class="muted">Every change has an author, a time and a reason. This feature has no illustration yet, and the row does not leave an empty half.</p>
+    </div>
+  </section>
+  <section class="feature" aria-labelledby="f4">
+    <div class="feature-copy">
+      <h3 id="f4">Close in two days</h3>
+      <p class="muted">Teams report their first close in the new tool three to five days faster than the old process, on average, across the first quarter.</p>
+      <ul><li>One-click export for auditors</li></ul>
+    </div>
+    <div class="feature-media"><div class="art c" role="img" aria-label="Illustration: a calendar with two days highlighted">Calendar</div></div>
+  </section>
+</main>
+<script>
+const R=e=>e.getBoundingClientRect(),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],rows=$$(".feature"),cq=R($(".features")).width-2*20;
+  function $(s){return document.querySelector(s)}
+  const cw=R($(".features")).width-40,split=cw>=46*16;
+  const withMedia=rows.filter(r=>r.querySelector(".feature-media"));
+  out.push({name:"copy is first in the DOM in every row",pass:rows.every(r=>r.firstElementChild.classList.contains("feature-copy"))});
+  out.push({name:split?"media rows are two columns":"media rows stack, copy then media",pass:withMedia.every(r=>{const c=R(r.querySelector(".feature-copy")),m=R(r.querySelector(".feature-media"));return split?Math.abs(c.top+c.height/2-(m.top+m.height/2))<=2&&Math.abs(Math.abs(R(r).left+R(r).width/2-c.left)-0)>=0&&(c.right<=m.left+1||m.right<=c.left+1):m.top>=c.bottom-1}),detail:`container ${Math.round(cw)}`});
+  if(split){
+    out.push({name:"even rows put media on the left, odd rows on the right",pass:withMedia.every((r,i)=>{const idx=rows.indexOf(r);const c=R(r.querySelector(".feature-copy")),m=R(r.querySelector(".feature-media"));return idx%2===1?m.right<=c.left+1:c.right<=m.left+1})});
+  }
+  const ratios=withMedia.map(r=>{const b=R(r.querySelector(".feature-media>*"));return b.width/b.height});
+  out.push({name:"all media boxes share one 4:3 aspect ratio",pass:ratios.every(x=>Math.abs(x-4/3)<=.02),detail:ratios.map(x=>x.toFixed(2)).join(",")});
+  const text=$(".feature--text .feature-copy");
+  out.push({name:"text-only row keeps a 34rem measure and starts at the left edge",pass:R(text).width<=34*16+1&&Math.abs(R(text).left-R($(".features>h1")).left)<=1});
+  const probe=document.createElement("p");probe.style.cssText="position:absolute;visibility:hidden;margin:0;inline-size:34rem";document.body.append(probe);const m=R(probe).width;probe.remove();
+  out.push({name:"copy never exceeds 34rem",pass:$$(".feature-copy").every(c=>R(c).width<=m+1)});
+  out.push({name:"long heading wraps inside its column",pass:$$(".feature h3").every(h=>h.scrollWidth<=h.clientWidth+1&&R(h).right<=R(h.closest(".feature-copy")).right+1)});
+  out.push({name:"each row has its own heading",pass:rows.every(r=>r.querySelector("h3"))});
+  return out;
+};
+</script>
+</body>
+</html>

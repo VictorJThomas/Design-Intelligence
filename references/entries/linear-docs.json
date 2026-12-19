@@ -160,7 +160,7 @@
     }
   ],
   "visual": {
-    "composition": "Two regions. A persistent left rail about 280px wide holds the logo with a Docs label, a round search button, and grouped links; a 64px top bar over the content carries the current page name on the left and a theme toggle plus Sign up pill on the right. Content starts about 92px right of the rail edge and the cards fill a 1016px grid.",
+    "composition": "Two regions. A persistent left rail about 280px wide holds the logo with a Docs label, a round search button, and grouped links; a 64px top bar over the content carries the current page name on the left and a theme toggle plus Sign up pill on the right. Content starts about 92px right of the rail edge and the cards sit in a 1024px content box (measured 2026-12-18 at 1440px).",
     "hierarchy": "Page title 40px, one grey line of description, then two section headings at 20px (Popular, Explore Linear). Cards repeat one structure, so priority comes from order alone: four cards under Popular come before everything else. No card is larger or coloured differently.",
     "layout": "Four equal cards per row, each about 242px wide and 280px tall with 16px gaps. The upper 60% of each card holds a single 16px icon at its top-left and is otherwise empty, then a hairline, then title and two-line description. At 1440px the sidebar plus grid use the full width, with no right-hand outline column on this landing page.",
     "spacing": "Sidebar rows sit on a 33px pitch; a group label to its first row is about 37px and the gap between groups about 47px, so groups read as clusters without any dividers between them. A single hairline separates the scrolling groups from a pinned footer of four links (Docs, Developers, Learn, Contact support) about 37px apart.",

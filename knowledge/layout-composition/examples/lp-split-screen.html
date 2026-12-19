@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split screen</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#bdbdbd;--accent:#1d4ed8;--radius:.5rem;--gutter:1.25rem;--stage:#1f2937;--stage-ink:#f5f5f5;--measure:26rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#555;--accent:#8fb2ff;--stage:#0b1220}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p,figure,blockquote{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap-any{overflow-wrap:anywhere}
+
+/* --- the pattern: two equal halves, the short one is sticky --- */
+.split{display:grid;grid-template-columns:minmax(0,1fr)}
+.pane-form{padding:2rem var(--gutter)}
+.pane-form>div{max-inline-size:var(--measure);margin-inline:auto}
+.pane-stage{background:var(--stage);color:var(--stage-ink);padding:2rem var(--gutter)}
+@media (min-width:1024px){
+  .split{grid-template-columns:repeat(2,minmax(0,1fr));min-block-size:100dvh}
+  .pane-form{padding:3rem 2rem}
+  .pane-stage{position:sticky;inset-block-start:0;block-size:100dvh;align-self:start;display:grid;align-content:end;padding:3rem}
+}
+
+/* --- form content --- */
+.pane-form>div>*+*{margin-block-start:1.25rem}
+h1{font-size:1.75rem;line-height:1.2}
+.alert{padding:.75rem 1rem;border:1px solid var(--ink);border-radius:var(--radius);background:var(--surface)}
+.field{display:grid;gap:.375rem}
+.field label{font-weight:600;font-size:.875rem}
+.field input,.field select{min-block-size:2.5rem;padding:0 .75rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit}
+.hint{color:var(--muted);font-size:.8125rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;inline-size:100%;min-block-size:2.75rem;border:0;border-radius:var(--radius);background:var(--ink);color:var(--bg);font:inherit;font-weight:600;cursor:pointer}
+.stage-quote{font-size:1.25rem;line-height:1.4}
+.stage-cite{margin-block-start:1rem;color:#d4d4d4;font-size:.875rem}
+</style>
+</head>
+<body>
+<div class="split">
+  <main class="pane-form" id="main">
+    <div>
+      <h1>Create your workspace</h1>
+      <p class="hint">Already have an account? <a href="#">Sign in</a></p>
+      <div class="alert" role="alert"><p class="wrap-any"><strong>That address is taken.</strong> maria.fernandez-de-la-cruz+billing-team@finance-operations.internal.example-corp.com already belongs to a workspace.</p></div>
+      <form class="form" action="#" style="display:grid;gap:1.25rem">
+        <div class="field"><label for="n">Full name</label><input id="n" autocomplete="name" value="María Fernández de la Cruz y Ortega-Villanueva"></div>
+        <div class="field"><label for="e">Work email</label><input id="e" type="email" autocomplete="email" value="maria.fernandez-de-la-cruz+billing-team@finance-operations.internal.example-corp.com"></div>
+        <div class="field"><label for="c">Company <span class="hint">(optional)</span></label><input id="c" autocomplete="organization"></div>
+        <div class="field"><label for="r">Role</label><select id="r"><option>Finance lead</option><option>Engineer</option><option>Operations</option></select></div>
+        <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="new-password" aria-describedby="p-h"><span class="hint" id="p-h">At least 12 characters. A passphrase works well.</span></div>
+        <div class="field"><label for="p2">Confirm password</label><input id="p2" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="t">Team size</label><select id="t"><option>1 to 10</option><option>11 to 50</option><option>51 to 200</option></select></div>
+        <div class="field"><label for="co">Country</label><select id="co"><option>Spain</option><option>Portugal</option><option>Germany</option></select></div>
+        <button class="btn" type="submit">Create workspace</button>
+        <p class="hint">By creating a workspace you accept the terms of service and the privacy policy.</p>
+      </form>
+    </div>
+  </main>
+  <aside class="pane-stage" aria-label="Customer story">
+    <figure>
+      <blockquote class="stage-quote">“We closed the books in two days instead of nine. The reconciliation view is the first thing the auditors ask to see.”</blockquote>
+      <figcaption class="stage-cite">Head of Finance Operations, regional retailer</figcaption>
+    </figure>
+  </aside>
+</div>
+<script>
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s);
+const lum=c=>{const [r,g,b]=c.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+window.checks=(w)=>{
+  const out=[],form=$(".pane-form"),stage=$(".pane-stage"),wide=w>=1024;
+  out.push({name:"form is first in the DOM",pass:!!(form.compareDocumentPosition(stage)&4)});
+  if(wide){
+    out.push({name:"halves are equal width and side by side",pass:Math.abs(R(form).width-R(stage).width)<=1&&Math.abs(R(form).top-R(stage).top)<=1&&R(stage).left>=R(form).right-1,detail:`${R(form).width} / ${R(stage).width}`});
+    const tall=document.documentElement.scrollHeight>innerHeight+200;
+    window.scrollTo(0,300);
+    const s=R(stage);
+    out.push({name:"the short half stays put while the long half scrolls",pass:tall&&window.scrollY>=200&&Math.abs(s.top)<=0.5&&Math.abs(s.height-innerHeight)<=1,detail:`scrollable ${tall}, stage top ${s.top}, h ${s.height}`});
+    window.scrollTo(0,0);
+  } else {
+    out.push({name:"halves stack, form before story",pass:R(stage).top>=R(form).bottom-1&&Math.abs(R(form).width-w)<=1&&Math.abs(R(stage).width-w)<=1,detail:`form ${R(form).bottom}, stage ${R(stage).top}`});
+    out.push({name:"story is not sticky or full height when stacked",pass:getComputedStyle(stage).position==="static"&&R(stage).height<innerHeight*.6});
+  }
+  const col=form.firstElementChild;
+  out.push({name:"form column is capped at 26rem and centred in its half",pass:R(col).width<=416.5&&Math.abs((R(col).left-R(form).left)-(R(form).right-R(col).right))<=1,detail:`${R(col).width}`});
+  const inputs=[...document.querySelectorAll("input,select")];
+  out.push({name:"every control has a label and fits its column",pass:inputs.every(i=>i.labels&&i.labels.length&&R(i).right<=R(col).right+1&&R(i).height>=40)});
+  const al=$(".alert p");
+  out.push({name:"long address in the alert wraps inside it",pass:al.scrollWidth<=al.clientWidth+1&&R(al).right<=R(col).right+1});
+  const quote=$(".stage-quote"),bg=getComputedStyle(stage).backgroundColor,fg=getComputedStyle(quote).color;
+  const [a,b]=[lum(bg),lum(fg)].sort((x,y)=>y-x),ratio=(a+.05)/(b+.05);
+  out.push({name:"story text contrast is at least 4.5:1",pass:ratio>=4.5,detail:ratio.toFixed(1)});
+  return out;
+};
+</script>
+</body>
+</html>

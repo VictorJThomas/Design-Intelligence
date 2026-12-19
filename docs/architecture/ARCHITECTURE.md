@@ -27,7 +27,7 @@ references/
   manifest/      Generated index
 design/
   directions/    One JSON spec per visual direction
-tooling/         Capture, design lint, visual QA
+tooling/         Capture, layout probe, layout example checks, design lint, visual QA
 ```
 
 ## Data flow

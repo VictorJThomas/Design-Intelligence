@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f6f3;--surface:#fff;--ink:#1a1a1a;--muted:#555;--line:#bdbdbd;--accent:#1d4ed8;--gutter:1.25rem;--measure:38rem;--note-w:14rem;--note-gap:2rem;--rhythm:1.25rem}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--surface:#1c1c1b;--ink:#ececea;--muted:#a8a8a4;--line:#555;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 Georgia,"Times New Roman",serif}
+h1,h2,p,figure,blockquote{margin:0}
+a{color:var(--accent)}
+.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap-any{overflow-wrap:anywhere}
+
+/* --- the pattern: named lines, one measure, margin notes --- */
+.article{display:grid;grid-template-columns:[full-start] minmax(var(--gutter),1fr) [content-start] minmax(0,var(--measure)) [content-end] minmax(var(--gutter),1fr) [full-end];row-gap:var(--rhythm)}
+.article>*{grid-column:content}
+.article>.wide{grid-column:full;padding-inline:var(--gutter)}
+.article>.wide>*{max-inline-size:62rem;margin-inline:auto}
+.note{font:400 .875rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--muted);padding-inline-start:.75rem;border-inline-start:2px solid var(--line)}
+@media (min-width:1024px){
+  .article{grid-template-columns:[full-start] minmax(var(--gutter),1fr) [content-start] minmax(0,var(--measure)) [content-end] var(--note-gap) [note-start] var(--note-w) [note-end] minmax(var(--gutter),1fr) [full-end]}
+  .note{grid-column:note;padding:0;border:0}
+}
+
+/* --- demo type --- */
+.article>h1{font-size:clamp(2rem,1.2rem + 2.5vw,3.25rem);line-height:1.08;font-weight:500;margin-block-start:2.5rem;overflow-wrap:anywhere}
+.dek{font-size:1.25rem;color:var(--muted)}
+.byline{font:400 .875rem/1.4 system-ui,sans-serif;color:var(--muted)}
+.article h2{font-size:1.5rem;line-height:1.2;margin-block-start:1.5rem}
+.pull{font-size:1.75rem;line-height:1.3;font-style:italic}
+.wide figcaption{margin-block-start:.5rem;font:400 .875rem/1.4 system-ui,sans-serif;color:var(--muted)}
+.art{display:block;inline-size:100%;block-size:auto;aspect-ratio:16/7;background:linear-gradient(135deg,#9ca3af,#4b5563)}
+.article>:last-child{margin-block-end:4rem}
+</style>
+</head>
+<body>
+<main class="article">
+  <h1>The long quiet decline of the monolithic_reconciliation_batch_job_nobody_dared_to_rename</h1>
+  <p class="dek">A finance team spent three years retiring one nightly job. What they learned about deleting software is not about software.</p>
+  <p class="byline">By Hana Petrova · 14 min read</p>
+  <p>The job ran at 02:10 every night. It had been written by someone who left in 2019, and its name had been copied into four dashboards, two runbooks and an auditor's checklist. Nobody dared to change it, because nobody could say what would break.</p>
+  <p class="note">Notes sit beside the paragraph they belong to on wide screens, and follow it in the flow on narrow ones.</p>
+  <p>The first step was to find out what it actually did. The team logged every read and every write for thirty nights and built a table of effects. The job turned out to do eleven things, only seven of which anyone remembered.</p>
+  <p>Read the full log at <a class="wrap-any" href="#">https://ledger.example.com/internal/reconciliation/2026/09/retirement-plan/appendix-b/job-effects-table-with-all-eleven-entries.html</a>, or skip to the summary.</p>
+  <figure class="wide"><div class="art" role="img" aria-label="Abstract grey gradient standing in for a photograph of the operations room"></div><figcaption>The operations room, 02:10. Photograph: not credited in the original.</figcaption></figure>
+  <h2>Eleven effects, seven known</h2>
+  <p>Four were accidents: a cache warmed for a report that no longer existed, a lock file used as a calendar, a retry that masked a flaky bank feed, and an email to a mailbox that had been deleted.</p>
+  <p class="note">The mailbox had been deleted in 2021. The email bounced every night for three years.</p>
+  <p>The seven intended effects were moved one at a time. Each move shipped on its own, behind a flag, with the old job still running in shadow mode and the two outputs diffed every morning.</p>
+  <blockquote class="wide"><p class="pull">“We did not remove the job. We removed the reasons it was needed, and then it was just a file.”</p></blockquote>
+  <p>That sentence became the team's rule. Every removal started with a question: what does this protect us from, and who would notice if it stopped?</p>
+  <h2>What the audit asked for</h2>
+  <p>The auditor wanted evidence that nothing was lost. The shadow-mode diffs, thirty-one weeks of them, were enough.</p>
+  <p>The job was deleted on a Tuesday. Nothing happened, which was the point.</p>
+</main>
+<script>
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],art=$(".article"),body=$$(".article>p:not(.note):not(.dek):not(.byline):not(.pull)");
+  const probe=document.createElement("p");probe.style.cssText="position:absolute;visibility:hidden;margin:0;inline-size:75ch";document.body.append(probe);const m75=R(probe).width;probe.remove();
+  out.push({name:"body text never exceeds 75ch",pass:body.every(p=>R(p).width<=m75+1),detail:`max ${Math.max(...body.map(p=>R(p).width))} vs ${m75}`});
+  const lefts=new Set(body.map(p=>Math.round(R(p).left)));
+  out.push({name:"all text blocks share one left edge",pass:lefts.size===1&&[...$$(".article>h1,.article>h2,.article>.dek,.article>.byline")].every(e=>Math.round(R(e).left)===[...lefts][0]),detail:[...lefts].join(",")});
+  const notes=$$(".note");
+  if(w>=1024){
+    out.push({name:"each note sits beside the paragraph before it",pass:notes.every(n=>{const p=n.previousElementSibling;return Math.abs(R(n).top-R(p).top)<=2&&R(n).left>=R(p).right-1}),detail:notes.map(n=>Math.round(R(n).top-R(n.previousElementSibling).top)).join(",")});
+    out.push({name:"notes stay inside the page",pass:notes.every(n=>R(n).right<=w&&R(n).width<=225)});
+  } else {
+    out.push({name:"notes follow their paragraph in the flow",pass:notes.every(n=>R(n).top>=R(n.previousElementSibling).bottom-1&&R(n).left===R(n.previousElementSibling).left)});
+  }
+  const wide=$(".wide .art");
+  out.push({name:"figure is wider than the text from 1024, equal below",pass:w>=1024?R(wide).width>R(body[0]).width+100:R(wide).width>=w-2*20-1&&R(wide).width<=w,detail:`${R(wide).width} vs ${R(body[0]).width}`});
+  const pull=$(".pull");
+  out.push({name:"DOM order equals reading order (top positions never decrease, notes aside)",pass:(()=>{const els=$$(".article>*:not(.note)");return els.every((e,i)=>i===0||R(e).top>=R(els[i-1]).top-1)})()});
+  out.push({name:"title and unbroken URL wrap inside the page",pass:[$("h1"),$(".wrap-any")].every(e=>e.scrollWidth<=e.clientWidth+1&&R(e).right<=w+0.5)});
+  return out;
+};
+</script>
+</body>
+</html>

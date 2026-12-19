@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-action-group</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#8a8a92;--accent:#1f4fd8;--on-accent:#fff;--danger:#b3261e;--ctl:2.5rem}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#6b6b73;--accent:#8fb0ff;--on-accent:#10151f;--danger:#ff9a90}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+.page{padding:1rem;max-inline-size:60rem;margin-inline:auto;display:grid;gap:1.5rem}
+h1{font-size:1.5rem;line-height:1.2;margin:0}
+.case{container:case / inline-size}
+.panel{border:1px solid var(--line);border-radius:8px;padding:1rem;display:grid;gap:1rem;background:var(--surface)}
+.panel h2{font-size:1rem;margin:0;overflow-wrap:anywhere}
+.panel p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+
+/* Structure */
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.actions.end{justify-content:flex-end}
+.actions .danger{margin-inline-end:auto}
+.btn{min-block-size:var(--ctl);padding:.25rem 1rem;font:inherit;font-weight:600;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere;text-align:center}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.danger{color:var(--danger);border-color:var(--danger)}
+@container case (inline-size < 28rem){
+  .actions{flex-direction:column;align-items:stretch}
+  .actions .danger{margin-inline-end:0;margin-block-end:.5rem}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Action groups</h1>
+
+<div class="case"><section class="panel" aria-labelledby="a">
+  <h2 id="a">Form actions: primary first, start-aligned with the fields</h2>
+  <p>Three actions, one with a long label.</p>
+  <div class="actions" data-ag="form">
+    <button class="btn primary" type="button">Save changes and publish to every workspace</button>
+    <button class="btn" type="button">Save draft</button>
+    <button class="btn" type="button">Cancel</button>
+  </div>
+</section></div>
+
+<div class="case"><section class="panel" aria-labelledby="b">
+  <h2 id="b">Dialog footer: end-aligned, destructive pushed to the opposite end</h2>
+  <p>The destructive action sits at the opposite end so a slip does not hit it.</p>
+  <div class="actions end" data-ag="dialog">
+    <button class="btn danger" type="button">Delete permanently</button>
+    <button class="btn" type="button">Cancel</button>
+    <button class="btn primary" type="button">Archive project</button>
+  </div>
+</section></div>
+
+<div class="case"><section class="panel" aria-labelledby="c">
+  <h2 id="c">One action: it keeps its own width</h2>
+  <div class="actions" data-ag="single">
+    <button class="btn primary" type="button">Continue</button>
+  </div>
+</section></div>
+</main>
+<script>
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+window.checks=(width)=>{
+  const out=[];const groups=q('.actions');
+  const narrow=g=>R(g.closest('.case')).width<448;
+  let bad=[];
+  for(const g of groups){const b=q('.btn',g);const lines=new Map();for(const c of b){const k=Math.round(R(c).top);(lines.get(k)||lines.set(k,[]).get(k)).push(c)}
+    for(const [,l] of lines){const hs=l.map(c=>Math.round(R(c).height));if(Math.max(...hs)-Math.min(...hs)>1&&!narrow(g))bad.push(g.dataset.ag)}}
+  out.push({name:'buttons on one line have equal height',pass:!bad.length,detail:bad.join(',')});
+  bad=groups.filter(g=>narrow(g)&&q('.btn',g).length>1).filter(g=>{const b=q('.btn',g);const w=new Set(b.map(c=>Math.round(R(c).width)));const l=new Set(b.map(c=>Math.round(R(c).left)));const t=b.map(c=>R(c).top);return w.size>1||l.size>1||!t.every((v,i)=>!i||v>t[i-1])}).map(g=>g.dataset.ag);
+  out.push({name:'narrow container: one full-width button per line',pass:!bad.length,detail:bad.join(',')});
+  const single=q('[data-ag=single] .btn')[0],sg=R(single.parentElement);
+  out.push({name:'single action does not stretch on wide containers',pass:narrow(single.parentElement)?R(single).width>=sg.width-1:R(single).width<sg.width*0.5,detail:Math.round(R(single).width)+'/'+Math.round(sg.width)});
+  const prim=q('.btn.primary');
+  out.push({name:'primary is first in its group (form) and DOM order equals visual order',pass:(()=>{const g=q('[data-ag=form] .btn');const r=g.map(c=>R(c));return g[0].classList.contains('primary')&&r.every((v,i)=>!i||v.top>r[i-1].top-1&&(v.top>r[i-1].top+1||v.left>=r[i-1].left))})()});
+  const dg=q('[data-ag=dialog] .btn');
+  out.push({name:'destructive action is separated from the others',pass:(()=>{const d=R(dg[0]),p=R(dg[1]);return Math.abs(d.top-p.top)<2?p.left-d.right>=24:p.top-d.bottom>=12})(),detail:'gap'});
+  bad=groups.filter(g=>!narrow(g)&&g.classList.contains('end')).filter(g=>{const b=q('.btn',g);return Math.abs(R(b[b.length-1]).right-(R(g).right))>1}).length;
+  out.push({name:'end-aligned groups touch the inline end',pass:!bad});
+  bad=q('.btn').filter(c=>R(c).height<24||R(c).width<24||c.scrollWidth>c.clientWidth+1).length;
+  out.push({name:'targets at least 24px, labels not clipped',pass:!bad});
+  const gaps=groups.flatMap(g=>{const b=q('.btn',g);return b.slice(1).map((c,i)=>{const a=R(b[i]),d=R(c);return a.top===d.top?d.left-a.right:d.top-a.bottom})});
+  out.push({name:'neighbouring buttons at least 8px apart',pass:gaps.every(x=>x>=7.5),detail:gaps.join(',')});
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth}));
+  out.push({name:'text at 200% does not overflow',pass:o.s<=o.c,detail:`${o.s}/${o.c}`});
+  return out;
+};
+</script>
+</body>
+</html>

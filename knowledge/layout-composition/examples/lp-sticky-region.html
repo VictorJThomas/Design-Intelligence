@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-sticky-region</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#8a8a92;--accent:#1f4fd8;--on-accent:#fff;--stack:0px}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#6b6b73;--accent:#8fb0ff;--on-accent:#10151f}}
+*{box-sizing:border-box}
+html{font-size:100%;scroll-padding-block-start:var(--stack)}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+.btn{min-block-size:2.25rem;padding:.25rem .75rem;font:inherit;font-weight:600;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+
+/* Structure: one sticky bar, section headings stick below it, offset from one variable */
+.bar{position:sticky;inset-block-start:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.5rem 1rem;background:var(--surface);border-block-end:1px solid var(--line)}
+.bar h1{margin:0;font-size:1.125rem;line-height:1.3;overflow-wrap:anywhere;min-inline-size:0}
+.rel{padding-inline:1rem}
+.rel > h2{position:sticky;inset-block-start:var(--bar-h,0px);z-index:2;margin:0 -1rem;padding:.5rem 1rem;font-size:1rem;background:var(--bg);border-block-end:1px solid var(--line)}
+.v{color:var(--muted);font-weight:400}
+.rel ul{margin:0;padding:.5rem 0 1rem 1.25rem;display:grid;gap:.5rem}
+.rel li{overflow-wrap:anywhere}
+.rel a{color:inherit}
+.tag{font-size:.8125rem;color:var(--muted)}
+.wrap{max-inline-size:56rem;margin-inline:auto}
+@media (max-height:30rem){.bar,.rel > h2{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar" id="bar">
+  <h1>Release notes for the Wolfeschlegelsteinhausenbergerdorff treasury platform</h1>
+  <button class="btn" type="button">Subscribe</button>
+</header>
+<main id="main">
+<section class="rel" id="r0"><h2>December 2026 <span class="v">v2.14</span></h2><ul><li><a href="#c00-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c00-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c00-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c00-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c00-4">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c10-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c10-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c10-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c10-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c10-4">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c20-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c20-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c20-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c20-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c20-4">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li></ul></section>
+<section class="rel" id="r1"><h2>November 2026 <span class="v">v2.13</span></h2><ul><li><a href="#c01-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c01-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c01-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c11-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c11-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c11-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c21-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c21-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c21-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li></ul></section>
+<section class="rel" id="r2"><h2>October 2026 <span class="v">v2.12</span></h2><ul><li><a href="#c02-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c02-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c02-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c02-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c02-4">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c02-5">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c12-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c12-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c12-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c12-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c12-4">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c12-5">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c22-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c22-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c22-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c22-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c22-4">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c22-5">Export keeps column order</a> <span class="tag">Fixes</span></li></ul></section>
+<section class="rel" id="r3"><h2>September 2026 <span class="v">v2.11</span></h2><ul><li><a href="#c03-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c03-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c03-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c03-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c13-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c13-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c13-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c13-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li><li><a href="#c23-0">Payment run retries no longer duplicate the ledger entry for the wolfeschlegelsteinhausenbergerdorff_montgomery_subsidiary_account_2026</a> <span class="tag">Fixes</span></li><li><a href="#c23-1">Export keeps column order</a> <span class="tag">Fixes</span></li><li><a href="#c23-2">Faster reconciliation of batches above 10,000 rows</a> <span class="tag">Improvements</span></li><li><a href="#c23-3">New keyboard shortcut for approving a selected batch</a> <span class="tag">Improvements</span></li></ul></section>
+</main>
+</div>
+<script>
+const bar=document.getElementById('bar');
+const setStack=()=>{const bh=bar.getBoundingClientRect().height;document.documentElement.style.setProperty('--bar-h',bh+'px');const h=document.querySelector('.rel > h2').getBoundingClientRect().height;document.documentElement.style.setProperty('--stack',(bh+h)+'px')};
+new ResizeObserver(setStack).observe(bar);setStack();
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+window.checks=(width)=>{
+  const out=[];setStack();
+  const heads=q('.rel > h2'),secs=q('.rel');
+  // no ancestor of a sticky element is a scroll container
+  const sticky=[bar,...heads];
+  const bad=sticky.flatMap(e=>{const r=[];for(let a=e.parentElement;a&&a!==document.documentElement;a=a.parentElement){const o=getComputedStyle(a);if(['hidden','auto','scroll'].some(v=>o.overflowX===v||o.overflowY===v))r.push(a.className||a.tagName)}return r});
+  out.push({name:'no ancestor of a sticky element clips or scrolls',pass:!bad.length,detail:bad.join(',')});
+  // bar sticks at 0 after scrolling
+  scrollTo(0,secs[0].offsetTop+200);
+  out.push({name:'bar stays at the top while scrolling',pass:Math.abs(R(bar).top)<=0.5,detail:`top ${Math.round(R(bar).top)}`});
+  // heading sticks directly under the bar, not under/over it
+  out.push({name:'section heading sticks directly below the bar',pass:Math.abs(R(heads[0]).top-R(bar).bottom)<=1,detail:`${Math.round(R(heads[0]).top)} vs ${Math.round(R(bar).bottom)}`});
+  // stack height budget
+  const stack=R(heads[0]).bottom;
+  out.push({name:'stuck stack is at most 30% of the viewport height',pass:stack<=innerHeight*0.3,detail:`${Math.round(stack)}px of ${innerHeight}`});
+  // heading released at end of its section and the next one takes over
+  const end=secs[0].offsetTop+secs[0].offsetHeight;
+  scrollTo(0,end-R(bar).height-heads[0].offsetHeight+20);
+  const hb=R(heads[0]).bottom,sb=R(secs[0]).bottom;
+  out.push({name:'heading is released at the end of its section',pass:hb<=sb+0.5,detail:`${Math.round(hb)} vs ${Math.round(sb)}`});
+  scrollTo(0,secs[1].offsetTop+60);
+  out.push({name:'next heading takes the same offset',pass:Math.abs(R(heads[1]).top-R(bar).bottom)<=1});
+  // focus is not hidden by the stack: focus a link just under the stack
+  const links=q('.rel a');const target=links.find(a=>a.getBoundingClientRect().top+scrollY>secs[1].offsetTop+120);
+  scrollTo(0,target.getBoundingClientRect().top+scrollY-stack+10);
+  target.focus();
+  out.push({name:'a focused link is not covered by the sticky stack',pass:R(target).top>=stack-0.5,detail:`link top ${Math.round(R(target).top)} stack ${Math.round(stack)}`});
+  scrollTo(0,0);
+  out.push({name:'sticky has a threshold set',pass:sticky.every(e=>getComputedStyle(e).position==='sticky'&&getComputedStyle(e).top!=='auto')});
+  const o=at200(()=>{setStack();const s=R(heads[0]).bottom;return {s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,h:R(bar).height+R(heads[0]).height,v:innerHeight}});
+  setStack();
+  out.push({name:'text at 200%: no overflow; stack reported for review',pass:o.s<=o.c,detail:`${o.s}/${o.c}, stack ${Math.round(o.h)}px of ${o.v}`});
+  return out;
+};
+</script>
+</body>
+</html>

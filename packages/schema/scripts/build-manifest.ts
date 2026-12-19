@@ -74,10 +74,36 @@ for (const [label, list] of Object.entries({ references, components, patterns, k
 }
 const refIds = new Set(references.map((r) => r.id));
 const componentIds = new Set(components.map((c) => c.id));
+const libraryIds = new Set([...componentIds, ...patterns.map((p) => p.id)]);
 for (const d of directions) for (const r of d.references) if (!refIds.has(r)) problems.push(`direction ${d.id} cites unknown reference ${r}`);
 for (const p of patterns) {
   for (const r of p.references) if (!refIds.has(r)) problems.push(`pattern ${p.id} cites unknown reference ${r}`);
   for (const c of p.components) if (!componentIds.has(c)) problems.push(`pattern ${p.id} uses unknown component ${c}`);
+}
+// Layout knowledge: the brief fixes which kinds carry layout metadata and which headings they need.
+const LAYOUT_HEADINGS: Partial<Record<string, string[]>> = {
+  layout: ["Claim", "Concepts", "Evidence", "Examples", "Mistakes", "Apply", "Limits"],
+  "layout-pattern": ["What", "Why it works", "Use when", "Avoid when", "Structure", "Responsive", "Accessibility", "Mistakes", "Alternatives", "Directions", "Evidence"],
+};
+for (const k of knowledge) {
+  const needsLayout = k.kind === "layout-pattern";
+  if (needsLayout && !k.layout) problems.push(`${k.path}: kind layout-pattern requires a layout object`);
+  if (!needsLayout && k.layout) problems.push(`${k.path}: layout object is only allowed for kind layout-pattern`);
+  for (const r of k.layout?.references ?? []) if (!refIds.has(r)) problems.push(`${k.path} cites unknown reference ${r}`);
+  for (const l of k.layout?.library ?? []) if (!libraryIds.has(l)) problems.push(`${k.path} cites unknown component or pattern ${l}`);
+  if (k.layout?.example && !existsSync(join(root, k.layout.example))) problems.push(`${k.path}: example ${k.layout.example} does not exist`);
+  const wanted = LAYOUT_HEADINGS[k.kind];
+  if (wanted) {
+    const found = [...k.body.matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]);
+    let at = 0;
+    const missing = wanted.filter((h) => {
+      const i = found.indexOf(h, at);
+      if (i < 0) return true;
+      at = i + 1;
+      return false;
+    });
+    if (missing.length) problems.push(`${k.path}: headings missing or out of order: ${missing.join(", ")}`);
+  }
 }
 for (const r of references) {
   if (r.provenance.redistributable && /all rights reserved|unknown/i.test(r.provenance.license))

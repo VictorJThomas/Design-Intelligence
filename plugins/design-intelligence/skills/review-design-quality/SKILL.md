@@ -14,6 +14,7 @@ Use the `ux-reviewer` agent for a large surface. For a small one, do it inline.
 4. Score each from 1 (ad hoc) to 4 (excellent), with the evidence for the score:
    - Structure: one consistent set of nouns and actions across navigation, menus and shortcuts
    - Hierarchy: the primary fact or action is found within two seconds
+   - Composition: grouping, one lead per region, shared edges, the right layout model (`di show layout-rules`), and the arrangement at 320, 768 and 1440 px
    - Type and space: roles, tabular figures, alignment, consistent rhythm
    - States: hover, active, focus, loading, empty, error, undo
    - Resilience: contrast, keyboard, reduced motion, small screens, long content
