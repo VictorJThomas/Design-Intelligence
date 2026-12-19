@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "1.0.0",
+  "captureDate": "2026-12-18",
+  "directions": [
+    "quiet"
+  ],
+  "provenance": {
+    "rightsHolder": "IBM",
+    "capturedBy": "layout-probe tool",
+    "method": "Headless Chromium, unauthenticated, computed styles and delivered CSS read from the DOM at 390, 834, 1440 and 1920 px",
+    "license": "All rights reserved unless stated by the owner",
+    "redistributable": false
+  },
+  "review": {
+    "status": "draft",
+    "reviewedBy": null,
+    "notes": "Written from captures and published source; not independently reviewed."
+  },
+  "id": "carbon-2x-grid",
+  "name": "Carbon 2x Grid documentation page",
+  "source": "IBM Carbon Design System",
+  "url": "https://carbondesignsystem.com/elements/2x-grid/overview/",
+  "evidenceType": "production-docs",
+  "productCategory": "Design system documentation: grid foundation",
+  "patterns": [
+    "documentation",
+    "typography-system"
+  ],
+  "tags": [
+    "css-grid",
+    "16-column",
+    "nested-grid",
+    "margin-gutters",
+    "docs-shell"
+  ],
+  "summary": "The page that documents Carbon's 2x Grid is itself laid out on it: a 4, 8 or 16 column CSS grid with no gap property, and a nested 12-column grid for the reading column. A fixed side nav takes 256 px at desktop and becomes a menu below that.",
+  "captures": [
+    {
+      "path": "references/captures/carbon-2x-grid/layout-overview-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "overview",
+      "capturedAt": "2026-12-18T21:33:46.751Z",
+      "sha256": "65458cfe1c39bd86970685fba2599ca402948fc7af1295742c49840d3fdf8c97"
+    },
+    {
+      "path": "references/captures/carbon-2x-grid/layout-overview-834.png",
+      "viewport": {
+        "width": 834,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "overview",
+      "capturedAt": "2026-12-18T21:33:50.708Z",
+      "sha256": "c1b055d1582cfcdabb99202b4755e34a62117edf5c98e18e694c8d505a94be46"
+    },
+    {
+      "path": "references/captures/carbon-2x-grid/layout-overview-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "overview",
+      "capturedAt": "2026-12-18T21:33:56.300Z",
+      "sha256": "72c1894856427bba66ce3b0f9441109977b734b165ebf1e09ae724f0a01b9cc6"
+    },
+    {
+      "path": "references/captures/carbon-2x-grid/layout-overview-1920.png",
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "overview",
+      "capturedAt": "2026-12-18T21:34:00.786Z",
+      "sha256": "0fefb2354e8c86bda038fe8ba2d4d758d83b5873c6bf78be15e6022153df1e5c"
+    }
+  ],
+  "measured": [
+    {
+      "target": "grid wrapper @390",
+      "property": "tracks",
+      "value": "4 x 97.5px"
+    },
+    {
+      "target": "grid wrapper @834",
+      "property": "tracks",
+      "value": "8 x 100.25px"
+    },
+    {
+      "target": "grid wrapper @1440",
+      "property": "tracks",
+      "value": "16 x 69.64px"
+    },
+    {
+      "target": "grid wrapper @1920",
+      "property": "tracks",
+      "value": "16 x 96px"
+    },
+    {
+      "target": "grid wrapper @1920",
+      "property": "rect [x,y,w,h]",
+      "value": "312,654,1584,22795"
+    },
+    {
+      "target": "grid wrapper @1440",
+      "property": "gap",
+      "value": "normal (no gap)"
+    },
+    {
+      "target": "nested subgrid @1440",
+      "property": "tracks",
+      "value": "12 x 69.64px"
+    },
+    {
+      "target": "nested subgrid @1920",
+      "property": "rect [x,y,w,h]",
+      "value": "336,734,1152,22715"
+    },
+    {
+      "target": "main @1440",
+      "property": "rect [x,y,w,h]",
+      "value": "256,48,1184,20392"
+    },
+    {
+      "target": "side nav @1440",
+      "property": "rect [x,y,w,h]",
+      "value": "0,48,256,852"
+    }
+  ],
+  "visual": {
+    "composition": "A fixed left side nav, a white page-header card with a large serif title, a tab row, then long content in a grey field. A right-hand 'on this page' list sits in the margin column beside the reading text at 1440.",
+    "hierarchy": "Very large light serif title, then a 24px-class lede. The tab row (Overview, Guidelines, Code) is the only control row above the content and it sticks.",
+    "layout": "Verified: the wrapper has display:grid with 16 tracks at 1440 and gap normal. Carbon's grid CSS (packages/grid/scss/_css-grid.scss) puts gutters in margins on columns, so tracks are contiguous. The nested grid shows 12 tracks of the same width, so it spans 12 of 16.",
+    "spacing": "Gutters are 32px and are made from 16px margins on each side of a column; there is no gap value. A 16px page margin appears at 834 and 1440, 24px at the largest width in the source.",
+    "typography": "IBM Plex Sans body and a serif display title. Sizes were not measured.",
+    "color": "White cards on a light grey field, blue only for selected states and links.",
+    "surfaces": "Flat; no shadows, hairline rules under the header and tab row.",
+    "icons": "Small stroked chevrons and a search glyph in the header and side nav."
+  },
+  "interaction": {
+    "observed": [
+      "Side nav shows 2x Grid as selected with a left accent bar and a grey fill",
+      "At 390 a collapsed 'On this page' bar is pinned to the bottom of the screen"
+    ],
+    "notObserved": [
+      "Expanding the side nav and the grid overlay demos were not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "Column count follows the viewport: 4 at 390, 8 at 834, 16 at 1440 and 1920. The side nav leaves the layout below the desktop width and becomes a menu button. The grid is capped at 1584 px (source) and centred at 1920."
+  },
+  "accessibility": [
+    "Not inspected beyond the visible skip of the side nav into a menu button"
+  ],
+  "principles": [
+    "Let the viewport pick a column count (4, 8, 16) and place content by spans, so the same spans rescale",
+    "Put the gutter inside the columns as margin, so a nested grid can cancel it with a negative margin and stay aligned",
+    "Cap the outer grid at a maximum width and centre it"
+  ],
+  "implementation": [
+    "Define --grid-columns and --grid-margin on :root per breakpoint and read them in one grid rule",
+    "Use repeat(var(--grid-columns), minmax(0, 1fr)) so a long word cannot widen a track",
+    "Carbon's nested grid redeclares the same column function and cancels the gutter with a negative margin; in new code prefer gap with CSS subgrid"
+  ],
+  "doNotCopy": [
+    "The 16-column count for an app screen: it suits a page of editorial blocks, not a dashboard",
+    "IBM's serif and mono type pairing"
+  ],
+  "limitations": [
+    "Documentation site, not a product UI",
+    "Nested grid verified in the delivered grid package source, not in this site's own CSS",
+    "Computed tracks show the result, not the authored template"
+  ],
+  "confidence": "medium"
+}

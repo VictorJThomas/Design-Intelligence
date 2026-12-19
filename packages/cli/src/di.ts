@@ -54,7 +54,7 @@ function manifest(): Manifest {
 
 /* ---------- Search ---------- */
 type Kind = "reference" | "knowledge" | "component" | "pattern" | "direction";
-interface Item { kind: Kind; id: string; title: string; summary: string; meta: string; patterns: string[]; directions: string[]; evidence?: string; text: string }
+interface Item { kind: Kind; id: string; title: string; summary: string; meta: string; patterns: string[]; directions: string[]; evidence?: string; knowledgeKind?: string; text: string }
 
 function index(): Item[] {
   const m = manifest();
@@ -65,8 +65,8 @@ function index(): Item[] {
       text: [r.source, r.productCategory, ...r.tags, ...r.principles, ...r.implementation, ...Object.values(r.visual)].join(" "),
     })),
     ...m.knowledge.map((k): Item => ({
-      kind: "knowledge", id: k.id, title: k.title, summary: k.summary, patterns: k.patterns, directions: k.directions,
-      meta: `${k.kind}, ${k.horizon}${k.stance === "n/a" ? "" : `, ${k.stance}`}, ${k.confidence} confidence`, text: k.body,
+      kind: "knowledge", id: k.id, title: k.title, summary: k.summary, patterns: k.patterns, directions: k.directions, knowledgeKind: k.kind,
+      meta: `${k.kind}, ${k.horizon}${k.stance === "n/a" ? "" : `, ${k.stance}`}, ${k.confidence} confidence`, text: k.layout ? `${k.layout.category} ${k.layout.models.join(" ")} ${k.body}` : k.body,
     })),
     ...m.components.map((c): Item => ({
       kind: "component", id: c.id, title: c.name, summary: c.summary, patterns: c.patterns, directions: [], meta: c.status,
@@ -88,10 +88,11 @@ const STOP = new Set(["a", "an", "the", "for", "of", "to", "in", "on", "with", "
 const stem = (w: string) => w.replace(/(?:ing|ies|es|s)$/, "");
 const words = (s: string) => s.toLowerCase().match(/[a-z0-9]+/g) ?? [];
 
-function search(query: string, filters: Partial<Record<"type" | "pattern" | "direction" | "evidence", string | undefined>>, limit: number): Item[] {
+function search(query: string, filters: Partial<Record<"type" | "pattern" | "direction" | "evidence", string | undefined>>, limit: number, keep: (i: Item) => boolean = () => true): Item[] {
   const terms = words(query).filter((w) => !STOP.has(w)).map(stem);
   const count = (text: string, term: string) => words(text).filter((w) => stem(w) === term).length;
   return index()
+    .filter(keep)
     .filter((i) => (!filters.type || i.kind === filters.type) && (!filters.pattern || i.patterns.includes(filters.pattern)) && (!filters.evidence || i.evidence === filters.evidence))
     // Components carry no direction because they work in all of them.
     .filter((i) => !filters.direction || i.directions.length === 0 || i.directions.includes(filters.direction))
@@ -192,7 +193,7 @@ function printRecord(value: unknown, depth = 0): string {
 }
 function printKnowledge(k: KnowledgeMeta & { body: string }): string {
   return `# ${k.title} (${k.id})
-${k.kind}, ${k.horizon}, stance: ${k.stance}, ${k.confidence} confidence, updated ${k.updated}
+${k.kind}, ${k.horizon}, stance: ${k.stance}, ${k.confidence} confidence, updated ${k.updated}${k.layout ? `\nlayout: ${k.layout.category}; models ${k.layout.models.join(", ")}; responsive ${k.layout.responsive.join(", ") || "none"}; library ${k.layout.library.join(", ") || "none"}; references ${k.layout.references.join(", ") || "none"}; example ${k.layout.example ?? "none"}` : ""}
 
 ${k.body}
 
@@ -210,7 +211,10 @@ function show(id: string): void {
   if (reference) return out(reference, () => printReference(reference));
   const knowledge = m.knowledge.find((k) => k.id === id);
   if (knowledge) return out(knowledge, () => printKnowledge(knowledge));
-  const near = search(id, {}, 5).map((i) => i.id);
+  // Ids that start with, then contain, the typed text come first (shortest id, then alphabetical), then the text search.
+  const typed = id.toLowerCase();
+  const byId = (test: (other: string) => boolean) => index().map((i) => i.id).filter((other) => test(other.toLowerCase())).sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0));
+  const near = [...new Set([...byId((o) => o.startsWith(typed)), ...byId((o) => o.includes(typed)), ...search(id, {}, 5).map((i) => i.id)])].slice(0, 5);
   fail(`No record "${id}".${near.length ? ` Close matches: ${near.join(", ")}` : ""}`);
 }
 function listOrShow(kind: "component" | "pattern" | "direction", id: string | undefined): void {
@@ -230,23 +234,27 @@ function recommend(query: string): void {
   const m = manifest();
   const { direction } = opts;
   if (direction && !m.directions.some((d) => d.id === direction)) fail(`Unknown direction "${direction}". Available: ${m.directions.map((d) => d.id).join(", ")}`);
-  const pick = (type: Kind, limit: number) => search(query, { type, direction }, limit);
+  const pick = (type: Kind, limit: number, keep?: (i: Item) => boolean) => search(query, { type, direction }, limit, keep);
+  // Layout entries would crowd out UX, accessibility and principle entries, so they get their own list. layout-rules is always pointed to below.
+  const isLayout = (i: Item) => i.knowledgeKind === "layout" || i.knowledgeKind === "layout-pattern";
   const patterns = pick("pattern", 3);
   const used = new Set(m.patterns.filter((p) => patterns.some((x) => x.id === p.id)).flatMap((p) => p.components));
   const components = [...new Set([...used, ...pick("component", 4).map((c) => c.id)])];
   // Evidence from usable product UI outranks marketing pages for the same match.
   const rank: Record<string, number> = { "production-app": 0, "production-docs": 1, "production-marketing": 2, publication: 3, "secondary-analysis": 4, concept: 5 };
   const references = pick("reference", 8).toSorted((a, b) => rank[a.evidence!]! - rank[b.evidence!]!).slice(0, 4);
-  const knowledge = pick("knowledge", 5);
+  const knowledge = pick("knowledge", 5, (i) => !isLayout(i));
+  const layout = pick("knowledge", 3, (i) => isLayout(i) && i.id !== "layout-rules");
   const spec = m.directions.find((d) => d.id === direction);
-  out({ direction: direction ?? null, patterns, components, references, knowledge }, () =>
+  out({ direction: direction ?? null, patterns, components, references, knowledge, layout }, () =>
     [
       spec ? `Direction: ${spec.name}. Avoid: ${spec.antiPatterns.join("; ")}.` : "Direction: not given. Read the project's DESIGN.md, or run: di direction",
       `\n## Patterns\n${patterns.map(line).join("\n") || "none match; compose from components"}`,
       `\n## Components\n${components.join(", ") || "none match"}`,
       `\n## References\n${references.map(line).join("\n") || "none match"}`,
       `\n## Rules and knowledge\n${knowledge.map(line).join("\n") || "none match"}`,
-      `\nNext: di show <id> for anything you will rely on.`,
+      `\n## Layout\n${layout.map(line).join("\n") || "none match"}`,
+      `\nNext: di show <id> for anything you will rely on. Before writing layout code: di show layout-rules.`,
     ].join("\n"));
 }
 

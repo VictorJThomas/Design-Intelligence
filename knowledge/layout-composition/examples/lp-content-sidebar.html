@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content with sidebar</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--gap:2rem;--gutter:1rem;--top-h:3rem;--side-w:16rem;--measure:68ch}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-block-start:calc(var(--top-h) + 1rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap-any{overflow-wrap:anywhere}
+.site{position:sticky;inset-block-start:0;z-index:3;display:flex;align-items:center;min-block-size:var(--top-h);padding:0 var(--gutter);background:var(--surface);border-block-end:1px solid var(--line);font-weight:650}
+
+/* --- the pattern --- */
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);max-inline-size:76rem;margin-inline:auto;padding:var(--gutter)}
+.main{min-inline-size:0}
+.aside{min-inline-size:0}
+@media (min-width:1024px){
+  .page{grid-template-columns:minmax(0,1fr) var(--side-w);align-items:start;padding:var(--gap) var(--gutter)}
+  .aside{position:sticky;inset-block-start:calc(var(--top-h) + 1rem);max-block-size:calc(100dvh - var(--top-h) - 2rem);overflow:auto}
+}
+
+/* --- demo content --- */
+.main>*+*{margin-block-start:1rem}
+.main h1{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.25rem);line-height:1.15;max-inline-size:var(--measure)}
+.main h2{margin-block-start:2rem;font-size:1.25rem}
+.main p{max-inline-size:var(--measure)}
+.lede{color:var(--muted)}
+.panel{padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.panel h2{margin:0 0 .5rem;font-size:.8125rem;text-transform:none;color:var(--muted);font-weight:600}
+.panel li+li{margin-block-start:.5rem}
+.panel+.panel{margin-block-start:1rem}
+.meta{color:var(--muted);font-size:.8125rem}
+</style>
+</head>
+<body>
+<header class="site">Northwind docs</header>
+<div class="page">
+  <main class="main" id="main">
+    <p class="meta">Guides / Payments / Webhooks</p>
+    <h1 class="wrap-any">Verifying webhook signatures when your endpoint sits behind a proxy that rewrites the request body</h1>
+    <p class="lede">A signature covers the exact bytes we sent. Anything between us and your handler that changes those bytes breaks verification.</p>
+    <h2 id="why">Why verification fails behind a proxy</h2>
+    <p>Most failures come from a proxy or framework that parses the JSON and serialises it again. Whitespace, key order and number formatting can all change, and the signature no longer matches. Read the raw body before any middleware touches it, and verify against that.</p>
+    <p>Our reference header looks like <code class="wrap-any">t=1735689600,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd,v1=a2114d57b48eac39b9ad189dd8316235a7b4a8d21a10bd27519666489c69b503</code> and carries one timestamp and one or more signatures.</p>
+    <h2 id="raw">Reading the raw body</h2>
+    <p>Configure your framework to expose the unparsed bytes for this route only. Do not disable parsing globally: the rest of your API still needs it. If you use a serverless runtime, check whether the platform buffers and decodes the body before your function runs.</p>
+    <p>Keep the secret out of source control. Rotate it from the dashboard; both the old and the new secret are valid for 24 hours, so a rolling deploy does not drop events.</p>
+    <h2 id="tolerance">Timestamp tolerance</h2>
+    <p>Reject events whose timestamp is more than five minutes from your server clock. This blocks replays. Make sure your servers run NTP: clock drift is the second most common cause of failures after body rewriting.</p>
+    <p>If a request is rejected, return a 400 with no body detail. Do not echo the expected signature back to the caller.</p>
+    <h2 id="test">Testing locally</h2>
+    <p>Use the CLI to forward live events to a local port. The CLI prints the signing secret for that session, which differs from your dashboard secret.</p>
+    <p>Replay a failed event from the dashboard once you have fixed the handler. Replays carry a new timestamp and a fresh signature.</p>
+    <h2 id="faq">Still failing?</h2>
+    <p>Log the first 80 bytes of the raw body and the length your framework reports. If the length differs from the Content-Length header, something is re-encoding the body.</p>
+    <p>Compare signatures in constant time. A plain string comparison leaks timing information.</p>
+    <p>Last, check for a trailing newline added by a logging proxy. It changes the byte count by one and nothing else, which makes it easy to miss.</p>
+  </main>
+  <aside class="aside" aria-label="Page navigation and related">
+    <nav class="panel" aria-labelledby="toc-h">
+      <h2 id="toc-h">On this page</h2>
+      <ul>
+        <li><a href="#why">Why verification fails behind a proxy</a></li>
+        <li><a href="#raw">Reading the raw body</a></li>
+        <li><a href="#tolerance">Timestamp tolerance</a></li>
+        <li><a href="#test">Testing locally</a></li>
+        <li><a href="#faq">Still failing?</a></li>
+      </ul>
+    </nav>
+    <section class="panel" aria-labelledby="rel-h">
+      <h2 id="rel-h">Related</h2>
+      <ul>
+        <li><a class="wrap-any" href="#">Rotating signing secrets without dropping events</a><p class="meta">Updated 12 Nov 2026</p></li>
+        <li><a class="wrap-any" href="#">Idempotency keys</a><p class="meta">Updated 3 Oct 2026</p></li>
+        <li><a class="wrap-any" href="#">webhook_endpoints.update_with_enabled_events_and_api_version_override</a></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+<script>
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s);
+window.checks=(w)=>{
+  const main=$(".main"),aside=$(".aside"),page=$(".page"),top=$(".site"),out=[];
+  const wide=w>=1024;
+  out.push({name:wide?"sidebar sits beside main":"sidebar stacks after main",pass:wide?R(aside).left>=R(main).right-1&&Math.abs(R(aside).top-R(main).top)<=1:R(aside).top>=R(main).bottom-1,detail:`main ${Math.round(R(main).right)} aside ${Math.round(R(aside).left)}`});
+  out.push({name:"main comes before the sidebar in the DOM",pass:!!(main.compareDocumentPosition(aside)&Node.DOCUMENT_POSITION_FOLLOWING)});
+  const probe=document.createElement("p");probe.style.cssText="position:absolute;visibility:hidden;inline-size:68ch;margin:0";main.append(probe);const measure=R(probe).width;probe.remove();
+  const ps=[...main.querySelectorAll("p")].filter(p=>p.textContent.length>120);
+  out.push({name:"text lines stay within 68ch",pass:ps.every(p=>R(p).width<=measure+1),detail:`max ${Math.max(...ps.map(p=>R(p).width))} vs ${measure}`});
+  if(wide) out.push({name:"sidebar is exactly 16rem wide and main uses the rest",pass:Math.abs(R(aside).width-256)<=1&&R(main).width>=R(page).width*.6});
+  const bad=[...document.querySelectorAll(".wrap-any,code,a")].filter(e=>R(e).right>R(page).right+1||(e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=="inline"));
+  out.push({name:"unbroken strings stay inside their column",pass:!bad.length,detail:bad.map(e=>e.textContent.slice(0,24)).join("|")});
+  out.push({name:"scroll-padding clears the sticky site header",pass:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)>=R(top).height});
+  const h=$(".panel a");window.scrollTo(0,0);
+  if(wide){
+    window.scrollTo(0,500);
+    const a=R(aside),t=R(top).height+16;
+    out.push({name:"sidebar is sticky at header height + 1rem after 500px scroll",pass:Math.abs(a.top-t)<=1&&a.bottom<=innerHeight,detail:`top ${a.top} want ${t}, bottom ${a.bottom}`});
+    window.scrollTo(0,0);
+    out.push({name:"sidebar is not stretched to the row height",pass:R(aside).height<R(main).height*.6,detail:`${R(aside).height} vs ${R(main).height}`});
+  }
+  return out;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App shell</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--gap:1.5rem;--gutter:1rem;
+  --nav-w:15rem;--rail-w:3.5rem;--top-h:3rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-block-start:calc(var(--top-h) + .5rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-block-size:2.25rem;padding:0 .875rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.skip{position:absolute;inset-inline-start:.5rem;inset-block-start:-4rem;z-index:5;padding:.5rem .75rem;background:var(--surface);border:1px solid var(--line)}
+.skip:focus{inset-block-start:.5rem}
+.wrap-any{overflow-wrap:anywhere}
+
+/* --- the shell --- */
+.shell{display:grid;grid-template-columns:minmax(0,1fr);min-block-size:100dvh}
+.side{background:var(--bg);border-block-end:1px solid var(--line)}
+.side-head{display:flex;align-items:center;gap:.75rem;min-block-size:var(--top-h);padding:.25rem var(--gutter)}
+.brand{font-weight:650}
+.menu-btn{margin-inline-start:auto}
+.nav-list{display:none;padding:.25rem .5rem .5rem}
+.side[data-open="true"] .nav-list{display:grid;gap:.125rem}
+.nav-link{display:flex;align-items:center;gap:.75rem;min-block-size:2.25rem;padding:0 .75rem;border-radius:var(--radius);color:var(--ink);text-decoration:none}
+.nav-link[aria-current="page"]{background:var(--sunken);font-weight:600}
+.ico{flex:none;inline-size:1.25rem;text-align:center;color:var(--muted)}
+.body{min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.top{position:sticky;inset-block-start:0;z-index:2;display:flex;align-items:center;gap:.75rem;min-block-size:var(--top-h);padding:0 var(--gutter);background:var(--surface);border-block-end:1px solid var(--line)}
+.crumb{flex:1 1 0;min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.main{min-inline-size:0;display:grid;align-content:start;gap:var(--gap);padding:var(--gutter)}
+@media (min-width:768px){
+  .shell{grid-template-columns:var(--rail-w) minmax(0,1fr)}
+  .side{position:sticky;inset-block-start:0;block-size:100dvh;overflow:auto;border-block-end:0;border-inline-end:1px solid var(--line)}
+  .menu-btn{display:none}
+  .nav-list{display:grid;gap:.125rem}
+  .side-head,.nav-link{justify-content:center;padding-inline:0}
+  .label{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .main{padding:var(--gap)}
+}
+@media (min-width:1024px){
+  .shell{grid-template-columns:var(--nav-w) minmax(0,1fr)}
+  .side-head,.nav-link{justify-content:flex-start;padding-inline:.75rem}
+  .label{position:static;inline-size:auto;block-size:auto;overflow:visible;clip-path:none}
+}
+
+/* --- page content for the demo --- */
+.rows{display:grid;gap:.5rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem 1rem;padding:.75rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.sub{color:var(--muted);font-size:.8125rem}
+.tag{align-self:start;padding:.0625rem .5rem;border:1px solid var(--line);border-radius:999px;font-size:.8125rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <div class="side" id="side" data-open="false">
+    <div class="side-head">
+      <span class="brand"><span class="ico" aria-hidden="true">◆</span><span class="label"> Ledgerly</span></span>
+      <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+    <nav id="nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#" aria-current="page"><span class="ico" aria-hidden="true">▦</span><span class="label">Reconciliation</span></a></li>
+        <li><a class="nav-link" href="#"><span class="ico" aria-hidden="true">⇄</span><span class="label">Payouts</span></a></li>
+        <li><a class="nav-link" href="#"><span class="ico" aria-hidden="true">☰</span><span class="label">Statements</span></a></li>
+        <li><a class="nav-link" href="#"><span class="ico" aria-hidden="true">⚑</span><span class="label">Exceptions</span></a></li>
+        <li><a class="nav-link" href="#"><span class="ico" aria-hidden="true">⚙</span><span class="label">Settings</span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="body">
+    <header class="top">
+      <p class="crumb" id="crumb">Reconciliation / EMEA / ledger_export_2026-09-30T23:59:59Z_acme_emea_consolidated_final_v2.csv</p>
+      <button class="btn" type="button">New run</button>
+    </header>
+    <main class="main" id="main">
+      <h1 class="wrap-any">Reconciliation runs: ledger_export_2026-09-30T23:59:59Z_acme_emea_consolidated_final_v2.csv</h1>
+      <p class="sub">Most recent first. Runs without an owner were started by a schedule.</p>
+      <ul class="rows" id="rows"></ul>
+    </main>
+  </div>
+</div>
+<script>
+const runs=[
+ ["Q3 close, EMEA entities","Maya Okafor","Matched","2 h ago"],
+ ["Nightly sweep: card settlements (Stripe, Adyen, Worldpay, regional acquirers, and legacy batch files from the Lisbon office)","Schedule","Needs review","6 h ago"],
+ ["ledger_export_2026-09-30T23:59:59Z_acme_emea_consolidated_final_v2.csv","Jonas Weber","Matched","1 d ago"],
+ ["Refund backlog, August","","Matched","1 d ago"],
+ ["Payroll provider mismatch","Ines Costa","Failed","2 d ago"],
+ ["Intercompany loans","Maya Okafor","Matched","3 d ago"],
+ ["Bank feed: Nordea","Schedule","Matched","3 d ago"],
+ ["Bank feed: Santander","Schedule","Needs review","4 d ago"],
+ ["VAT accrual check","Jonas Weber","Matched","5 d ago"],
+ ["Chargebacks, July","","Matched","6 d ago"],
+ ["FX revaluation","Ines Costa","Matched","1 w ago"],
+ ["Gift card liability","Maya Okafor","Matched","1 w ago"],
+ ["Marketplace seller payouts","Schedule","Matched","1 w ago"],
+ ["Prepaid expenses","Jonas Weber","Matched","2 w ago"],
+ ["Deferred revenue","Ines Costa","Needs review","2 w ago"],
+ ["Opening balances import","Maya Okafor","Matched","3 w ago"]];
+document.getElementById("rows").innerHTML=runs.map(([n,o,s,t])=>
+ `<li class="row"><span class="wrap-any">${n}</span><span class="tag">${s}</span><span class="sub">${o||"No owner"} · ${t}</span></li>`).join("");
+const side=document.getElementById("side"),btn=side.querySelector(".menu-btn");
+btn.addEventListener("click",()=>{const open=side.dataset.open!=="true";side.dataset.open=open;btn.setAttribute("aria-expanded",open)});
+
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s);
+window.checks=(w)=>{
+  const side=$(".side"),main=$(".main"),top=$(".top"),out=[];
+  const expectNav=w<768?w:w<1024?56:240;
+  out.push({name:"nav width follows the shell step (full, 56px rail, 240px)",pass:Math.abs(R(side).width-expectNav)<=1,detail:`nav ${R(side).width}, want ${expectNav}`});
+  if(w>=768) out.push({name:"main takes the rest of the row",pass:Math.abs(R(main).width+R(side).width-w)<=1,detail:`${R(main).width}+${R(side).width} vs ${w}`});
+  out.push({name:"nav comes before main in the DOM",pass:!!(side.compareDocumentPosition(main)&Node.DOCUMENT_POSITION_FOLLOWING)});
+  const links=[...document.querySelectorAll(".nav-link")];
+  const showing=getComputedStyle($(".nav-list")).display!=="none";
+  out.push({name:"collapsed below 768 with a labelled control; always visible from 768",pass:w<768?(!showing&&$(".menu-btn").getAttribute("aria-expanded")==="false"&&R($(".menu-btn")).width>0):(showing&&R($(".menu-btn")).width===0)});
+  if(showing) out.push({name:"every nav link keeps an accessible name in the rail",pass:links.every(a=>a.textContent.trim().length>1&&R(a).height>=32),detail:links.map(a=>Math.round(R(a).height)).join(",")});
+  const crumb=$("#crumb");
+  out.push({name:"breadcrumb truncates instead of widening the bar",pass:R(crumb).right<=R(top).right&&R(top).width<=R($(".body")).width+1});
+  const long=$("h1");
+  out.push({name:"long unbroken title wraps inside main",pass:R(long).right<=R(main).right+1&&long.scrollWidth<=long.clientWidth+1});
+  const sp=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+  out.push({name:"scroll-padding covers the sticky top bar",pass:sp>=R(top).height,detail:`${sp} vs ${R(top).height}`});
+  window.scrollTo(0,400);
+  const t=R(top).top,s=R(side).top;
+  out.push({name:"top bar stays at 0 after scrolling 400px",pass:Math.abs(t)<=0.5&&window.scrollY>=300,detail:`top ${t}, scrollY ${window.scrollY}`});
+  if(w>=768) out.push({name:"sidebar stays at 0 after scrolling",pass:Math.abs(s)<=0.5&&Math.abs(R(side).height-innerHeight)<=1,detail:`top ${s}, h ${R(side).height}`});
+  window.scrollTo(0,0);
+  return out;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-nav-bar</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#c4c4ca;--accent:#1f4fd8;--on-accent:#fff;--bar:3.5rem}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#3d3d43;--accent:#8fb0ff;--on-accent:#10151f}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:2.5rem;min-inline-size:2.5rem;padding-inline:.75rem;font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px;text-decoration:none;white-space:nowrap}
+main{padding:1rem;max-inline-size:60rem;margin-inline:auto}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 .5rem}
+
+/* Structure */
+.nav-host{container:nav / inline-size;border-block-end:1px solid var(--line);background:var(--surface)}
+.bar{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);grid-template-areas:"brand current tools" "links links links";align-items:center;gap:.25rem 1rem;padding:.5rem 1rem;min-block-size:var(--bar)}
+.brand{grid-area:brand;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.current{grid-area:current;min-inline-size:0;overflow-wrap:break-word;font-weight:600}
+.tools{grid-area:tools;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;align-items:center}
+.links{grid-area:links;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.25rem}
+.links a{display:flex;align-items:center;min-block-size:2.5rem;padding-inline:.75rem;border-radius:6px;text-decoration:none;overflow-wrap:anywhere}
+.links a:hover{background:var(--bg)}
+.links a[aria-current=page]{font-weight:700;box-shadow:inset 0 -3px 0 var(--accent)}
+.menu-btn{display:none}
+.search-label{display:none}
+
+/* narrow container: collapse links behind a labelled button */
+@container nav (inline-size < 48rem){
+  .links{display:none}
+  .nav-host[data-open] .links{display:flex;flex-direction:column;flex-wrap:nowrap}
+  .menu-btn{display:inline-flex}
+  .current{display:block}
+}
+/* very narrow: the current-page label gets its own row and wraps by word */
+@container nav (inline-size < 26rem){
+  .bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "current current" "links links"}
+}
+/* wide: links share the bar row with brand and tools */
+@container nav (inline-size >= 64rem){
+  .bar{grid-template-areas:"brand links tools"}
+  .current{display:none}
+  .links{flex-wrap:nowrap}
+}
+@container nav (inline-size >= 48rem){.current{display:none}}
+</style>
+</head>
+<body>
+<header class="nav-host" id="host">
+  <div class="bar">
+    <a class="brand" href="#top">Northwind</a>
+    <span class="current" id="cur">Payments</span>
+    <div class="tools">
+      <a class="btn" href="#search" aria-label="Search">⌕</a>
+      <button class="btn menu-btn" id="mb" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+    </div>
+    <nav aria-label="Primary" style="display:contents">
+      <ul class="links" id="links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#payments" aria-current="page">Payments</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#treasury">Treasury</a></li>
+        <li><a href="#compliance">Compliance and regulatory reporting</a></li>
+        <li><a href="#reports">Reports</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <h1>Payments</h1>
+  <p>Seven top-level links, one with a long label. The bar changes with its own container width: one row, two rows, then a menu.</p>
+</main>
+<script>
+const host=document.getElementById('host'),mb=document.getElementById('mb'),links=document.getElementById('links');
+mb.addEventListener('click',()=>{const o=host.toggleAttribute('data-open');mb.setAttribute('aria-expanded',String(o))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&host.hasAttribute('data-open')){host.removeAttribute('data-open');mb.setAttribute('aria-expanded','false');mb.focus()}});
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+window.checks=(width)=>{
+  const out=[];const hw=R(host).width;const mode=hw>=1024?'wide':hw>=768?'two-row':'menu';
+  const items=q('.links a');const vis=e=>e.getClientRects().length>0;
+  out.push({name:`mode ${mode} at container ${Math.round(hw)}px`,pass:true});
+  if(mode==='menu'){
+    out.push({name:'links hidden and not focusable while closed',pass:items.every(a=>!vis(a))&&vis(mb),detail:'menu button must be visible'});
+    out.push({name:'menu button has name, state and target',pass:mb.textContent.trim().length>0&&mb.getAttribute('aria-expanded')==='false'&&document.getElementById(mb.getAttribute('aria-controls'))===links&&R(mb).height>=24&&R(mb).width>=24});
+    out.push({name:'current page still visible in the bar',pass:vis(document.getElementById('cur'))&&document.getElementById('cur').textContent.trim()===document.querySelector('[aria-current]').textContent.trim()});
+    const cur=document.getElementById('cur'),orig=cur.textContent;
+    const clipped=t=>{cur.textContent=t;return cur.scrollWidth>cur.clientWidth+1||cur.scrollHeight>cur.clientHeight+1||(()=>{const c=R(cur),t=R(document.querySelector('.tools'));return c.left<t.right&&c.right>t.left&&c.top<t.bottom&&c.bottom>t.top})()};
+    const c1=clipped(orig),c2=clipped('Compliance and regulatory reporting');cur.textContent=orig;
+    out.push({name:'current-page label not clipped (short and long label)',pass:!c1&&!c2,detail:`short ${c1?'clipped':'ok'}, long ${c2?'clipped':'ok'}`});
+    mb.click();
+    const ok=items.every(a=>vis(a)&&R(a).left>=0&&R(a).right<=innerWidth&&R(a).height>=24)&&mb.getAttribute('aria-expanded')==='true';
+    const tops=items.map(a=>R(a).top);
+    out.push({name:'open menu: every link visible, inside viewport, one per line',pass:ok&&tops.every((t,i)=>!i||t>tops[i-1]),detail:tops.join(',')});
+    const clip=items.filter(a=>a.scrollWidth>a.clientWidth+1).length;
+    out.push({name:'open menu: no clipped labels',pass:!clip});
+    mb.click();
+  }else{
+    out.push({name:'all links visible without an extra action',pass:items.every(vis)&&!vis(mb)});
+    const bar=R(document.querySelector('.bar'));
+    out.push({name:'links stay inside the bar',pass:items.every(a=>R(a).left>=bar.left-1&&R(a).right<=bar.right+1)});
+    const rows=new Set(items.map(a=>Math.round(R(a).top)));
+    out.push({name:mode==='wide'?'wide: links on one row':'two-row: links share one row or wrap whole',pass:mode==='wide'?rows.size===1:rows.size<=2,detail:`${rows.size} rows`});
+    const brand=R(document.querySelector('.brand')),tools=R(document.querySelector('.tools'));
+    const firstRowItems=items.filter(a=>Math.abs(R(a).top-Math.min(...[...rows]))<2);
+    if(mode==='wide')out.push({name:'wide: links between brand and tools, no overlap',pass:R(items[0]).left>=brand.right&&R(items[items.length-1]).right<=tools.left});
+    else out.push({name:'two-row: links below brand row',pass:items.every(a=>R(a).top>=brand.bottom-1)});
+  }
+  out.push({name:'exactly one current page, not colour alone',pass:q('[aria-current=page]').length===1&&parseFloat(getComputedStyle(q('[aria-current=page]')[0]).fontWeight)>=600});
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,tools:R(document.querySelector('.tools')).right<=innerWidth}));
+  out.push({name:'text at 200% does not overflow',pass:o.s<=o.c&&o.tools,detail:`${o.s}/${o.c}`});
+  return out;
+};
+</script>
+</body>
+</html>

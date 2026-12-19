@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "github-repo-home",
+  "name": "GitHub repository home (file list and About sidebar)",
+  "source": "GitHub",
+  "url": "https://github.com/facebook/react",
+  "captureDate": "2026-12-18",
+  "evidenceType": "production-app",
+  "productCategory": "Code hosting",
+  "directions": [
+    "quiet"
+  ],
+  "patterns": [
+    "app-shell",
+    "header-toolbar",
+    "data-table",
+    "sidebar-navigation",
+    "detail-panel"
+  ],
+  "tags": [
+    "two-column",
+    "file-list",
+    "about-sidebar",
+    "max-width-container",
+    "global-nav-left-pinned",
+    "releases-sidebar"
+  ],
+  "summary": "Repository home: a black global bar, a grey repo header with a tab row pinned to the left viewport edge, then a centred 1280px container with a 904px file list and a 328px About column that sits beside the list at 834px and drops above it at 390px.",
+  "captures": [
+    {
+      "path": "references/captures/github-repo-home/layout-default-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-18T21:22:11.784Z",
+      "sha256": "3e3ac96f8319dcc7d9ebe43f3b9db2908cf79b69649a8704ea370bb1ede62920"
+    },
+    {
+      "path": "references/captures/github-repo-home/layout-default-834.png",
+      "viewport": {
+        "width": 834,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-18T21:22:16.692Z",
+      "sha256": "f4fa06650d56e31fa743363c9c8228f2b32f834df591d34db78f0fcfdd026a3a"
+    },
+    {
+      "path": "references/captures/github-repo-home/layout-default-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-18T21:22:23.129Z",
+      "sha256": "18fe6247c9efbd7c5efb92c1fa4fb693ed63a9fb705f3d9208b236f2f67f7289"
+    },
+    {
+      "path": "references/captures/github-repo-home/layout-default-1920.png",
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "default",
+      "capturedAt": "2026-12-18T21:22:28.089Z",
+      "sha256": "42b82d323269b5290cfdf816a85eb6c754e3a054e922069140178d39787eebaa"
+    },
+    {
+      "path": "references/captures/github-repo-home/layout-releases-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "releases",
+      "capturedAt": "2026-12-18T21:23:34.148Z",
+      "sha256": "a3c3418c24fa5f59c5e8cdf700d062bd2ef49ff626afe570798f70a55f4b0caf"
+    },
+    {
+      "path": "references/captures/github-repo-home/layout-releases-834.png",
+      "viewport": {
+        "width": 834,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "releases",
+      "capturedAt": "2026-12-18T21:23:39.349Z",
+      "sha256": "adc787d971c210ffe40ad98dc9bb7cf4c7435d9f3a2bb8193a02003f60177d00"
+    },
+    {
+      "path": "references/captures/github-repo-home/layout-releases-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "releases",
+      "capturedAt": "2026-12-18T21:23:47.338Z",
+      "sha256": "5c8391cab911d2ed01333f77436048a0076ff4fe0e742fafcf8a0f18078ba161"
+    }
+  ],
+  "measured": [
+    {
+      "target": "page header (1440)",
+      "property": "rect x,y,w,h",
+      "value": "80,168,1280,69"
+    },
+    {
+      "target": "page header (1920)",
+      "property": "rect x,y,w,h",
+      "value": "320,168,1280,69"
+    },
+    {
+      "target": "file list column (1440)",
+      "property": "rect x,y,w,h",
+      "value": "112,309,904,3720"
+    },
+    {
+      "target": "About column (1440)",
+      "property": "rect x,y,w,h",
+      "value": "1032,237,328,3824"
+    },
+    {
+      "target": "file list column (834)",
+      "property": "rect x,y,w,h",
+      "value": "16,293,538,4270"
+    },
+    {
+      "target": "About column (834)",
+      "property": "rect x,y,w,h",
+      "value": "570,221,264,4374"
+    },
+    {
+      "target": "repo tab bar (1920)",
+      "property": "left edge of first tab",
+      "value": "24px (content container starts at 352px)"
+    },
+    {
+      "target": "readme paragraph (834)",
+      "property": "width and characters per line",
+      "value": "472px, about 60ch"
+    },
+    {
+      "target": "readme paragraph (1440)",
+      "property": "width and characters per line",
+      "value": "838px, about 106ch"
+    },
+    {
+      "target": "releases page sidebar (1440)",
+      "property": "rect x,y,w,h",
+      "value": "0,168,296,900 (sticky)"
+    },
+    {
+      "target": "issues page sidebar (1440)",
+      "property": "rect x,y,w,h",
+      "value": "0,168,256,732 (sticky)"
+    },
+    {
+      "target": "delivered CSS",
+      "property": "@media width conditions most used",
+      "value": "(width>=768px) x112; (width>=48rem) x80; (width>=1012px) x62; (width>=544px) x59"
+    }
+  ],
+  "visual": {
+    "composition": "Three bands: a black global bar, a grey repo header holding the breadcrumb and a seven-tab row, then a white body. The body is one centred container with a wide file list on the left and a narrow About column on the right. The tab row is pinned to the left edge of the viewport while the body is centred, so at 1920px the two do not share a left edge.",
+    "hierarchy": "The repo name and the action buttons (Notifications, Fork, Star) lead, then the branch selector and green Code button, then the commit bar, then the file list. The About column is secondary: grey and blue text with no panel border. The green Code button is the only filled control in the body.",
+    "layout": "Observed: file list 904px and About column 328px at 1440px inside a 1280px container, 112px and 1032px left edges. At 834px the list is 538px and the About column 264px, so commit messages are cut with an ellipsis. At 390px About moves above the file list. Observed on the Releases screen: a 296px sticky left sidebar replaces the About column, and at 390px it becomes an icon button beside the title.",
+    "spacing": "Rows in the file list are about 41px apart with a hairline between them. The commit bar above the list is one row of about 52px. Page-header padding to the file toolbar is about 24px. Values are read from the capture; only rects are in measured.",
+    "typography": "One sans family. List rows are about 14px, the repo name is visibly larger and bold, About body text is slightly larger than the rows. Sizes were judged from pixels, not measured. Commit messages are truncated to one line and the age column is right-aligned.",
+    "color": "Neutral greys, blue for links and folder icons, green for the Code button and the Latest badge. Topic chips use a pale blue fill.",
+    "surfaces": "The file list is one bordered, rounded card with a grey header row. The About column has no card. The page header is a grey band with a bottom hairline.",
+    "icons": "Outline icons about 16px, in grey, left of each label. Folders are blue, files grey."
+  },
+  "interaction": {
+    "observed": [
+      "Active tab in the repo tab row has an orange underline",
+      "The branch selector and Code button are dropdown triggers shown in their closed state"
+    ],
+    "notObserved": [
+      "Hover, focus and keyboard behaviour were not captured",
+      "Dropdown contents were not opened",
+      "Signed-in layout was not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 834px the About column stays beside the list; at 390px it is stacked above the file list and the tab row shows only Code and Issues plus a More menu. The container is capped at 1280px, so 1440px and 1920px differ only in side margins. The file list never exceeds 904px and the readme line stays near 106ch."
+  },
+  "accessibility": [
+    "Tabs and folder rows are links with text, not icon-only. Contrast was not measured."
+  ],
+  "principles": [
+    "Cap the content container and centre it; give the primary list a fixed width and let the secondary column hold its width until a clear breakpoint",
+    "Keep the supporting column beside the list until the list column would truncate its main text; stack it above only when it must",
+    "Make the global navigation and the content container share a left edge, or accept that they will not"
+  ],
+  "implementation": [
+    "Use a two-column wrapper with a primary column and a fixed-width secondary column of about 25 percent, stacked below a tablet breakpoint",
+    "Truncate commit-style text to one line and keep the date column right-aligned"
+  ],
+  "doNotCopy": [
+    "The left-pinned tab row beside a centred body: it creates a 330px edge mismatch at 1920px and would look like an error in a product that has no reason for it",
+    "Keeping the About column beside the list at 834px when the list text must truncate to fit"
+  ],
+  "limitations": [
+    "Signed-out view of one public repository. A repository with a different readme or more topics changes the page height, not the column widths",
+    "Computed rects show one viewport each; the CSS authored for the columns was not read",
+    "The URL redirected from facebook/react to react/react on the capture date"
+  ],
+  "confidence": "medium",
+  "provenance": {
+    "capturedBy": "layout-probe",
+    "method": "Headless Chromium, unauthenticated, bounding rects and computed layout read from the DOM at 390, 834, 1440 and 1920px",
+    "rightsHolder": "GitHub, Inc.",
+    "license": "All rights reserved",
+    "redistributable": false
+  },
+  "review": {
+    "status": "draft",
+    "reviewedBy": null,
+    "notes": "Written for the layout case study case-layout-github."
+  }
+}

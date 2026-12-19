@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-side-panel</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#8a8a92;--accent:#1f4fd8;--on-accent:#fff;--ctl:2.5rem}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#6b6b73;--accent:#8fb0ff;--on-accent:#10151f}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+h1{font-size:1.5rem;line-height:1.2;margin:0 0 .75rem}
+.host{container:sp / inline-size}
+.btn{min-block-size:var(--ctl);padding:.25rem 1rem;font:inherit;font-weight:600;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+
+/* Structure */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding:1rem}
+main{min-inline-size:0}
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;min-inline-size:0}
+.panel[data-open]{display:flex;flex-direction:column}
+.panel > header{flex:none;display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;border-block-end:1px solid var(--line)}
+.panel h2{margin:0;font-size:1.0625rem;line-height:1.3;overflow-wrap:anywhere}
+.panel .pb{flex:1 1 auto;min-block-size:0;overflow:auto;padding:1rem;display:grid;gap:.75rem;align-content:start}
+.panel .pb p{margin:0;overflow-wrap:anywhere}
+.close{flex:none;min-inline-size:2.25rem;min-block-size:2.25rem;padding:0;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px}
+.list{list-style:none;margin:0;padding:0;display:grid;border:1px solid var(--line);border-radius:8px}
+.list li + li{border-block-start:1px solid var(--line)}
+.row{display:grid;gap:.125rem;inline-size:100%;text-align:start;min-block-size:3rem;padding:.5rem .75rem;font:inherit;color:inherit;background:transparent;border:0;min-inline-size:0}
+.row[aria-expanded=true]{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent)}
+.rt{font-weight:600;overflow-wrap:anywhere}
+.rs{font-size:.875rem;color:var(--muted)}
+/* wide: panel beside the list, sticky, own scroll */
+@container sp (inline-size >= 64rem){
+  .layout:has(.panel[data-open]){grid-template-columns:minmax(20rem,1fr) 22rem;align-items:start}
+  .panel[data-open]{position:sticky;inset-block-start:1rem;align-self:start;max-block-size:calc(100dvh - 2rem)}
+}
+/* narrow: the same element becomes a modal sheet */
+@container sp (inline-size < 64rem){
+  .panel[data-open]{position:fixed;inset-block:0;inset-inline-end:0;inline-size:min(100%,26rem);border-radius:0;z-index:10;box-shadow:0 0 0 100vmax rgb(0 0 0 / .45)}
+}
+</style>
+</head>
+<body>
+<div class="host">
+<div class="layout" id="layout">
+<main id="main">
+<h1>Payment runs</h1>
+<ul class="list">
+<li><button class="row" type="button" data-id="0"><span class="rt">Payment run 2026-12-18</span><span class="rs">Scheduled · 42 items</span></button></li>
+<li><button class="row" type="button" data-id="1"><span class="rt">Refund batch for the Wolfeschlegelsteinhausenbergerdorff-Montgomery subsidiary</span><span class="rs">Needs review</span></button></li>
+<li><button class="row" type="button" data-id="2"><span class="rt">ledger_reconciliation_exceptions_batch_20261103_wolfeschlegelsteinhausenbergerdorff</span><span class="rs">Draft</span></button></li>
+<li><button class="row" type="button" data-id="3"><span class="rt">Card programme settlement</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="4"><span class="rt">Payroll December</span><span class="rs">Scheduled</span></button></li>
+<li><button class="row" type="button" data-id="5"><span class="rt">Vendor onboarding checks</span><span class="rs">Needs review</span></button></li>
+<li><button class="row" type="button" data-id="6"><span class="rt">Tax remittance Q4</span><span class="rs">Draft</span></button></li>
+<li><button class="row" type="button" data-id="7"><span class="rt">Treasury sweep</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="8"><span class="rt">Payment run 2026-11-30</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="9"><span class="rt">Payment run 2026-11-29</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="10"><span class="rt">Payment run 2026-11-28</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="11"><span class="rt">Payment run 2026-11-27</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="12"><span class="rt">Payment run 2026-11-26</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="13"><span class="rt">Payment run 2026-11-25</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="14"><span class="rt">Payment run 2026-11-24</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="15"><span class="rt">Payment run 2026-11-23</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="16"><span class="rt">Payment run 2026-11-22</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="17"><span class="rt">Payment run 2026-11-21</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="18"><span class="rt">Payment run 2026-11-20</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="19"><span class="rt">Payment run 2026-11-19</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="20"><span class="rt">Payment run 2026-11-18</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="21"><span class="rt">Payment run 2026-11-17</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="22"><span class="rt">Payment run 2026-11-16</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="23"><span class="rt">Payment run 2026-11-15</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="24"><span class="rt">Payment run 2026-11-14</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="25"><span class="rt">Payment run 2026-11-13</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="26"><span class="rt">Payment run 2026-11-12</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="27"><span class="rt">Payment run 2026-11-11</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="28"><span class="rt">Payment run 2026-11-10</span><span class="rs">Paid</span></button></li>
+<li><button class="row" type="button" data-id="29"><span class="rt">Payment run 2026-11-09</span><span class="rs">Paid</span></button></li>
+</ul>
+</main>
+<aside class="panel" id="panel" aria-labelledby="pt" tabindex="-1">
+  <header><h2 id="pt">Details</h2><button class="close" id="pc" type="button" aria-label="Close details">✕</button></header>
+  <div class="pb" id="pbody" tabindex="0" role="region" aria-label="Details content"></div>
+</aside>
+</div>
+</div>
+<script>
+const panel=document.getElementById('panel'),main=document.getElementById('main'),host=document.querySelector('.host'),pt=document.getElementById('pt'),pbody=document.getElementById('pbody');
+let last=null;
+const isNarrow=()=>host.getBoundingClientRect().width<1024;
+function openFor(btn){
+  last=btn;document.querySelectorAll('.row').forEach(r=>r.setAttribute('aria-expanded',String(r===btn)));
+  pt.textContent=btn.querySelector('.rt').textContent;
+  pbody.innerHTML='<p>Status: '+btn.querySelector('.rs').textContent+'</p>'+Array.from({length:14},(_,i)=>'<p>Line '+(i+1)+': beneficiary, amount, reference and the expected value date for this payment.</p>').join('');
+  panel.setAttribute('data-open','');
+  if(isNarrow()){main.inert=true;panel.focus()}else{main.inert=false}
+}
+function closeIt(){panel.removeAttribute('data-open');main.inert=false;document.querySelectorAll('.row').forEach(r=>r.setAttribute('aria-expanded','false'));if(last)last.focus()}
+document.querySelectorAll('.row').forEach(b=>{b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>openFor(b))});
+document.getElementById('pc').addEventListener('click',closeIt);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.hasAttribute('data-open'))closeIt()});
+new ResizeObserver(()=>{if(panel.hasAttribute('data-open')){main.inert=isNarrow()}}).observe(host);
+
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+window.checks=(width)=>{
+  const out=[];const rows=q('.row');
+  if(panel.hasAttribute('data-open'))closeIt();
+  scrollTo(0,0);
+  const narrow=isNarrow();
+  out.push({name:'closed panel takes no space and list is full width',pass:R(panel).width===0&&R(main).width>=R(document.getElementById('layout')).width-33,detail:'panel '+R(panel).width});
+  // open the long-title row
+  const btn=rows[1];btn.focus();btn.click();
+  const pr=R(panel),mr=R(main);
+  out.push({name:'opening sets aria-expanded on the opener only',pass:rows.filter(r=>r.getAttribute('aria-expanded')==='true').length===1&&btn.getAttribute('aria-expanded')==='true'});
+  if(!narrow){
+    out.push({name:'wide: panel sits beside the list, no overlap',pass:pr.left>=mr.right-0.5&&mr.width>=320,detail:`list ${Math.round(mr.width)}px, panel ${Math.round(pr.width)}px`});
+    const lt=R(rows[1]).top;
+    scrollTo(0,500);
+    out.push({name:'wide: panel stays in view while the page scrolls (sticky)',pass:Math.abs(R(panel).top-16)<=1&&R(panel).bottom<=innerHeight+0.5,detail:`top ${Math.round(R(panel).top)}`});
+    scrollTo(0,0);
+    out.push({name:'wide: list stays operable (not inert)',pass:!main.inert});
+    out.push({name:'wide: panel body is its own scroller within the viewport',pass:pbody.scrollHeight>pbody.clientHeight&&R(panel).height<=innerHeight-31,detail:`${pbody.scrollHeight}/${pbody.clientHeight}`});
+  }else{
+    out.push({name:'narrow: panel is a sheet inside the viewport',pass:pr.left>=-0.5&&pr.right<=innerWidth+0.5&&pr.top>=-0.5&&pr.bottom<=innerHeight+0.5&&getComputedStyle(panel).position==='fixed',detail:`${Math.round(pr.left)}-${Math.round(pr.right)}`});
+    out.push({name:'narrow: list is inert and focus moved into the panel',pass:main.inert&&panel.contains(document.activeElement)||document.activeElement===panel});
+    out.push({name:'narrow: panel body scrolls inside the sheet',pass:pbody.scrollHeight>pbody.clientHeight&&['auto','scroll'].includes(getComputedStyle(pbody).overflowY)});
+  }
+  out.push({name:'long title wraps inside the header',pass:pt.scrollWidth<=pt.clientWidth+1&&R(pt).right<=R(document.getElementById('pc')).left+0.5});
+  out.push({name:'close target at least 24px',pass:R(document.getElementById('pc')).width>=24&&R(document.getElementById('pc')).height>=24});
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,ok:R(panel).right<=innerWidth+0.5&&R(panel).bottom<=innerHeight+0.5||!narrow}));
+  out.push({name:'text at 200% does not overflow',pass:o.s<=o.c&&o.ok,detail:`${o.s}/${o.c}`});
+  closeIt();
+  out.push({name:'closing returns focus to the opener',pass:document.activeElement===btn&&!main.inert});
+  openFor(btn);scrollTo(0,0);   // leave the panel open so a screenshot shows it; the next checks() call closes it first
+  return out;
+};
+</script>
+</body>
+</html>

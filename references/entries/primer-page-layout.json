@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "captureDate": "2026-12-18",
+  "directions": [
+    "quiet"
+  ],
+  "provenance": {
+    "rightsHolder": "GitHub, Inc.",
+    "capturedBy": "layout-probe tool",
+    "method": "Headless Chromium, unauthenticated, computed styles and delivered CSS read from the DOM at 390, 834, 1440 and 1920 px",
+    "license": "All rights reserved unless stated by the owner",
+    "redistributable": false
+  },
+  "review": {
+    "status": "draft",
+    "reviewedBy": null,
+    "notes": "Written from captures and published source; not independently reviewed."
+  },
+  "id": "primer-page-layout",
+  "name": "Primer React PageLayout (Storybook pull request story)",
+  "source": "GitHub Primer",
+  "url": "https://primer.style/react/storybook/iframe.html?id=components-pagelayout-features--pull-request-page&viewMode=story",
+  "evidenceType": "production-docs",
+  "productCategory": "Design system component: page layout with header, content and side pane",
+  "patterns": [
+    "app-shell",
+    "detail-panel",
+    "header-toolbar"
+  ],
+  "tags": [
+    "flex-page-layout",
+    "pane-moves-below",
+    "named-width-caps",
+    "parent-owned-gap"
+  ],
+  "summary": "Storybook render of the Primer PageLayout: a header, a main column and a right pane in one flex row. The pane keeps 256 to 296 px, the main column takes the rest, and below 768 px the pane drops under the content.",
+  "captures": [
+    {
+      "path": "references/captures/primer-page-layout/layout-pull-request-page-390.png",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "pull-request-page",
+      "capturedAt": "2026-12-18T21:33:29.533Z",
+      "sha256": "eb50336a1f45d2383cba7c6fb2574a00cec154bb85fad320fe5450fea0361949"
+    },
+    {
+      "path": "references/captures/primer-page-layout/layout-pull-request-page-834.png",
+      "viewport": {
+        "width": 834,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "pull-request-page",
+      "capturedAt": "2026-12-18T21:33:33.005Z",
+      "sha256": "a6a7a6ca207e57bd9b609680888f64eed05820cc8a2a6130a513632abec0b094"
+    },
+    {
+      "path": "references/captures/primer-page-layout/layout-pull-request-page-1440.png",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "pull-request-page",
+      "capturedAt": "2026-12-18T21:33:36.547Z",
+      "sha256": "29f0d76af1e0c4860e25463391b8d0db27bf073010f64c8bc19b9e86271f3d96"
+    },
+    {
+      "path": "references/captures/primer-page-layout/layout-pull-request-page-1920.png",
+      "viewport": {
+        "width": 1920,
+        "height": 900
+      },
+      "fullPage": false,
+      "colorScheme": "light",
+      "state": "pull-request-page",
+      "capturedAt": "2026-12-18T21:33:40.031Z",
+      "sha256": "b2261c32864de3bdb2dfa9125c83d265151cb9940e48f36a7607a0c4dd896bb5"
+    }
+  ],
+  "measured": [
+    {
+      "target": "PageLayout.Header @1440",
+      "property": "rect [x,y,w,h]",
+      "value": "80,40,1280,133"
+    },
+    {
+      "target": "PageLayout.Header @1920",
+      "property": "rect [x,y,w,h]",
+      "value": "320,40,1280,133"
+    },
+    {
+      "target": "main @1920",
+      "property": "rect [x,y,w,h]",
+      "value": "320,197,960,274"
+    },
+    {
+      "target": "main @1440",
+      "property": "width",
+      "value": "960px"
+    },
+    {
+      "target": "pane @1440",
+      "property": "rect [x,y,w,h]",
+      "value": "1064,197,296,274"
+    },
+    {
+      "target": "main @834",
+      "property": "width",
+      "value": "498px"
+    },
+    {
+      "target": "pane @834",
+      "property": "rect [x,y,w,h]",
+      "value": "546,181,256,274"
+    },
+    {
+      "target": "main @390",
+      "property": "width",
+      "value": "326px"
+    },
+    {
+      "target": "content row @390",
+      "property": "direction",
+      "value": "column (pane stacked under main)"
+    },
+    {
+      "target": "content row @834",
+      "property": "display / direction",
+      "value": "flex / row"
+    },
+    {
+      "target": "page shell @1440",
+      "property": "gap between main and pane",
+      "value": "24px (1064 - 80 - 960)"
+    }
+  ],
+  "visual": {
+    "composition": "A title with a status pill, a tab row, then a two-column body: a bordered content box on the left and a plain metadata pane on the right. The whole page is a 1280 px block centred in the viewport at 1440 and 1920.",
+    "hierarchy": "The 32px-class title leads, the green Open pill is the only saturated object, tabs sit under a single rule. The pane is small grey text, so the main column wins attention by size alone.",
+    "layout": "Verified from computed style: the page root and the content row are display:flex, and the main column is a flex child. Source code (Primer React PageLayout.module.css) confirms flex with order variables, not a grid.",
+    "spacing": "Header, content and pane are separated by 24px at 1440 and 1920 (the library's normal spacing at 1012px and above), 16px at 834. Spacing is passed as margins from the layout, not as padding inside the pane.",
+    "typography": "System sans stack; title about 32px at weight 400 with a lighter issue number, metadata 12px at weight 600 for labels. Sizes are taken from the image and are approximate.",
+    "color": "White surface, grey text, one green status pill and blue branch chips. No dark scheme was captured.",
+    "surfaces": "Hairline borders and lightly rounded boxes; no shadows seen. The pane has no surface of its own, only a divider between its two groups.",
+    "icons": "One git-merge glyph in the status pill; tab row has no icons."
+  },
+  "interaction": {
+    "observed": [
+      "Tab row shows Conversation as the selected tab with a raised border and white fill"
+    ],
+    "notObserved": [
+      "Pane resizing, sticky pane and the narrow-viewport variants other than the default were not exercised",
+      "Hover and keyboard behaviour were not captured"
+    ]
+  },
+  "responsive": {
+    "evidence": "captured",
+    "notes": "At 390 the pane moves below the main column and its width becomes the full row; at 834 and above it sits beside main at 256 px, at 1440 and 1920 at 296 px. The tab row stays one row and wraps its last label at 390."
+  },
+  "accessibility": [
+    "Header, content and pane are separate landmark candidates in the source (aria-label props), but landmarks were not inspected in the capture"
+  ],
+  "principles": [
+    "Fix the side pane to a token width and let the main column take the remainder, so the content column is the only variable",
+    "Move the side pane under the content when the row cannot hold both, never shrink it below its token width",
+    "Cap the page at a named width and centre it, so the same page reads the same on 1440 and 1920"
+  ],
+  "implementation": [
+    "Use one flex row with a content region of flex 1 1 0 and min-width 0, and a pane of fixed width",
+    "Pass the gap between regions from the layout parent",
+    "Use a narrow-viewport rule to reorder the pane below the content"
+  ],
+  "doNotCopy": [
+    "The Primer width tokens (256, 296, 320 px) as universal pane sizes: they fit a metadata sidebar, not a navigation sidebar",
+    "The story's long-content box, which exists to test overflow and is clipped on purpose"
+  ],
+  "limitations": [
+    "A Storybook story, not a product page; content is placeholder",
+    "Computed styles show the result at one viewport, not what the author wrote",
+    "Only the light scheme and the pull-request story were captured"
+  ],
+  "confidence": "medium"
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero split</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.75rem;--gutter:1.25rem;--gap:2rem;--section:3rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap-any{overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:2.75rem;padding:0 1.25rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;text-decoration:none}
+.btn--primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.muted{color:var(--muted)}
+
+/* --- the pattern: copy first in the DOM, media second --- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);align-items:center;max-inline-size:76rem;margin-inline:auto;padding:var(--section) var(--gutter)}
+.hero-copy{display:grid;gap:1.25rem;justify-items:start;min-inline-size:0}
+.hero h1{font-size:clamp(2rem,1.25rem + 3.2vw,3.5rem);line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere;hyphens:auto}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-media{min-inline-size:0}
+.hero-media>*{display:block;inline-size:100%;aspect-ratio:4/3}
+@media (min-width:1024px){
+  .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4rem;padding-block:5rem}
+}
+.hero--text{grid-template-columns:minmax(0,40rem)}
+.eyebrow{font-size:.875rem;color:var(--muted)}
+.lede{color:var(--muted);font-size:1.125rem;max-inline-size:36rem}
+
+/* media stand-in: a product card */
+.product{display:grid;gap:.75rem;align-content:center;padding:1.25rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.product dl{display:grid;gap:.5rem}
+.product div{display:flex;justify-content:space-between;gap:1rem;padding-block:.375rem;border-block-end:1px solid var(--line)}
+.product dd{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="hero" id="a">
+  <div class="hero-copy">
+    <p class="eyebrow">Reconciliation for finance teams</p>
+    <h1>Close the books in two days, not nine, with multi-currency reconciliation</h1>
+    <p class="lede">Match every payout to its bank line automatically. Exceptions go to a person with the evidence attached. Docs: <span class="wrap-any">https://docs.ledgerly.example/guides/reconciliation/getting-started-with-multi-currency-matching</span></p>
+    <div class="hero-actions"><a class="btn btn--primary" href="#">Start free</a><a class="btn" href="#">Book a demo</a></div>
+  </div>
+  <div class="hero-media">
+    <div class="product" role="img" aria-label="Product preview: a reconciliation summary with four matched and one unmatched payout">
+      <strong>Reconciliation, Q3</strong>
+      <dl><div><dt>Matched</dt><dd>1,204</dd></div><div><dt>Unmatched</dt><dd>3</dd></div><div><dt>Difference</dt><dd>€0.00</dd></div><div><dt>Closed</dt><dd>Day 2</dd></div></dl>
+    </div>
+  </div>
+</header>
+<header class="hero hero--text" id="b">
+  <div class="hero-copy">
+    <h1>Release notes</h1>
+    <p class="lede">No visual for this page: the copy keeps its measure and is not stretched across the row.</p>
+    <div class="hero-actions"><a class="btn btn--primary" href="#">Subscribe</a></div>
+  </div>
+</header>
+<script>
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s);
+window.checks=(w)=>{
+  const out=[],hero=$("#a"),copy=hero.querySelector(".hero-copy"),media=hero.querySelector(".hero-media"),h1=hero.querySelector("h1"),cta=hero.querySelector(".btn--primary");
+  const wide=w>=1024;
+  out.push({name:"copy comes first in the DOM",pass:!!(copy.compareDocumentPosition(media)&4)});
+  out.push({name:wide?"copy and media sit side by side, copy on the left":"copy stacks above media",pass:wide?R(media).left>=R(copy).right-1&&Math.abs((R(copy).top+R(copy).height/2)-(R(media).top+R(media).height/2))<=2:R(media).top>=R(copy).bottom-1,detail:`copy ${Math.round(R(copy).top)}-${Math.round(R(copy).bottom)} media ${Math.round(R(media).top)}-${Math.round(R(media).bottom)}`});
+  out.push({name:"primary action is inside the first 900px screen",pass:R(cta).bottom<=innerHeight,detail:`bottom ${R(cta).bottom}`});
+  out.push({name:"headline is at most 6 lines and not clipped",pass:R(h1).height<=parseFloat(getComputedStyle(h1).lineHeight)*6+1&&h1.scrollWidth<=h1.clientWidth+1,detail:`${R(h1).height}`});
+  out.push({name:"actions are at least 44px tall",pass:[...hero.querySelectorAll(".btn")].every(b=>R(b).height>=44)});
+  const ratio=R(media.firstElementChild).width/R(media.firstElementChild).height;
+  out.push({name:"media box reserves at least 4:3 of space",pass:R(media.firstElementChild).height>=R(media.firstElementChild).width/4*3-1,detail:ratio.toFixed(2)});
+  const url=hero.querySelector(".wrap-any");
+  out.push({name:"long URL wraps inside the copy column",pass:R(url).right<=R(copy).right+1&&url.scrollWidth<=url.clientWidth+1});
+  const b=$("#b"),bc=b.querySelector(".hero-copy");
+  out.push({name:"text-only hero keeps its 40rem measure",pass:R(bc).width<=640.5&&R(bc).left>=0,detail:`${R(bc).width}`});
+  return out;
+};
+</script>
+</body>
+</html>

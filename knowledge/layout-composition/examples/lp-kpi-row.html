@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI row</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--gap:1rem;--pad:1rem;--tile-min:12rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+.demo{display:grid;gap:1.5rem;max-inline-size:80rem;margin-inline:auto;padding:1rem}
+.demo>section>h2{margin-block-end:.5rem;font-size:.8125rem;color:var(--muted);font-weight:600}
+.slot{max-inline-size:var(--slot,none)}
+.muted{color:var(--muted)}
+
+/* --- the pattern: tiles share rows through subgrid --- */
+.kpis{display:block}
+.kpis ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--tile-min)),1fr));gap:var(--gap)}
+.kpi{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.25rem;min-inline-size:0;padding:var(--pad);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.kpi-label{color:var(--muted);font-size:.8125rem;overflow-wrap:anywhere}
+.kpi-value{align-self:end;font-size:1.5rem;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi-delta{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.kpi[aria-busy=true] i{display:block;block-size:1rem;background:var(--sunken);border-radius:.25rem;inline-size:60%}
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 style="font-size:1.25rem">KPI row: three slots, same markup</h1>
+
+  <section aria-labelledby="a"><h2 id="a">Wide slot, 6 tiles (long label, huge value, missing delta, loading)</h2>
+    <div class="kpis slot"><ul>
+      <li class="kpi"><span class="kpi-label">Net revenue</span><span class="kpi-value">€12,480,330.42</span><span class="kpi-delta">▲ 4.2% vs last month</span></li>
+      <li class="kpi"><span class="kpi-label">Success rate</span><span class="kpi-value">98.7%</span><span class="kpi-delta">▼ 0.3 pt</span></li>
+      <li class="kpi"><span class="kpi-label">Average settlement time across all acquirers and payment methods, excluding weekends</span><span class="kpi-value">1.6 d</span><span class="kpi-delta">▲ 0.2 d</span></li>
+      <li class="kpi"><span class="kpi-label">Open disputes</span><span class="kpi-value">41</span><span class="kpi-delta">No comparison yet</span></li>
+      <li class="kpi" aria-busy="true"><span class="kpi-label">Refund volume</span><span class="kpi-value"><i></i><span class="vh" style="position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden">Loading</span></span><span class="kpi-delta"><i style="inline-size:40%"></i></span></li>
+      <li class="kpi"><span class="kpi-label">Payout_batch_20260930T235959Z_consolidated</span><span class="kpi-value">7</span><span class="kpi-delta">▲ 2</span></li>
+    </ul></div>
+  </section>
+
+  <section aria-labelledby="b"><h2 id="b">Narrow slot (22rem), 3 tiles</h2>
+    <div class="kpis slot" style="--slot:22rem"><ul>
+      <li class="kpi"><span class="kpi-label">Volume</span><span class="kpi-value">€4.82M</span><span class="kpi-delta">▲ 4.2%</span></li>
+      <li class="kpi"><span class="kpi-label">Success rate</span><span class="kpi-value">98.7%</span><span class="kpi-delta">▼ 0.3 pt</span></li>
+      <li class="kpi"><span class="kpi-label">Disputes</span><span class="kpi-value">41</span><span class="kpi-delta">▲ 6</span></li>
+    </ul></div>
+  </section>
+
+  <section aria-labelledby="c"><h2 id="c">One tile</h2>
+    <div class="kpis slot"><ul>
+      <li class="kpi"><span class="kpi-label">Balance</span><span class="kpi-value">€48,210.00</span><span class="kpi-delta">Updated 2 min ago</span></li>
+    </ul></div>
+  </section>
+</main>
+<script>
+const R=e=>e.getBoundingClientRect(),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],gap=16,min=192;
+  const rowsOf=tiles=>{const m=new Map();tiles.forEach(t=>{const k=Math.round(R(t).top);m.set(k,[...(m.get(k)||[]),t])});return [...m.values()]};
+  const lists=$$(".kpis");
+  lists.forEach((box,i)=>{
+    const ul=box.querySelector("ul"),tiles=[...ul.children],cw=R(ul).width;
+    const rows=rowsOf(tiles),cols=rows[0].length;
+    const fit=Math.max(1,Math.floor((cw+gap)/(min+gap))),want=Math.min(fit,tiles.length);
+    out.push({name:`slot ${i+1}: ${want} column(s) at container width ${Math.round(cw)}`,pass:cols===want,detail:`got ${cols}`});
+    out.push({name:`slot ${i+1}: tiles in a row have equal height`,pass:rows.every(r=>r.every(t=>Math.abs(R(t).height-R(r[0]).height)<=1))});
+    out.push({name:`slot ${i+1}: value bottoms and deltas share a line across each row`,pass:rows.every(r=>r.every(t=>Math.abs(R(t.children[1]).bottom-R(r[0].children[1]).bottom)<=1&&Math.abs(R(t.children[2]).top-R(r[0].children[2]).top)<=1)),detail:rows.map(r=>r.map(t=>Math.round(R(t.children[1]).bottom)).join(",")).join(" | ")});
+    out.push({name:`slot ${i+1}: nothing clipped or overflowing a tile`,pass:tiles.every(t=>[...t.children].every(c=>c.scrollWidth<=c.clientWidth+1&&R(c).right<=R(t).right+1&&R(c).bottom<=R(t).bottom+1))});
+  });
+  const one=$$(".kpis")[2].querySelector(".kpi"),many=$$(".kpis")[0].querySelector(".kpi");
+  out.push({name:"a lone tile keeps tile width (not stretched across the page) when the slot is wide",pass:w<600||R(one).width<=R($$(".kpis")[2]).width,detail:`${R(one).width}`});
+  out.push({name:"loading tile keeps its place and is announced",pass:!!$$(".kpi[aria-busy=true]").length&&R($$(".kpi[aria-busy=true]")[0]).height>40});
+  return out;
+};
+</script>
+</body>
+</html>

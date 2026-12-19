@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table overflow</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--gutter:1rem;--shade:rgb(0 0 0 / .18);--max-h:24rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff;--shade:rgb(0 0 0 / .6)}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.page{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;max-inline-size:80rem;margin-inline:auto;padding:var(--gutter)}
+.page>h1{font-size:1.25rem}
+.muted{color:var(--muted)}
+
+/* --- the pattern: the wide part scrolls inside the page, not the page --- */
+.scroll{max-block-size:var(--max-h);overflow:auto;border:1px solid var(--line);border-radius:var(--radius);
+  background:
+    linear-gradient(to right,var(--surface) 30%,transparent) left / 2rem 100% no-repeat local,
+    linear-gradient(to left,var(--surface) 30%,transparent) right / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,var(--shade),transparent) left / .75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,var(--shade),transparent) right / .75rem 100% no-repeat scroll,
+    var(--surface)}
+table{border-collapse:separate;border-spacing:0;inline-size:100%;min-inline-size:max-content}
+caption{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+th,td{padding:.5rem .75rem;border-block-end:1px solid var(--line);text-align:start;vertical-align:top;background:var(--surface)}
+thead th{position:sticky;inset-block-start:0;z-index:2;font-size:.8125rem;color:var(--muted)}
+th[scope=row],thead th:first-child{position:sticky;inset-inline-start:0;z-index:1;max-inline-size:8rem;font-weight:600;overflow-wrap:anywhere;box-shadow:1px 0 0 var(--line)}
+thead th:first-child{z-index:3}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.id{max-inline-size:12rem;overflow-wrap:anywhere}
+.note{min-inline-size:14rem;max-inline-size:22rem}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Supplier payments, September</h1>
+  <p class="muted" id="cap">Payments by supplier. Scroll the table sideways for more columns; the supplier column stays in view.</p>
+  <div class="scroll" id="sc" role="region" aria-labelledby="cap" tabindex="0">
+    <table>
+      <caption>Payments by supplier, September</caption>
+      <thead><tr><th scope="col">Supplier</th><th scope="col">Invoice</th><th scope="col">Due</th><th scope="col">Method</th><th scope="col" class="num">Net</th><th scope="col" class="num">VAT</th><th scope="col" class="num">Total</th><th scope="col">Note</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const rows=[
+ ["Northwind Traders","INV-20931","12 Oct","SEPA","1,240.00","260.40","1,500.40","Paid early for discount"],
+ ["Contoso Ltd. (consulting, travel and expenses for the Q3 program office rollout)","INV-20877","14 Oct","SWIFT","15,128.10","3,177.30","18,305.40",""],
+ ["Fabrikam","pay_3PqL2eAbCdEfGhIjKlMnOpQrStUvWxYz0123456789","15 Oct","Card","200.00","40.00","240.00","Disputed: duplicate charge, see ticket 48213 for the full thread and the bank reference"],
+ ["Wide World Importers","INV-20810","18 Oct","SEPA","3,297.52","692.48","3,990.00",""],
+ ["Tailspin Toys","INV-20799","18 Oct","SEPA","341.12","71.63","412.75",""],
+ ["Litware","INV-20744","20 Oct","SWIFT","8,181.82","1,718.18","9,900.00","Quarterly"],
+ ["Adatum","INV-20731","21 Oct","SEPA","932.13","196.00","1,128.13",""],
+ ["Proseware","INV-20690","22 Oct","Card","61.98","13.02","75.00",""],
+ ["Lucerne Publishing","INV-20688","25 Oct","SEPA","1,983.47","416.53","2,400.00",""],
+ ["Margie's Travel","INV-20650","26 Oct","SEPA","528.35","110.95","639.30",""],
+ ["Trey Research","INV-20641","28 Oct","SWIFT","826.45","173.55","1,000.00","Failed once, retried"],
+ ["Coho Winery","INV-20602","30 Oct","SEPA","262.81","55.19","318.00",""]];
+document.getElementById("tb").innerHTML=rows.map(r=>`<tr><th scope="row">${r[0]}</th><td class="id">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td><td class="note">${r[7]||'<span class="muted">—</span>'}</td></tr>`).join("");
+
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],sc=$("#sc"),page=$(".page");
+  const over=sc.scrollWidth>sc.clientWidth+1;
+  out.push({name:"the page itself never scrolls sideways; any overflow lives in the region",pass:document.documentElement.scrollWidth<=document.documentElement.clientWidth&&R(sc).right<=R(page).right+.5,detail:`region ${sc.scrollWidth}/${sc.clientWidth}`});
+  out.push({name:"region is keyboard focusable and named",pass:sc.tabIndex===0&&!!document.getElementById(sc.getAttribute("aria-labelledby"))});
+  const bg=getComputedStyle(sc).backgroundAttachment;
+  out.push({name:"a scroll cue exists (edge shadows via background-attachment: local + scroll)",pass:/local/.test(bg)&&/scroll/.test(bg),detail:bg});
+  out.push({name:"narrow screens do scroll the region (320 to 1024 must overflow)",pass:w>=1440||over,detail:`${sc.scrollWidth} vs ${sc.clientWidth}`});
+  sc.scrollTop=80;const th=R($("thead th")),rg=R(sc);
+  out.push({name:"header row stays at the top when the region scrolls down",pass:sc.scrollTop>40&&Math.abs(th.top-rg.top-1)<=2,detail:`${th.top} vs ${rg.top}`});
+  sc.scrollTop=0;
+  if(over){
+    sc.scrollLeft=120;const f=R($("tbody th")),r2=R(sc);
+    out.push({name:"first column stays at the left edge when scrolled sideways",pass:sc.scrollLeft>60&&Math.abs(f.left-r2.left-1)<=2,detail:`${f.left} vs ${r2.left}`});
+    out.push({name:"the sticky column leaves room: at most 50% of the region",pass:R($("tbody th")).width<=r2.width*.5+1,detail:`${R($("tbody th")).width} of ${r2.width}`});
+    sc.scrollLeft=0;
+  }
+  const num=$$("td.num");
+  out.push({name:"numeric columns are right-aligned with two decimals",pass:num.every(c=>/^(end|right)$/.test(getComputedStyle(c).textAlign)&&/\.\d\d$/.test(c.textContent)&&getComputedStyle(c).fontVariantNumeric.includes("tabular-nums"))});
+  out.push({name:"a missing note shows a dash",pass:$$("td.note").every(c=>c.textContent.trim().length>0)});
+  const id=$$(".id,tbody th");
+  out.push({name:"long supplier name and unbroken id wrap inside their cells",pass:id.every(c=>c.scrollWidth<=c.clientWidth+1),detail:id.filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>c.textContent.slice(0,10)).join("|")});
+  return out;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data page</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--gap:1rem;--gutter:1rem;--row:2.75rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.btn,.field{min-block-size:2.25rem;padding:0 .75rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit}
+.btn{display:inline-flex;align-items:center;font-weight:500}
+.btn[disabled]{opacity:.6}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums;text-align:end}
+.wrap-any{overflow-wrap:anywhere}
+
+/* --- the pattern: header, tools, one scrolling region, pinned footer --- */
+.page{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:var(--gap);block-size:100dvh;max-inline-size:90rem;margin-inline:auto;padding:var(--gutter)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem}
+.head h1{font-size:1.25rem}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem}
+.tools .field[type=search]{flex:1 1 14rem;min-inline-size:0}
+.region{min-block-size:0;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+@media (max-height:37.5rem){.page{block-size:auto}.region{overflow:visible}}
+
+/* table inside the region */
+table{inline-size:100%;min-inline-size:44rem;border-collapse:separate;border-spacing:0}
+th,td{padding:.5rem .75rem;border-block-end:1px solid var(--line);text-align:start;vertical-align:top;background:var(--surface)}
+thead th{position:sticky;inset-block-start:0;z-index:2;font-size:.8125rem;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{position:sticky;inset-inline-start:0;z-index:1;max-inline-size:9rem}
+thead th:first-child{z-index:3}
+td.ref{max-inline-size:12rem}
+td.num,th.num{text-align:end}
+.skel i{display:block;block-size:1rem;background:var(--sunken);border-radius:.25rem}
+.empty{display:none;place-content:center;gap:.25rem;block-size:100%;min-block-size:10rem;padding:1rem;text-align:center}
+
+/* states: same region, same footer */
+.page[data-state=loading] .s-loaded,.page[data-state=empty] table,.page[data-state=loaded] .s-loading{display:none}
+.page[data-state=loading] .s-loading,.page[data-state=empty] .empty{display:table-row-group}
+.page[data-state=empty] .empty{display:grid}
+.page[data-state=empty] .pager button{opacity:.6}
+.demo{display:flex;gap:.5rem}
+</style>
+</head>
+<body>
+<div class="page" data-state="loaded" id="page">
+  <header class="head">
+    <h1>Transactions</h1>
+    <p class="muted">Acme Operations account · amounts in EUR</p>
+  </header>
+  <form class="tools" role="search" aria-label="Filter transactions">
+    <input class="field" type="search" aria-label="Search payee or reference" placeholder="Search payee or reference">
+    <select class="field" aria-label="Category"><option>All categories</option><option>Travel</option><option>Software</option></select>
+    <select class="field" aria-label="Status"><option>Any status</option><option>Settled</option><option>Failed</option></select>
+    <button class="btn" type="button">Export</button>
+    <span class="demo" role="group" aria-label="Demo state"><button class="btn" type="button" data-set="loaded">Loaded</button><button class="btn" type="button" data-set="loading">Loading</button><button class="btn" type="button" data-set="empty">Empty</button></span>
+  </form>
+  <section class="region" id="region" role="region" aria-label="Transactions table" tabindex="0">
+    <table aria-busy="false">
+      <thead><tr><th scope="col">Payee</th><th scope="col">Date</th><th scope="col">Reference</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col" class="num">Amount</th></tr></thead>
+      <tbody class="s-loaded" id="rows"></tbody>
+      <tbody class="s-loading" aria-hidden="true" id="skel"></tbody>
+    </table>
+    <div class="empty" role="status"><p><strong>No transactions match these filters</strong></p><p class="muted">Clear a filter or widen the date range.</p></div>
+  </section>
+  <footer class="pager">
+    <p class="muted" id="count">1–20 of 1,248</p>
+    <span><button class="btn" type="button" disabled>Previous</button> <button class="btn" type="button">Next</button></span>
+  </footer>
+</div>
+<script>
+const data=[
+ ["Northwind Traders","12 Nov","INV-20931","Software","Settled","1,240.00"],
+ ["Contoso Ltd. (consulting, travel and expenses for the Q3 program office rollout)","12 Nov","INV-20877","Travel","Settled","18,305.40"],
+ ["Fabrikam","11 Nov","pay_3PqL2eAbCdEfGhIjKlMnOpQrStUvWxYz0123456789","Software","Failed","240.00"],
+ ["Lily's Eatery","11 Nov","CARD-5521","","Settled","86.20"],
+ ["Wide World Importers","10 Nov","INV-20810","Supplies","Settled","3,990.00"],
+ ["Tailspin Toys","10 Nov","INV-20799","Supplies","Settled","412.75"],
+ ["Litware","09 Nov","INV-20744","Software","Settled","9,900.00"],
+ ["Adatum","09 Nov","INV-20731","Travel","Settled","1,128.10"],
+ ["Proseware","08 Nov","INV-20690","Software","Settled","75.00"],
+ ["Lucerne Publishing","08 Nov","INV-20688","Marketing","Settled","2,400.00"],
+ ["Margie's Travel","07 Nov","INV-20650","Travel","Settled","640.30"],
+ ["Trey Research","07 Nov","INV-20641","Software","Failed","1,000.00"],
+ ["Coho Winery","06 Nov","INV-20602","Supplies","Settled","318.00"],
+ ["Blue Yonder Airlines","06 Nov","INV-20599","Travel","Settled","5,214.90"],
+ ["Alpine Ski House","05 Nov","INV-20551","Marketing","Settled","780.00"],
+ ["Humongous Insurance","05 Nov","INV-20540","Insurance","Settled","12,000.00"],
+ ["Relecloud","04 Nov","INV-20502","Software","Settled","49.00"],
+ ["VanArsdel","04 Nov","INV-20490","Supplies","Settled","205.50"],
+ ["Woodgrove Bank","03 Nov","INV-20471","Fees","Settled","18.00"],
+ ["Southridge Video","03 Nov","INV-20460","Marketing","Settled","1,650.00"]];
+document.getElementById("rows").innerHTML=data.map(([p,d,r,c,s,a])=>`<tr><th scope="row" class="wrap-any" style="font-weight:500">${p}</th><td>${d}</td><td class="ref wrap-any">${r}</td><td>${c||'<span class="muted">—</span>'}</td><td>${s}</td><td class="num">${a}</td></tr>`).join("");
+document.getElementById("skel").innerHTML=Array.from({length:8},()=>`<tr class="skel"><td><i style="inline-size:70%"></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td><td><i></i></td></tr>`).join("");
+const page=document.getElementById("page");
+page.addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(b){page.dataset.state=b.dataset.set;page.querySelector("table").setAttribute("aria-busy",b.dataset.set==="loading")}});
+
+const R=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],region=$("#region"),pager=$(".pager"),tools=$(".tools"),page=$("#page");
+  out.push({name:"footer stays inside the viewport in every state",pass:["loaded","loading","empty"].every(s=>{page.dataset.state=s;return R(pager).bottom<=innerHeight+.5}),detail:`bottom ${R(pager).bottom} of ${innerHeight}`});
+  const h={};for(const s of ["loaded","loading","empty"]){page.dataset.state=s;h[s]=Math.round(R(region).height)}page.dataset.state="loaded";
+  out.push({name:"region keeps the same height in loaded, loading and empty",pass:h.loaded===h.loading&&h.loaded===h.empty,detail:JSON.stringify(h)});
+  out.push({name:"the region scrolls, not the page",pass:region.scrollHeight>region.clientHeight+10&&document.documentElement.scrollHeight<=innerHeight+1,detail:`region ${region.scrollHeight}/${region.clientHeight}, page ${document.documentElement.scrollHeight}`});
+  out.push({name:"region is keyboard focusable and named",pass:region.tabIndex===0&&!!region.getAttribute("aria-label")});
+  region.scrollTop=120;
+  const th=R($("thead th")),rg=R(region);
+  out.push({name:"header row sticks to the top of the region after scrolling",pass:region.scrollTop>50&&Math.abs(th.top-rg.top-1)<=2,detail:`th ${th.top} region ${rg.top} scrollTop ${region.scrollTop}`});
+  region.scrollTop=0;
+  if(region.scrollWidth>region.clientWidth+1){
+    region.scrollLeft=80;
+    const fc=R($("tbody th")),rg2=R(region);
+    out.push({name:"first column stays at the left edge when scrolled sideways",pass:Math.abs(fc.left-rg2.left-1)<=2,detail:`${fc.left} vs ${rg2.left}`});
+    region.scrollLeft=0;
+  }
+  out.push({name:"filters wrap instead of overflowing",pass:tools.scrollWidth<=tools.clientWidth+1&&$$(".tools>*").every(e=>R(e).right<=R(tools).right+1)});
+  const cells=$$("tbody.s-loaded th,tbody.s-loaded td.ref");
+  out.push({name:"long payee and unbroken reference wrap inside their cells",pass:cells.every(c=>c.scrollWidth<=c.clientWidth+1),detail:cells.filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>c.textContent.slice(0,12)).join("|")});
+  const amts=$$("td.num").map(c=>c.textContent);
+  out.push({name:"amounts are right-aligned with two decimals everywhere",pass:$$("td.num").every(c=>getComputedStyle(c).textAlign==="end"||getComputedStyle(c).textAlign==="right")&&amts.every(a=>/\.\d\d$/.test(a))});
+  out.push({name:"a missing category shows a dash, not an empty cell",pass:$$("tbody.s-loaded td").every(c=>c.textContent.trim().length>0)});
+  return out;
+};
+</script>
+</body>
+</html>

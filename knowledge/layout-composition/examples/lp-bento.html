@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:1rem;--gutter:1.25rem;--gap:1rem;--pad:1.25rem}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p{margin:0}
+.wrap-any{overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+
+/* --- the pattern: named areas, auto rows, DOM order = reading order --- */
+.wrap{max-inline-size:76rem;margin-inline:auto;padding:2.5rem var(--gutter)}
+.wrap>h1{margin-block-end:1.5rem;font-size:1.75rem}
+.bento{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(10rem,auto);gap:var(--gap)}
+.tile{display:grid;align-content:start;gap:.5rem;min-inline-size:0;padding:var(--pad);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tile h2{font-size:1.125rem;line-height:1.25;overflow-wrap:anywhere}
+@media (min-width:640px){
+  .t-lead{grid-area:lead;min-block-size:14rem}.t-b{grid-area:b}.t-c{grid-area:c}.t-d{grid-area:d}.t-e{grid-area:e}.t-f{grid-area:f}.t-g{grid-area:g}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"lead lead" "b c" "d d" "e f" "g g"}
+}
+@media (min-width:1024px){
+  .bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"lead lead b c" "lead lead d d" "e f g g"}
+}
+.t-lead{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.t-lead h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.25rem);line-height:1.1}
+.t-lead .muted{color:inherit;opacity:.85}
+.fig{align-self:end;font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>What is in the release</h1>
+  <div class="bento" id="bento">
+    <section class="tile t-lead" aria-labelledby="h1a"><h2 id="h1a">Reconciliation in minutes</h2><p class="muted">The lead feature of the release. It owns the largest tile because it is what most customers asked for first.</p></section>
+    <section class="tile t-b" aria-labelledby="h2a"><h2 id="h2a">Bank feeds</h2><p class="muted">42 banks added.</p><p class="fig">42</p></section>
+    <section class="tile t-c" aria-labelledby="h3a"><h2 id="h3a">Multi-currency_ledger_with_automatic_revaluation_at_period_end_for_every_entity</h2></section>
+    <section class="tile t-d" aria-labelledby="h4a"><h2 id="h4a">Audit trail</h2><p class="muted">Every change has an author, a time and a reason. Exports to CSV and PDF, and a read-only link for auditors that expires after thirty days.</p></section>
+    <section class="tile t-e" aria-labelledby="h5a"><h2 id="h5a">Roles</h2><p class="muted">Owner, approver, viewer.</p></section>
+    <section class="tile t-f" aria-labelledby="h6a"><h2 id="h6a">API</h2><p class="muted">Idempotent writes, webhooks with signatures.</p></section>
+    <section class="tile t-g" aria-labelledby="h7a"><h2 id="h7a">Status</h2><p class="muted">All systems normal. Reference <span class="wrap-any">status_page_incident_2026-09-30T23:59:59Z_none</span></p></section>
+  </div>
+</main>
+<script>
+const R=e=>e.getBoundingClientRect(),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],tiles=$$(".tile"),grid=document.getElementById("bento");
+  const cols=getComputedStyle(grid).gridTemplateColumns.split(" ").length,want=w>=1024?4:w>=640?2:1;
+  out.push({name:"grid has 4 columns from 1024, 2 from 640, 1 below",pass:cols===want,detail:`${cols}`});
+  const sorted=[...tiles].sort((a,b)=>Math.round(R(a).top)-Math.round(R(b).top)||R(a).left-R(b).left);
+  out.push({name:"visual reading order (top, then left) equals DOM order",pass:sorted.every((t,i)=>t===tiles[i]),detail:sorted.map(t=>tiles.indexOf(t)).join("")});
+  const areas=tiles.map(t=>R(t).width*R(t).height),sortedA=[...areas].sort((a,b)=>a-b),median=sortedA[3];
+  out.push({name:"the lead tile is the biggest by area (from 640)",pass:w<640||areas[0]>=Math.max(...areas.slice(1))*1.2,detail:`${Math.round(areas[0])} vs ${Math.round(Math.max(...areas.slice(1)))}`});
+  out.push({name:"no tile clips its content",pass:tiles.every(t=>t.scrollHeight<=t.clientHeight+1&&t.scrollWidth<=t.clientWidth+1),detail:tiles.filter(t=>t.scrollHeight>t.clientHeight+1).map(t=>t.querySelector("h2").textContent.slice(0,10)).join("|")});
+  const rows=getComputedStyle(grid).gridTemplateRows.split(" ").length,wantRows=w>=1024?3:w>=640?5:7;
+  out.push({name:"no empty rows or holes: track rows equal the template rows",pass:rows===wantRows,detail:`${rows} want ${wantRows}`});
+  const b=R(grid);let gaps=[];for(const t of tiles){gaps.push(R(t).left>=b.left-.5&&R(t).right<=b.right+.5)}
+  out.push({name:"tiles stay inside the grid and have a heading each",pass:gaps.every(Boolean)&&tiles.every(t=>t.querySelector("h2"))});
+  const same=tiles.slice(1).filter(t=>Math.abs(R(t).top-R(tiles[1]).top)<2);
+  out.push({name:"tiles in one row have equal height",pass:(()=>{const g=new Map();tiles.forEach(t=>{const k=Math.round(R(t).top);g.set(k,[...(g.get(k)||[]),t])});return[...g.values()].every(r=>r.filter(t=>t.style.gridRow===""&&!t.classList.contains("t-lead")).every(t=>Math.abs(R(t).height-R(r.filter(x=>!x.classList.contains("t-lead"))[0]).height)<=1))})()});
+  return out;
+};
+</script>
+</body>
+</html>

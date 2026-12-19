@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image gallery</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f6f6;--surface:#fff;--sunken:#e8e8e8;--ink:#171717;--muted:#525252;--line:#cfcfcf;--accent:#1d4ed8;--radius:.5rem;--gap:1rem;--gutter:1rem;--tile-min:10rem;--ratio:4/3}
+@media (prefers-color-scheme:dark){:root{--bg:#121212;--surface:#1c1c1c;--sunken:#2a2a2a;--ink:#ececec;--muted:#a8a8a8;--line:#3d3d3d;--accent:#8fb2ff}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,p,ul,figure{margin:0}ul{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{max-inline-size:80rem;margin-inline:auto;padding:var(--gutter)}
+.page>h1{margin-block-end:1rem;font-size:1.25rem}
+
+/* --- the pattern: fixed box ratio, images cover it; captions share a row via subgrid --- */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--tile-min)),1fr));gap:var(--gap)}
+.tile{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:.375rem;min-inline-size:0}
+.frame{display:block;aspect-ratio:var(--ratio);overflow:hidden;border-radius:var(--radius);background:var(--sunken)}
+.frame img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+.frame.missing{display:grid;place-items:center;color:var(--muted);border:1px dashed var(--line)}
+.tile figcaption{color:var(--muted);font-size:.8125rem;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Warehouse photos, September</h1>
+  <ul class="gallery" id="g"></ul>
+</main>
+<script>
+const art=(w,h,a,b,t)=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="${w*.7}" cy="${h*.35}" r="${Math.min(w,h)*.18}" fill="#fff" opacity=".35"/></svg>`);
+const shots=[
+ [1600,900,"#94a3b8","#334155","Loading dock at dawn","Dock 4, 06:10"],
+ [900,1400,"#a1a1aa","#3f3f46","Portrait of the night supervisor at the shift handover desk","Night supervisor"],
+ [3000,800,"#9ca3af","#1f2937","Panoramic view across the whole sorting floor","Sorting floor, panorama: IMG_20260914_061045_HDR_PANO_EXPORT_FINAL_v3_cropped_for_web_use_only.jpg"],
+ [1200,1200,"#a8a29e","#44403c","Stacked pallets in aisle 12","Aisle 12"],
+ [1600,1000,"#9ca3af","#374151","Forklift charging bay",""],
+ [1000,1500,"#94a3b8","#475569","Label printer with a paper jam","Printer jam, 14 Sep"],
+ [1600,900,"#a1a1aa","#52525b","Returns desk","Returns"],
+ [1400,1400,"#9ca3af","#3f3f46","Cold room door","Cold room"],
+ [2000,900,"#94a3b8","#1e293b","Roof solar array","Roof array"],
+ null,
+ [1200,900,"#a8a29e","#57534e","Packing station 3","Packing 3"]];
+document.getElementById("g").innerHTML=shots.map(s=>s===null
+ ?`<li class="tile"><div class="frame missing" role="img" aria-label="Photo of the mezzanine office: could not be loaded">Image unavailable</div><figcaption>Mezzanine office</figcaption></li>`
+ :`<li class="tile"><a class="frame" href="#"><img src="${art(s[0],s[1],s[2],s[3])}" width="${s[0]}" height="${s[1]}" alt="${s[4]}"></a>${s[5]?`<figcaption>${s[5]}</figcaption>`:""}</li>`).join("");
+
+const R=e=>e.getBoundingClientRect(),$$=s=>[...document.querySelectorAll(s)];
+window.checks=(w)=>{
+  const out=[],g=document.getElementById("g"),tiles=$$(".tile"),gap=16,min=160,cw=R(g).width;
+  const fit=Math.max(1,Math.floor((cw+gap)/(min+gap))),cols=new Set(tiles.map(t=>Math.round(R(t).left))).size;
+  out.push({name:`${fit} column(s) at container width ${Math.round(cw)}`,pass:cols===Math.min(fit,tiles.length),detail:`got ${cols}`});
+  const frames=$$(".frame");
+  out.push({name:"every frame has a 4:3 box whatever the image ratio",pass:frames.every(f=>Math.abs(R(f).width/R(f).height-4/3)<=.02),detail:frames.map(f=>(R(f).width/R(f).height).toFixed(2)).join(",")});
+  const imgs=$$(".frame img"),nat=new Set(imgs.map(i=>(i.naturalWidth/i.naturalHeight).toFixed(1)));
+  out.push({name:"the sample really mixes ratios (landscape, portrait, square, panorama)",pass:nat.size>=4&&imgs.every(i=>i.complete&&i.naturalWidth>0),detail:[...nat].join(",")});
+  out.push({name:"every image has alt text and width/height attributes (space reserved)",pass:imgs.every(i=>i.alt.length>3&&i.hasAttribute("width")&&i.hasAttribute("height"))});
+  out.push({name:"images fill their frame (cover, no letterbox)",pass:imgs.every(i=>Math.abs(R(i).width-R(i.parentElement).width)<=1&&Math.abs(R(i).height-R(i.parentElement).height)<=1&&getComputedStyle(i).objectFit==="cover")});
+  const sorted=[...tiles].sort((a,b)=>Math.round(R(a).top)-Math.round(R(b).top)||R(a).left-R(b).left);
+  out.push({name:"visual order equals DOM order (no dense packing)",pass:sorted.every((t,i)=>t===tiles[i])});
+  const rows=new Map();tiles.forEach(t=>{const k=Math.round(R(t).top);rows.set(k,[...(rows.get(k)||[]),t])});
+  out.push({name:"frames and captions line up across each row (subgrid)",pass:[...rows.values()].every(r=>r.every(t=>{const c=t.querySelector("figcaption"),c0=(r.find(x=>x.querySelector("figcaption"))||t).querySelector("figcaption");return Math.abs(R(t.firstElementChild).top-R(r[0].firstElementChild).top)<=1&&(!c||!c0||Math.abs(R(c).top-R(c0).top)<=1)}))});
+  const caps=$$("figcaption");
+  out.push({name:"long captions wrap inside their tile",pass:caps.every(c=>c.scrollWidth<=c.clientWidth+1&&R(c).right<=R(c.parentElement).right+.5)});
+  out.push({name:"the failed image keeps its slot and says so",pass:(()=>{const m=document.querySelector(".missing");return Math.abs(R(m).width-R(frames[0]).width)<=1&&!!m.getAttribute("aria-label")})()});
+  out.push({name:"a tile without a caption keeps its width",pass:tiles.every(t=>Math.abs(R(t).width-R(tiles[0]).width)<=1)});
+  return out;
+};
+</script>
+</body>
+</html>

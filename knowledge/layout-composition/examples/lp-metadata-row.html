@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-metadata-row</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#a1a1a8}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#4a4a52}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+.page{padding:1rem;max-inline-size:60rem;margin-inline:auto;display:grid;gap:1.5rem}
+h1{font-size:1.5rem;line-height:1.2;margin:0}
+h2{font-size:1.125rem;line-height:1.3;margin:0 0 .25rem;overflow-wrap:anywhere}
+.item{padding:1rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-inline-size:0}
+
+/* Structure: inline row of values, gap only, no separator characters */
+.meta{display:flex;flex-wrap:wrap;gap:.125rem 1rem;margin:0;padding:0;list-style:none;font-size:.875rem;color:var(--muted)}
+.meta > li{min-inline-size:0;overflow-wrap:anywhere}
+/* Structure: labelled facts, each pair stays together */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem 1.5rem;margin:0}
+.facts > div{min-inline-size:0}
+.facts dt{font-size:.8125rem;color:var(--muted)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.facts dd.none{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Metadata rows</h1>
+
+<article class="item" data-kind="inline">
+  <h2>Quarterly close checklist</h2>
+  <ul class="meta" aria-label="Details">
+    <li>Maria Fernández</li>
+    <li><time datetime="2026-12-12">12 Dec 2026</time></li>
+    <li>6 min read</li>
+    <li>Draft</li>
+  </ul>
+</article>
+
+<article class="item" data-kind="inline">
+  <h2>Reconciliation exceptions for the Wolfeschlegelsteinhausenbergerdorff subsidiary account</h2>
+  <ul class="meta" aria-label="Details">
+    <li>ledger_reconciliation_exceptions_batch_20261103_wolfeschlegelsteinhausenbergerdorff</li>
+    <li><time datetime="2026-11-03">3 Nov 2026</time></li>
+    <li>In review</li>
+  </ul>
+</article>
+
+<article class="item" data-kind="inline">
+  <h2>Only one fact</h2>
+  <ul class="meta" aria-label="Details"><li>Updated yesterday</li></ul>
+</article>
+
+<section class="item" data-kind="facts" aria-labelledby="f">
+  <h2 id="f">Package details</h2>
+  <dl class="facts">
+    <div><dt>Version</dt><dd>v2.14.0</dd></div>
+    <div><dt>Published</dt><dd><time datetime="2026-12-01">1 Dec 2026</time></dd></div>
+    <div><dt>Licence</dt><dd>Apache-2.0 WITH LLVM-exception</dd></div>
+    <div><dt>Maintainer</dt><dd>ledger_reconciliation_exceptions_batch_20261103_wolfeschlegelsteinhausenbergerdorff</dd></div>
+    <div><dt>Imported by</dt><dd class="none">Not available</dd></div>
+    <div><dt>Repository</dt><dd>github.com/example_organisation/very_long_repository_name_for_ledger_reconciliation_tooling</dd></div>
+  </dl>
+</section>
+</main>
+<script>
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+const lum=c=>{const [r,g,b]=c.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+window.checks=(width)=>{
+  const out=[];
+  let bad=q('.item *').filter(e=>e.children.length===0&&e.textContent.trim()&&(R(e).right>R(e.closest('.item')).right-1||R(e).left<R(e.closest('.item')).left)).map(e=>e.textContent.slice(0,20));
+  out.push({name:'no value leaves its container',pass:!bad.length,detail:bad.join(',')});
+  // wrapped lines of the inline row start at the same inline-start edge
+  bad=q('.meta').filter(m=>{const lines=new Map();for(const li of q('li',m)){const k=Math.round(R(li).top);(lines.get(k)||lines.set(k,[]).get(k)).push(li)}
+    return [...lines.values()].some(l=>Math.abs(R(l[0]).left-R(m).left)>1)}).length;
+  out.push({name:'every wrapped line starts at the row start edge',pass:!bad});
+  // no separator glyphs that could dangle at a line start or end
+  bad=q('.meta > li').filter(li=>{const b=getComputedStyle(li,'::before').content,a=getComputedStyle(li,'::after').content;return (b&&b!=='none'&&b!=='normal')||(a&&a!=='none'&&a!=='normal')}).length;
+  out.push({name:'no generated separators that can dangle when wrapping',pass:!bad});
+  // dt directly above its dd
+  bad=q('.facts > div').filter(d=>{const t=d.querySelector('dt'),v=d.querySelector('dd');const g=R(v).top-R(t).bottom;return g<-1||g>6||Math.abs(R(t).left-R(v).left)>1}).length;
+  out.push({name:'each label sits directly above its value',pass:!bad});
+  // columns of facts have equal width
+  const w=new Set(q('.facts > div').map(d=>Math.round(R(d).width)));
+  out.push({name:'fact cells share one width',pass:w.size===1,detail:[...w].join(',')});
+  // contrast of muted text on its actual background
+  const bg=getComputedStyle(document.querySelector('.item')).backgroundColor;
+  const low=q('.meta,.facts dt,.facts dd.none').map(e=>cr(getComputedStyle(e).color,bg)).filter(c=>c<4.5);
+  out.push({name:'secondary text contrast at least 4.5:1',pass:!low.length,detail:low.map(c=>c.toFixed(2)).join(',')});
+  // missing field keeps its label
+  out.push({name:'a missing fact keeps its label and says so',pass:q('.facts dd.none').length===1&&q('.facts dd.none')[0].parentElement.querySelector('dt')});
+  const o=at200(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,t:q('.item *').filter(e=>e.children.length===0&&e.textContent.trim()&&R(e).right>R(e.closest('.item')).right-1).length}));
+  out.push({name:'text at 200% does not overflow',pass:o.s<=o.c&&!o.t,detail:`${o.s}/${o.c}`});
+  return out;
+};
+</script>
+</body>
+</html>

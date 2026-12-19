@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lp-dialog-body</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--surface:#f4f4f5;--fg:#1a1a1c;--muted:#55555b;--line:#8a8a92;--accent:#1f4fd8;--on-accent:#fff;--danger:#b3261e;--ctl:2.5rem}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--surface:#202023;--fg:#ececee;--muted:#a8a8b0;--line:#6b6b73;--accent:#8fb0ff;--on-accent:#10151f;--danger:#ff9a90}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.5 system-ui,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+.page{padding:1rem;max-inline-size:48rem;margin-inline:auto}
+h1{font-size:1.5rem;margin:0 0 .5rem}
+.btn{min-block-size:var(--ctl);padding:.25rem 1rem;font:inherit;font-weight:600;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow-wrap:anywhere}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+/* Structure */
+dialog.dlg{padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);inline-size:min(34rem,calc(100% - 2rem));max-block-size:min(40rem,calc(100dvh - 2rem));margin:auto;overflow:hidden}
+dialog.dlg[open]{display:flex;flex-direction:column}
+dialog.dlg::backdrop{background:rgb(0 0 0 / .5)}
+.dlg > header{flex:0 0 auto;max-block-size:30%;overflow:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1rem 1rem .75rem;border-block-end:1px solid var(--line)}
+.dlg > header h2{margin:0;font-size:1.125rem;line-height:1.3;overflow-wrap:anywhere}
+.dlg .close{flex:none;min-inline-size:2.25rem;min-block-size:2.25rem;padding:0;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px}
+.dlg .body{flex:1 1 auto;min-block-size:0;overflow:auto;overscroll-behavior:contain;padding:1rem;display:grid;gap:1rem;align-content:start}
+.dlg > footer{flex:0 0 auto;max-block-size:40%;overflow:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;padding:.75rem 1rem;border-block-start:1px solid var(--line)}
+.dlg .body p{margin:0;overflow-wrap:anywhere}
+.dlg label{display:grid;gap:.25rem;font-weight:500}
+.dlg input{block-size:var(--ctl);font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding-inline:.75rem;min-inline-size:0}
+.err{color:var(--danger);font-size:.875rem}
+@media (max-width:40rem){
+  dialog.dlg{inline-size:100%;max-inline-size:none;block-size:100dvh;max-block-size:none;border-radius:0;border-inline:0}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Project settings</h1>
+<p>The dialog below opens on load. <button class="btn" id="open" type="button">Open dialog</button></p>
+</main>
+
+<dialog class="dlg" id="d" aria-labelledby="dt">
+  <header>
+    <h2 id="dt">Transfer ownership of the Wolfeschlegelsteinhausenbergerdorff treasury workspace</h2>
+    <button class="close" type="button" aria-label="Close" id="x">✕</button>
+  </header>
+  <div class="body" id="b" tabindex="0" role="region" aria-labelledby="dt">
+    <p class="err" role="alert">The new owner must accept within 7 days.</p>
+    <label>New owner email
+      <input id="own" type="email" autofocus value="ledger_reconciliation_exceptions_batch_20261103_wolfeschlegelsteinhausenbergerdorff@holdings.example">
+    </label>
+    <p>What changes when ownership moves:</p>
+    <p>1. Billing contact, invoices and the payment method move to the new owner at the next cycle.</p>
+    <p>2. Existing members keep their roles. Their API tokens keep working until they are rotated.</p>
+    <p>3. Automations that run as the current owner stop until the new owner re-authorises them, which can take several working days if approvals are required.</p>
+    <p>4. Audit history is kept. Entries created before the transfer show the previous owner.</p>
+    <p>5. Scheduled exports are paused for 24 hours while the new owner confirms the destinations.</p>
+    <p>6. Webhooks signed with the old secret fail verification after rotation. Plan the rotation window with the teams that consume them.</p>
+    <p>7. Integrations connected by the previous owner, including the ledger sync, the bank feeds and the card programme, must be reconnected by an administrator.</p>
+    <p>8. Support requests opened before the transfer remain visible to the previous owner for 30 days.</p>
+    <p>9. You can cancel a pending transfer at any time before it is accepted.</p>
+    <p>10. After acceptance, only the new owner can transfer it again.</p>
+  </div>
+  <footer>
+    <button class="btn" type="button" id="cancel">Cancel</button>
+    <button class="btn primary" type="button">Send transfer request</button>
+  </footer>
+</dialog>
+<script>
+const d=document.getElementById('d');
+const openIt=()=>{if(!d.open)d.showModal()};
+document.getElementById('open').addEventListener('click',openIt);
+for(const id of ['x','cancel'])document.getElementById(id).addEventListener('click',()=>d.close());
+openIt();
+const q=(s,r=document)=>[...r.querySelectorAll(s)];
+const R=e=>e.getBoundingClientRect();
+const at200=fn=>{const h=document.documentElement,o=h.style.fontSize;h.style.fontSize='200%';try{return fn()}finally{h.style.fontSize=o}};
+window.checks=(width)=>{
+  openIt();
+  const out=[];const b=document.getElementById('b'),h=d.querySelector('header'),f=d.querySelector('footer'),r=R(d);
+  out.push({name:'dialog is inside the viewport',pass:r.left>=-0.5&&r.top>=-0.5&&r.right<=innerWidth+0.5&&r.bottom<=innerHeight+0.5,detail:`${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right)},${Math.round(r.bottom)} in ${innerWidth}x${innerHeight}`});
+  out.push({name:'body is the scroll region (content taller than its box)',pass:b.scrollHeight>b.clientHeight+1&&['auto','scroll'].includes(getComputedStyle(b).overflowY),detail:`${b.scrollHeight}/${b.clientHeight}`});
+  out.push({name:'header and footer stay inside the dialog and outside the scroller',pass:R(h).bottom<=R(b).top+1&&R(f).top>=R(b).bottom-1&&R(f).bottom<=r.bottom+0.5&&R(h).top>=r.top-0.5});
+  b.scrollTop=b.scrollHeight;const last=q('.body > p',d).pop();
+  out.push({name:'scrolled to the end, the last line clears the footer',pass:R(last).bottom<=R(f).top+0.5,detail:`${Math.round(R(last).bottom)} vs ${Math.round(R(f).top)}`});
+  b.scrollTop=0;
+  out.push({name:'scroll region is keyboard focusable and named',pass:b.tabIndex===0&&!!b.getAttribute('aria-labelledby')});
+  out.push({name:'initial focus is inside the dialog',pass:d.contains(document.activeElement),detail:document.activeElement&&document.activeElement.id});
+  out.push({name:'close button visible and at least 24px',pass:(()=>{const x=R(document.getElementById('x'));return x.right<=r.right&&x.top>=r.top&&x.width>=24&&x.height>=24})()});
+  out.push({name:'footer buttons at least 24px, not clipped',pass:q('footer .btn',d).every(e=>R(e).height>=24&&R(e).right<=r.right+0.5&&e.scrollWidth<=e.clientWidth+1)});
+  out.push({name:'long title wraps inside the header',pass:d.querySelector('h2').scrollWidth<=d.querySelector('h2').clientWidth+1&&R(d.querySelector('h2')).right<=R(document.getElementById('x')).left+0.5});
+  out.push({name:'page behind does not scroll',pass:getComputedStyle(document.body).overflow==='hidden'});
+  const o=at200(()=>{const r=R(d);return {s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,ok:r.right<=innerWidth+0.5&&r.bottom<=innerHeight+0.5&&R(f).bottom<=r.bottom+0.5&&b.clientHeight>0&&R(f).top>=R(b).bottom-1}});
+  out.push({name:'text at 200%: dialog still fits and footer stays visible',pass:o.s<=o.c&&o.ok,detail:`${o.s}/${o.c}`});
+  return out;
+};
+</script>
+</body>
+</html>
