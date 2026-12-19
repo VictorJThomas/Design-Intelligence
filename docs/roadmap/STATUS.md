@@ -24,7 +24,7 @@ Merged into `main` on 2026-12-19. The skill builds up to three takes on a new co
 
 ## Added on 2026-12-18: layout and composition research
 
-On the branch `feat/layout-composition`, not merged. Start at [the reader map](../../knowledge/layout-composition/README.md).
+Brought into `main` by pull request #1. Start at [the reader map](../../knowledge/layout-composition/README.md).
 
 - Guidance on composition, Grid, Flexbox, responsive change and consistency, with a decision framework and short rules (`di show layout-rules`).
 - 28 layout patterns, each with a runnable example. `pnpm layout:check` opens every example at six widths.
@@ -48,6 +48,5 @@ On the branch `feat/layout-composition`, not merged. Start at [the reader map](.
 ## Waiting for the owner
 
 1. A package scope to replace the working name `@di`. See [RELEASING](../contributing/RELEASING.md).
-2. Merging `feat/layout-composition`.
 
 Next work is in [TASKS.md](TASKS.md).
