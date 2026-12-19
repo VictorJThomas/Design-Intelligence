@@ -16,7 +16,7 @@ The outside test found three library defects, all fixed: the `@di/ui` build fail
 
 ## Added on 2026-12-18: the `prototype` skill
 
-On the branch `feat/prototype-skill`, not merged. The skill builds up to three takes on a new component or pattern, and the user chooses one before it is built properly. `create-component` and `create-ui-pattern` run it automatically. See the [design](../superpowers/specs/2026-12-18-prototype-skill-design.md).
+Merged into `main` on 2026-12-19. The skill builds up to three takes on a new component or pattern, and the user chooses one before it is built properly. `create-component` and `create-ui-pattern` run it automatically. See the [design](../superpowers/specs/2026-12-18-prototype-skill-design.md).
 
 - `pnpm verify` and `claude plugin validate` pass. With two temporary takes, the Storybook dev server showed them and the static build left them out.
 - Not done: a full run of the skill on a real idea, and `pnpm test:visual`.
@@ -24,7 +24,7 @@ On the branch `feat/prototype-skill`, not merged. The skill builds up to three t
 
 ## Added on 2026-12-18: layout and composition research
 
-On the branch `feat/layout-composition`, which starts from `feat/prototype-skill`. Start at [the reader map](../../knowledge/layout-composition/README.md).
+On the branch `feat/layout-composition`, not merged. Start at [the reader map](../../knowledge/layout-composition/README.md).
 
 - Guidance on composition, Grid, Flexbox, responsive change and consistency, with a decision framework and short rules (`di show layout-rules`).
 - 28 layout patterns, each with a runnable example. `pnpm layout:check` opens every example at six widths.
@@ -48,6 +48,6 @@ On the branch `feat/layout-composition`, which starts from `feat/prototype-skill
 ## Waiting for the owner
 
 1. A package scope to replace the working name `@di`. See [RELEASING](../contributing/RELEASING.md).
-2. Merging `feat/prototype-skill`, then `feat/layout-composition`.
+2. Merging `feat/layout-composition`.
 
 Next work is in [TASKS.md](TASKS.md).
